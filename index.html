@@ -23,6 +23,173 @@
 .evaluator .sidebar .nav-btn[data-private="1"]{display:none!important}
 @media(max-width:700px){.quality-grid{grid-template-columns:1fr}.report-table{font-size:11px}.report-table th,.report-table td{padding:6px}}
 @media print{.mode-banner,.folder-strip button,.quality-grid input,.no-print,.report-actions{display:none!important}.report-table{font-size:11px}.report-table a{color:#063e37;text-decoration:none}}
+
+/* إضافة المبادرات والاكتمال التلقائي – إصدار 3 */
+.completion{padding:5px 11px;border-radius:50px;font-size:11px;font-weight:800;white-space:nowrap}
+.completion.done{background:#e7f6ec;color:#167146;border:1px solid #c4e8d0}
+.completion.pending{background:#fff7e9;color:#8b641a;border:1px solid #f3e1b8}
+.cat-foot small{font-size:10px;color:var(--sub);margin-inline-start:auto}
+.init-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:19px 0}
+.init-tools p{font-size:12px;color:var(--sub);margin:3px 0}
+.initiative-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-bottom:20px}
+.initiative-card{background:white;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:16px;padding:19px;min-width:0}
+.initiative-card h3{font-size:16px;margin:8px 0 5px;line-height:1.6}
+.initiative-card p{color:#4e685f;font-size:12.5px;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
+.initiative-card .meta{font-size:11px;color:var(--sub);display:flex;gap:9px;flex-wrap:wrap}
+.initiative-card .actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px;border-top:1px solid var(--line);padding-top:12px}
+.initiative-label{font-size:12px;padding:5px 11px;border-radius:25px;background:var(--mint);color:var(--green);font-weight:700}
+.initiative-highlight{background:linear-gradient(115deg,#edf8f3,#fff);border:1px solid #d1e9df;padding:15px 18px;border-radius:14px;margin-bottom:16px}
+.direct-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 4px}
+.evaluator .initiative-admin{display:none!important}
+@media(max-width:760px){.initiative-grid{grid-template-columns:1fr}}
+@media print{.initiative-admin,.direct-actions,.init-tools button{display:none!important}}
+
+/* تطوير احترافي لقسم المبادرات – إصدار 4 */
+.initiatives-section{margin-bottom:28px}
+.initiative-highlight{
+  background:linear-gradient(135deg,rgba(6,62,55,.06),rgba(3,125,103,.10));
+  border:1px solid rgba(6,62,55,.10);
+  padding:18px 20px;border-radius:20px;margin-bottom:18px;
+  position:relative;overflow:hidden
+}
+.initiative-highlight::after{
+  content:"";position:absolute;inset:auto -40px -40px auto;width:160px;height:160px;
+  background:radial-gradient(circle,rgba(6,62,55,.10),transparent 65%);pointer-events:none
+}
+.init-tools{align-items:end;margin:18px 0 20px}
+.init-tools h2{font-size:21px}
+.initiative-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:20px}
+.initiative-card{
+  position:relative;background:linear-gradient(180deg,#ffffff 0%,#fbfefd 100%);
+  border:1px solid rgba(6,62,55,.10);box-shadow:0 18px 32px rgba(6,62,55,.08);
+  border-radius:22px;padding:0;min-width:0;overflow:hidden;transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease
+}
+.initiative-card:hover{transform:translateY(-5px);box-shadow:0 24px 40px rgba(6,62,55,.13);border-color:rgba(3,125,103,.25)}
+.initiative-top{display:flex;justify-content:space-between;gap:8px;padding:18px 18px 10px;align-items:center}
+.initiative-kind{font-size:12px;padding:6px 12px;border-radius:999px;background:#e8f5f0;color:#0f6953;font-weight:800;max-width:100%;display:inline-flex;align-items:center;gap:6px}
+.initiative-date{font-size:11px;color:#607870;background:#f5fbf9;border:1px solid #d8ebe5;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.initiative-title-box{padding:0 18px 14px}
+.initiative-title-box h3{margin:0;font-size:18px;line-height:1.8;color:#12352d}
+.initiative-title-box p{margin:7px 0 0;font-size:12px;color:#6a8179}
+.initiative-visual{position:relative;height:188px;margin:0 16px;border-radius:18px;overflow:hidden;border:1px solid #dcebe6;background:linear-gradient(135deg,#eef8f4,#d7eee8 55%,#fdfefe)}
+.initiative-visual.has-image{cursor:pointer}
+.initiative-visual::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(7,58,52,.14));z-index:1}
+.initiative-visual img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease, filter .35s ease}
+.initiative-card:hover .initiative-visual img{transform:scale(1.08);filter:saturate(1.04) contrast(1.02)}
+.initiative-placeholder{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,#f0f8f5,#dfeee9 58%,#fdfefe)}
+.initiative-placeholder .ph-mark{width:76px;height:76px;border-radius:24px;background:rgba(6,62,55,.08);display:grid;place-items:center;font-size:34px;color:#0d6651;border:1px solid rgba(6,62,55,.10)}
+.initiative-hover-note{position:absolute;right:14px;left:14px;bottom:14px;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.initiative-hover-note .badge{background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.9);color:#0d4e43;padding:8px 11px;border-radius:999px;font-size:12px;font-weight:800;box-shadow:0 8px 16px rgba(6,62,55,.10)}
+.initiative-hover-note .tip{background:rgba(7,58,52,.72);color:#fff;padding:8px 11px;border-radius:12px;font-size:11px;opacity:.0;transform:translateY(10px);transition:all .25s ease}
+.initiative-card:hover .initiative-hover-note .tip{opacity:1;transform:translateY(0)}
+.initiative-body{padding:16px 18px 16px}
+.initiative-snippet{font-size:13px;color:#4f6a62;line-height:1.9;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:72px}
+.initiative-meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.initiative-pill{background:#f6fbf9;border:1px solid #dfede8;border-radius:16px;padding:11px 12px}
+.initiative-pill strong{display:block;font-size:11px;color:#5c726b;margin-bottom:4px}
+.initiative-pill span{font-size:12px;color:#20433a;line-height:1.7;display:block;max-height:62px;overflow:hidden}
+.initiative-actions{display:flex;gap:8px;flex-wrap:wrap;padding:14px 18px 18px;border-top:1px solid #eef4f1}
+.initiative-actions .muted{font-size:12px}
+.initiative-preview-panel{
+  position:fixed;left:24px;bottom:24px;width:min(360px,calc(100vw - 48px));height:240px;border-radius:22px;
+  overflow:hidden;background:#fff;border:1px solid rgba(6,62,55,.10);box-shadow:0 20px 45px rgba(6,62,55,.20);
+  z-index:70;display:none
+}
+.initiative-preview-panel.active{display:block;animation:fadePreview .18s ease}
+.initiative-preview-panel img{width:100%;height:100%;object-fit:cover;display:block}
+.initiative-preview-panel .fallback{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,#eff8f5,#ddeee8 58%,#fff);color:#0f5d4d;font-size:20px;font-weight:800;padding:20px;text-align:center}
+.initiative-preview-panel .label{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.92);padding:8px 12px;border-radius:999px;font-size:12px;font-weight:800;color:#0f5145;border:1px solid rgba(6,62,55,.08)}
+@keyframes fadePreview{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1024px){.initiative-grid{grid-template-columns:1fr 1fr}.initiative-preview-panel{display:none!important}}
+@media(max-width:760px){.initiative-grid,.initiative-meta-grid{grid-template-columns:1fr}.initiative-top{flex-direction:column;align-items:flex-start}.initiative-date{white-space:normal}.initiative-visual{height:180px}}
+
+
+/* الإصدار الخامس: معرض المبادرات الاحترافي */
+:root{--pro-ink:#123830;--pro-mid:#0c7561;--pro-soft:#e7f4ef;--pro-gold:#d7b477}
+.initiatives-section{margin-block:22px 30px}
+.initiative-showcase{background:linear-gradient(128deg,#06483f,#0a735f 74%,#0b8c72);padding:27px 31px;border-radius:24px;color:white;position:relative;overflow:hidden;box-shadow:0 22px 50px rgba(5,62,52,.16)}
+.initiative-showcase::before{content:"";position:absolute;left:-76px;top:-115px;width:350px;height:350px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 45px rgba(255,255,255,.025),0 0 0 90px rgba(255,255,255,.02)}
+.initiative-showcase::after{content:"";position:absolute;right:46%;bottom:-120px;width:280px;height:280px;background:radial-gradient(circle,rgba(236,199,116,.21),transparent 68%);pointer-events:none}
+.initiative-showcase>*{position:relative;z-index:1}
+.initiative-showcase-top{display:flex;gap:18px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.initiative-showcase-eyebrow{display:inline-flex;align-items:center;gap:9px;color:#d5e9df;font-size:12px;font-weight:750;letter-spacing:.2px}
+.initiative-showcase-eyebrow::before{content:"";width:24px;height:2px;background:var(--pro-gold);border-radius:2px}
+.initiative-showcase h2{font-size:clamp(24px,3vw,34px);line-height:1.5;margin:9px 0 8px;letter-spacing:-.4px;color:white}
+.initiative-showcase p{max-width:670px;color:#daeee7;font-size:13px;line-height:2;margin:0}
+.initiative-showcase-add{background:white!important;color:#075647!important;border-color:white!important;box-shadow:0 9px 22px #003f3640;padding:12px 17px!important}
+.initiative-showcase-add:hover{background:#eaf8f0!important;color:#063e37!important}
+.initiative-showcase-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:21px}
+.initiative-showcase-stats span{padding:9px 14px;border-radius:13px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);color:#effcf7;font-size:12px}
+.initiative-showcase-stats b{font-size:18px;margin-left:6px;color:#fff}
+.initiative-gallery-bar{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:23px 0 16px}
+.initiative-gallery-bar h3{font-size:18px;margin:0;color:#163c34}
+.initiative-gallery-bar .meta-line{font-size:12px;color:#738b82;margin-top:2px}
+.initiative-gallery-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.initiative-control{border:1px solid #cfdfd9;background:white;color:#154a3e;padding:10px 12px;border-radius:12px;font-size:12px;min-height:41px}
+.initiative-control.searchy{min-width:180px;max-width:270px}
+.initiative-gallery-switch{background:#eaf2ee;padding:3px;border-radius:12px;display:flex;gap:3px}
+.initiative-gallery-switch button{border:0;background:transparent;border-radius:9px;color:#557b6e;font-size:12px;font-weight:800;padding:8px 10px;white-space:nowrap}
+.initiative-gallery-switch button.active{background:white;box-shadow:0 2px 8px #003c371c;color:#085e4e}
+.initiative-gallery-shell{position:relative}
+.initiative-grid.premium-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-bottom:0}
+.initiative-grid.premium-grid.is-carousel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scroll-padding:6px;padding:4px 4px 16px;gap:18px;overscroll-behavior-inline:contain}
+.initiative-grid.premium-grid.is-carousel .initiative-card{flex:0 0 clamp(260px,39%,390px);scroll-snap-align:center}
+.initiative-card.premium-card{background:#fff;border:1px solid #dde9e4;border-radius:21px;box-shadow:0 10px 30px rgba(11,78,62,.08);padding:0;overflow:hidden;min-width:0;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.initiative-card.premium-card:hover,.initiative-card.premium-card:focus-within{transform:translateY(-5px);box-shadow:0 22px 50px rgba(5,60,49,.15);border-color:#a7d5c5}
+.initiative-cover{height:220px;position:relative;overflow:hidden;background:radial-gradient(circle at 20% 20%,#d5ece3,transparent 40%),linear-gradient(125deg,#e3f2eb,#c2e1d4 55%,#f4f7f2);display:block;border:0;width:100%;padding:0;text-align:right;cursor:pointer}
+.initiative-cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.65,.1,1),filter .4s}
+.initiative-card:hover .initiative-cover img,.initiative-card:focus-within .initiative-cover img{transform:scale(1.12);filter:saturate(1.12)}
+.initiative-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 47%,rgba(5,39,33,.73));z-index:1;transition:background .3s}
+.initiative-card:hover .initiative-cover::after,.initiative-card:focus-within .initiative-cover::after{background:linear-gradient(180deg,rgba(4,46,36,.04) 8%,rgba(5,39,33,.86))}
+.initiative-cover .media-abstract{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#ffffff80,transparent 35%),linear-gradient(130deg,#e4f2ea 0%,#c4e4d4 55%,#f0f8f3 100%)}
+.initiative-cover .media-abstract svg{width:95px;height:95px;opacity:.45;color:#3b8f75}
+.initiative-cover .initiative-cover-label{position:absolute;top:15px;right:15px;z-index:2;border:1px solid rgba(255,255,255,.70);color:#0a604d;border-radius:100px;background:rgba(255,255,255,.96);font-size:11px;font-weight:800;padding:6px 10px;box-shadow:0 5px 20px #003b331c}
+.initiative-cover .cover-bottom{position:absolute;bottom:15px;right:16px;left:16px;z-index:2;display:flex;justify-content:space-between;align-items:end;gap:10px;color:#fff}
+.initiative-cover .cover-bottom span{font-size:12px;font-weight:850;line-height:1.8;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;text-shadow:0 2px 12px #002f2f70}
+.initiative-cover .zoom-chip{display:flex;align-items:center;gap:5px;flex-shrink:0;font-size:11px;font-weight:800;border-radius:100px;background:rgba(255,255,255,.95);color:#0b584a;padding:8px 11px;transform:translateY(4px);opacity:.9;transition:opacity .3s,transform .3s}
+.initiative-card:hover .zoom-chip,.initiative-card:focus-within .zoom-chip{opacity:1;transform:translateY(0)}
+.initiative-cover.cover-image-failed img{display:none}
+.initiative-cover.cover-image-failed .media-abstract{display:grid!important}
+.initiative-card-info{padding:19px 19px 12px;flex:1}
+.initiative-card-info .card-type{display:flex;align-items:center;gap:8px;color:#568173;font-size:11.5px;font-weight:850}
+.initiative-card-info .card-type::before{content:"";width:7px;height:7px;border-radius:50%;background:#bca16a}
+.initiative-card-info h3{font-size:17px;line-height:1.65;margin:8px 0 7px;color:#133e34;min-height:56px}
+.initiative-card-info p{margin:0;color:#6b8479;font-size:12px;line-height:1.9;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:44px}
+.initiative-card-info .card-date{margin-top:12px;color:#8b9d96;font-size:11px}
+.initiative-card-actions{padding:12px 18px 17px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid #edf3ee}
+.initiative-card-actions .btn{flex:1;min-width:86px;padding:9px 12px}
+.initiative-card-actions .btn.outline{flex:0}
+.initiative-card-actions{flex-wrap:nowrap;gap:6px;padding:12px 13px 15px}
+.initiative-card-actions .btn:not(.initiative-admin){flex:1 1 auto;min-width:0;white-space:nowrap;padding:8px 8px;font-size:11px}
+.initiative-card-actions .btn.initiative-admin{flex:0 0 34px!important;min-width:34px;padding:8px 7px;font-size:13px}
+.initiative-gallery-arrows{display:flex;align-items:center;gap:7px}
+.initiative-gallery-arrows button{width:37px;height:37px;border:1px solid #cbded6;background:white;color:#125c4b;border-radius:11px;font-size:19px;font-weight:800}
+.initiative-gallery-arrows button:hover{background:#e5f2ec}
+.initiative-gallery-shell .empty{padding:52px 17px;box-shadow:var(--shadow);background:linear-gradient(130deg,#fff,#f8fcfa)}
+.initiative-lightbox{position:fixed;inset:0;z-index:150;background:rgba(5,25,24,.94);backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:center;padding:26px;color:white}
+.initiative-lightbox[hidden]{display:none!important}
+.initiative-lightbox-inner{width:min(1320px,100%);max-height:min(90vh,900px);min-height:440px;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(270px,.75fr);background:#f7faf8;border:1px solid #dce8e3;border-radius:25px;overflow:hidden;box-shadow:0 22px 90px #0006;color:#123830}
+.initiative-lightbox-media{position:relative;min-height:440px;background:linear-gradient(140deg,#d5e9df,#edf8f3);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.initiative-lightbox-media img{width:100%;height:100%;max-height:86vh;object-fit:contain;display:block}
+.initiative-lightbox-media .media-placeholder{padding:35px;max-width:480px;text-align:center;color:#286c57}
+.initiative-lightbox-media .media-placeholder svg{width:110px;height:110px;margin-bottom:16px;opacity:.45}
+.initiative-lightbox-meta{padding:36px 28px;overflow:auto;max-height:82vh;background:#fff}
+.initiative-lightbox-meta .lb-eyebrow{font-size:12px;font-weight:850;color:#0a8064}
+.initiative-lightbox-meta h2{font-size:clamp(21px,2vw,28px);line-height:1.6;margin:10px 0;color:#113a30}
+.initiative-lightbox-meta p{font-size:13px;color:#5c786b;line-height:2;margin:12px 0}
+.initiative-lightbox-meta .lb-mini{border-top:1px solid #edf1ee;margin-top:14px;padding-top:14px}
+.initiative-lightbox-meta .lb-mini strong{display:block;font-size:12px;color:#1b5546;margin-bottom:5px}
+.initiative-lightbox-meta .lb-action{margin-top:25px;display:flex;gap:9px;flex-wrap:wrap}
+.initiative-lightbox-close{position:absolute;z-index:4;left:17px;top:17px;width:44px;height:44px;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:#fff;color:#173b34;font-size:24px;display:grid;place-items:center;box-shadow:0 9px 20px #0002}
+.initiative-lightbox-nav{position:absolute;z-index:4;top:50%;transform:translateY(-50%);border:1px solid rgba(255,255,255,.70);background:rgba(255,255,255,.94);border-radius:50%;width:46px;height:46px;color:#125646;font-size:26px}
+.initiative-lightbox-nav.prev{right:15px}.initiative-lightbox-nav.next{left:15px}
+.initiative-lightbox-count{position:absolute;z-index:4;right:19px;bottom:17px;border-radius:100px;background:rgba(9,47,37,.75);color:#fff;font-size:11px;padding:7px 13px}
+.evaluator .initiative-gallery-bar .initiative-gallery-switch{display:flex!important}
+@media(max-width:1210px){.initiative-grid.premium-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){.initiative-showcase{padding:23px 20px}.initiative-grid.premium-grid{grid-template-columns:1fr}.initiative-grid.premium-grid.is-carousel .initiative-card{flex-basis:min(87vw,370px)}.initiative-gallery-controls{width:100%}.initiative-control.searchy{flex:1;min-width:140px}.initiative-lightbox{padding:8px}.initiative-lightbox-inner{grid-template-columns:1fr;min-height:0;max-height:96vh;overflow:auto}.initiative-lightbox-media{min-height:240px;height:47vh}.initiative-lightbox-media img{height:100%;max-height:none}.initiative-lightbox-meta{max-height:none;padding:22px 20px}.initiative-lightbox-meta h2{font-size:21px}.initiative-cover{height:215px}}
+@media(prefers-reduced-motion:reduce){.initiative-card.premium-card,.initiative-cover img,.initiative-lightbox{transition:none!important}}
+@media print{.initiative-gallery-bar,.initiative-lightbox,.initiative-card-actions,.initiative-showcase-add{display:none!important}.initiative-grid.premium-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.initiative-card.premium-card{break-inside:avoid}.initiative-cover{height:170px}}
+
 </style></head><body>
 <div id="overlay" class="overlay" onclick="closeSidebar()"></div>
 <div class="app"><aside class="sidebar" id="sidebar"><div class="identity"><div class="monogram">مـ</div><small style="color:#b6d8ce;font-size:11px">وزارة التعليم · المملكة العربية السعودية</small><strong>ملف الإنجاز المهني</strong><small>معلمة المهارات الرقمية</small></div><nav class="nav" id="nav"></nav><div class="sidebar-bottom">الابتدائية الأولى بنعام<br><span id="side-year">العام الدراسي: قابل للتعديل</span></div></aside>
@@ -44,38 +211,38 @@ const CATEGORIES=[
 {id:'c11',name:'تنوع أساليب التقويم',icon:'✓',description:'تطبيق أدوات تقويم متنوعة مع تغذية راجعة تدعم التعلم.',practices:['تنويع التقويم القبلي والبنائي والختامي.','استخدام الاختبارات والتطبيقات العملية.','تقديم تغذية راجعة فورية ودقيقة.']}
 ];
 const EXTRAS=[{id:'x1',name:'التخطيط التعليمي',icon:'▤',description:'الخطط الدراسية وتحضير الدروس والخطط العلاجية والإثرائية.'},{id:'x2',name:'التطوير المهني',icon:'✦',description:'الدورات والورش والمجتمعات المهنية والتعلم الذاتي.'},{id:'x3',name:'المبادرات والمشروعات',icon:'◈',description:'المشروعات الرقمية والتحديات والأنشطة الإبداعية.'},{id:'x4',name:'الذكاء الاصطناعي في التعليم',icon:'⌘',description:'نماذج توظيف أدوات الذكاء الاصطناعي في التعليم بصورة مسؤولة.'},{id:'x5',name:'التحصيل الدراسي وقياس الأثر',icon:'↗',description:'المؤشرات والتحليل والتقارير وخطط التحسين.'},{id:'x6',name:'الإنجازات والتكريم',icon:'☆',description:'الشهادات وخطابات الشكر والإنجازات المهنية.'},{id:'x7',name:'الممارسات التعليمية المتميزة',icon:'✺',description:'تجارب واستراتيجيات تعليمية مبتكرة.'},{id:'x8',name:'التأمل المهني والتطوير',icon:'◉',description:'التأملات المهنية والفرص التطويرية وخطوات التحسين.'}];
-const ALL=[...CATEGORIES,...EXTRAS];const BASE={profile:{name:'مها بنت محمد الراشد',job:'معلمة المهارات الرقمية',school:'الابتدائية الأولى بنعام',office:'الإدارة العامة للتعليم بمنطقة الرياض',year:'',qualification:'',specialty:'',experience:'',skills:'',training:'',email:''},vision:'التميز في تعليم المهارات الرقمية، وإعداد متعلمات مبدعات وواعيات رقميًا، قادرات على توظيف التقنية بفاعلية وأمان في التعلم والحياة.',mission:'تقديم خبرات تعليمية رقمية تفاعلية ومحفزة، تعتمد على الابتكار والتعلم النشط والتقويم المستمر، لتنمية مهارات التفكير وحل المشكلات وتعزيز الكفايات الرقمية لدى المتعلمات.',goals:['تنمية المهارات الرقمية والتفكير الحاسوبي.','توظيف التقنيات الحديثة والذكاء الاصطناعي بصورة مسؤولة.','تحسين نواتج التعلم بالتخطيط والتقويم الفعال.','مراعاة الفروق الفردية وتنويع الاستراتيجيات.','تعزيز المواطنة الرقمية والاستخدام الآمن للتقنية.'],evidence:[],notes:{},folders:{}};
-const STORE='maha_portfolio_v1';let state=load(),current='home',query='',editId=null;
+const ALL=[...CATEGORIES,...EXTRAS];const BASE={profile:{name:'مها بنت محمد الراشد',job:'معلمة المهارات الرقمية',school:'الابتدائية الأولى بنعام',office:'الإدارة العامة للتعليم بمنطقة الرياض',year:'',qualification:'',specialty:'',experience:'',skills:'',training:'',email:''},vision:'التميز في تعليم المهارات الرقمية، وإعداد متعلمات مبدعات وواعيات رقميًا، قادرات على توظيف التقنية بفاعلية وأمان في التعلم والحياة.',mission:'تقديم خبرات تعليمية رقمية تفاعلية ومحفزة، تعتمد على الابتكار والتعلم النشط والتقويم المستمر، لتنمية مهارات التفكير وحل المشكلات وتعزيز الكفايات الرقمية لدى المتعلمات.',goals:['تنمية المهارات الرقمية والتفكير الحاسوبي.','توظيف التقنيات الحديثة والذكاء الاصطناعي بصورة مسؤولة.','تحسين نواتج التعلم بالتخطيط والتقويم الفعال.','مراعاة الفروق الفردية وتنويع الاستراتيجيات.','تعزيز المواطنة الرقمية والاستخدام الآمن للتقنية.'],evidence:[],notes:{},folders:{},initiatives:[]};
+const STORE='maha_portfolio_v1';let state=load(),current='home',query='',editId=null;state.initiatives=Array.isArray(state.initiatives)?state.initiatives:[];
 function load(){if(window.__PUBLISHED_SNAPSHOT__)return window.__PUBLISHED_SNAPSHOT__;try{let v=JSON.parse(localStorage.getItem(STORE));if(v&&v.profile&&Array.isArray(v.evidence))return {...structuredClone(BASE),...v,profile:{...BASE.profile,...v.profile},notes:v.notes||{}}}catch(e){}return structuredClone(BASE)}
 function save(){if(window.__PUBLISHED_SNAPSHOT__)return false;try{localStorage.setItem(STORE,JSON.stringify(state));return true}catch(e){toast('تعذر الحفظ في المتصفح. يرجى تصدير نسخة احتياطية.');return false}}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function cat(id){return ALL.find(x=>x.id===id)}function count(id){return state.evidence.filter(e=>e.category===id).length}function filled(){return CATEGORIES.filter(c=>count(c.id)>0).length}function pct(){return Math.round(filled()/11*100)}function isValidUrl(v){try{let u=new URL(v);return ['https:','http:'].includes(u.protocol)}catch(e){return false}}
+function cat(id){return ALL.find(x=>x.id===id)}function count(id){return state.evidence.filter(e=>e.category===id).length}function filled(){return CATEGORIES.filter(c=>sectionHasContent(c.id)).length}function pct(){return Math.round(filled()/11*100)}function isValidUrl(v){try{let u=new URL(v);return ['https:','http:'].includes(u.protocol)}catch(e){return false}}
 function navitem(id,label,icon){return `<button class="nav-btn ${current===id?'active':''}" onclick="navigate('${id}')"><span class="sym">${icon}</span><span>${esc(label)}</span></button>`}
 function renderNav(){document.getElementById('nav').innerHTML='<div class="nav-title">الملف المهني</div>'+navitem('home','الرئيسية','⌂')+navitem('vision','الرؤية والرسالة','◉')+navitem('cv','السيرة الذاتية','▣')+navitem('evaluation','عناصر تقييم الأداء','▦')+'<div class="nav-title">عناصر التقييم الـ 11</div>'+CATEGORIES.map(c=>navitem(c.id,c.name,c.icon)).join('')+'<div class="nav-title">التوثيق والإنجازات</div>'+EXTRAS.map(c=>navitem(c.id,c.name,c.icon)).join('')+'<div class="nav-title">الإدارة</div>'+navitem('all','جميع الشواهد','⌕')+navitem('settings','الإعدادات والنسخ الاحتياطي','⚙');document.getElementById('side-year').textContent='العام الدراسي: '+(state.profile.year||'قابل للتعديل')}
 function navigate(id){if(window.__PUBLISHED_SNAPSHOT__ && (id==='home'||id==='settings'))id='evaluation';current=id;query='';render();closeSidebar();window.scrollTo({top:0,behavior:'smooth'})}function render(){renderNav();let t={home:'الرئيسية',vision:'الرؤية والرسالة',cv:'السيرة الذاتية',evaluation:'عناصر التقييم',all:'جميع الشواهد',settings:'الإعدادات'}[current]||cat(current)?.name||'الرئيسية';document.getElementById('crumb').textContent=t;let root=document.getElementById('content');root.innerHTML=current==='home'?home():current==='vision'?vision():current==='cv'?cv():current==='evaluation'?evaluation():current==='all'?allEvidence():current==='settings'?settings():cat(current)?detail(cat(current)):home()}
 function intro(k,title,sub){return `<div class="page-intro"><div class="kicker">${esc(k)}</div><h1>${esc(title)}</h1><p>${esc(sub)}</p></div>`}
 function stat(label,num,ic){return `<div class="stat"><div><span class="number">${num}</span><span class="label">${label}</span></div><span class="iconbox">${ic}</span></div>`}
-function catCard(c){return `<div class="card category-card"><div class="cat-top"><span class="cat-icon">${c.icon}</span><span class="catnum">${c.id.startsWith('c')?'عنصر '+c.id.slice(1):'قسم مهني'}</span></div><h3>${esc(c.name)}</h3><p>${esc(c.description)}</p><div class="cat-foot"><span>${count(c.id)} ${count(c.id)===1?'شاهد':'شواهد'} مضافة</span><button class="btn ghost small" onclick="navigate('${c.id}')">استعراض ←</button></div></div>`}
-function home(){return `<section class="hero"><div class="eyebrow">وزارة التعليم · ${esc(state.profile.office)}</div><h1>ملف الإنجاز المهني<br><span style="font-weight:500;font-size:.72em">لمعلمة المهارات الرقمية</span></h1><p>مسيرة مهنية نحو تعليم رقمي إبداعي، توثق الممارسات التعليمية وتبرز الإنجازات وأثر التعلم.</p><div class="hero-bottom"><button class="btn" onclick="navigate('evaluation')">استعراض عناصر التقييم ←</button><span class="hero-chip">${esc(state.profile.name)}</span><span class="hero-chip">${esc(state.profile.school)}</span>${state.profile.year?`<span class="hero-chip">${esc(state.profile.year)}</span>`:''}</div></section><div class="grid stats">${stat('عناصر التقييم','11','▦')}${stat('العناصر الموثقة',filled()+' / 11','✓')}${stat('الشواهد المضافة',state.evidence.length,'▣')}${stat('اكتمال التوثيق',pct()+'%','◉')}</div><div class="mini-panel"><div class="card card-pad"><div class="evidence-head"><h3>حالة توثيق عناصر التقييم</h3><span class="tag">${filled()} من 11 عنصرًا</span></div><div class="progress"><span style="width:${pct()}%"></span></div><p class="muted" style="margin-bottom:0">يعكس المؤشر وجود شاهد واحد على الأقل لكل عنصر، ولا يمثل درجة تقييم الأداء الوظيفي.</p></div><div class="card card-pad"><h3>وصول سريع</h3><div class="quick"><button class="btn outline small" onclick="navigate('cv')">السيرة الذاتية</button><button class="btn outline small" onclick="navigate('vision')">الرؤية والرسالة</button><button class="btn outline small" onclick="navigate('all')">الأدلة والشواهد</button></div></div></div><div class="section-head"><div><h2>عناصر تقييم الأداء الوظيفي</h2><p>11 عنصرًا بحسب الصورة المرفقة، لكل منها صفحة توثيق مستقلة</p></div><button class="btn outline small" onclick="navigate('evaluation')">عرض جميع العناصر ←</button></div><div class="grid cards">${CATEGORIES.map(catCard).join('')}</div><div class="section-head"><div><h2>أقسام الإنجاز المهني</h2><p>أقسام إضافية لتنظيم الممارسات والشهادات والإنجازات</p></div></div><div class="grid cards">${EXTRAS.map(catCard).join('')}</div>`}
+function catCard(c){return `<div class="card category-card"><div class="cat-top"><span class="cat-icon">${c.icon}</span><span class="catnum">${c.id.startsWith('c')?'عنصر '+c.id.slice(1):'قسم مهني'}</span></div><h3>${esc(c.name)}</h3><p>${esc(c.description)}</p><div class="cat-foot"><span class="completion ${sectionHasContent(c.id)?'done':'pending'}">${sectionHasContent(c.id)?'✓ مكتمل':'○ غير مكتمل'}</span><small>${count(c.id)} ${count(c.id)===1?'شاهد':'شواهد'}</small><button class="btn ghost small" onclick="navigate('${c.id}')">استعراض ←</button></div></div>`}
+function home(){return `<section class="hero"><div class="eyebrow">وزارة التعليم · ${esc(state.profile.office)}</div><h1>ملف الإنجاز المهني<br><span style="font-weight:500;font-size:.72em">لمعلمة المهارات الرقمية</span></h1><p>مسيرة مهنية نحو تعليم رقمي إبداعي، توثق الممارسات التعليمية وتبرز الإنجازات وأثر التعلم.</p><div class="hero-bottom"><button class="btn" onclick="navigate('evaluation')">استعراض عناصر التقييم ←</button><span class="hero-chip">${esc(state.profile.name)}</span><span class="hero-chip">${esc(state.profile.school)}</span>${state.profile.year?`<span class="hero-chip">${esc(state.profile.year)}</span>`:''}</div></section><div class="grid stats">${stat('عناصر التقييم','11','▦')}${stat('العناصر الموثقة',filled()+' / 11','✓')}${stat('الشواهد المضافة',state.evidence.length,'▣')}${stat('اكتمال التوثيق',pct()+'%','◉')}</div><div class="mini-panel"><div class="card card-pad"><div class="evidence-head"><h3>حالة توثيق عناصر التقييم</h3><span class="tag">${filled()} من 11 عنصرًا</span></div><div class="progress"><span style="width:${pct()}%"></span></div><p class="muted" style="margin-bottom:0">يُحدَّث تلقائيًا عند إضافة شاهد أو رابط مجلد أو توثيق مهني إلى العنصر. لا يمثل درجة تقييم الأداء الوظيفي.</p></div><div class="card card-pad"><h3>وصول سريع</h3><div class="quick"><button class="btn outline small" onclick="navigate('cv')">السيرة الذاتية</button><button class="btn outline small" onclick="navigate('vision')">الرؤية والرسالة</button><button class="btn outline small" onclick="navigate('all')">الأدلة والشواهد</button></div></div></div><div class="section-head"><div><h2>عناصر تقييم الأداء الوظيفي</h2><p>11 عنصرًا بحسب الصورة المرفقة، لكل منها صفحة توثيق مستقلة</p></div><button class="btn outline small" onclick="navigate('evaluation')">عرض جميع العناصر ←</button></div><div class="grid cards">${CATEGORIES.map(catCard).join('')}</div><div class="section-head"><div><h2>أقسام الإنجاز المهني</h2><p>أقسام إضافية لتنظيم الممارسات والشهادات والإنجازات</p></div></div><div class="grid cards">${EXTRAS.map(catCard).join('')}</div>`}
 function evaluation(){return intro('الأداء الوظيفي','عناصر تقييم الأداء الوظيفي','جميع العناصر الإحدى عشرة الواردة في الصورة المرجعية، مع توثيق مستقل للأدلة والشواهد.')+`<div class="grid stats">${stat('إجمالي العناصر',11,'▦')}${stat('العناصر الموثقة',filled(),'✓')}${stat('العناصر دون شواهد',11-filled(),'○')}${stat('اكتمال التوثيق',pct()+'%','↗')}</div><div class="section-head"><h2>استعراض العناصر</h2><div class="searchwrap"><input class="search" id="catSearch" placeholder="ابحثي عن عنصر تقييم..." oninput="filterCategories(this.value)" aria-label="بحث عناصر التقييم"></div></div><div id="catlist" class="grid cards">${CATEGORIES.map(catCard).join('')}</div>`}
 function filterCategories(q){document.getElementById('catlist').innerHTML=CATEGORIES.filter(c=>c.name.includes(q)||c.description.includes(q)).map(catCard).join('')||'<div class="empty">لا توجد عناصر مطابقة للبحث.</div>'}
 function vision(){return intro('الهوية المهنية','الرؤية والرسالة والقيم','مرتكزات توجه الممارسة التعليمية والتطوير المهني المستمر.')+`<div class="grid two-cols"><div class="card card-pad"><h3>◉ الرؤية</h3><p class="quote">«${esc(state.vision)}»</p></div><div class="card card-pad"><h3>✦ الرسالة</h3><p class="quote" style="font-size:15px!important">«${esc(state.mission)}»</p></div></div><div class="section-head"><h2>الأهداف المهنية</h2></div><div class="card card-pad"><div class="numbered-list">${state.goals.map((g,i)=>`<div><span class="num-dot">${i+1}</span><span>${esc(g)}</span></div>`).join('')}</div></div><div class="section-head"><h2>القيم المهنية</h2></div><div class="quick">${['الإبداع','المسؤولية','التعاون','الإتقان','التعلم المستمر','المواطنة الرقمية','التميز'].map(x=>`<span class="tag" style="font-size:13px;padding:8px 18px">${x}</span>`).join('')}</div><div class="page-tools"><button class="btn outline" onclick="openProfileModal('vision')">✎ تعديل الرؤية والرسالة</button></div>`}
 function cv(){let p=state.profile,items=[['الاسم',p.name],['المسمى الوظيفي',p.job],['الجهة','وزارة التعليم'],['الإدارة التعليمية',p.office],['المدرسة',p.school],['العام الدراسي',p.year],['المؤهل العلمي',p.qualification],['التخصص',p.specialty],['سنوات الخبرة',p.experience],['المهارات المهنية',p.skills],['الدورات التدريبية',p.training],['البريد المهني',p.email]];return intro('التعريف المهني','السيرة الذاتية','البيانات الأساسية والخبرات المهنية. تُترك المعلومات غير المدخلة دون افتراض أو اختلاق.')+`<div class="card card-pad"><div class="evidence-head"><div><h3 style="font-size:19px">${esc(p.name)}</h3><p class="muted">${esc(p.job)} · ${esc(p.school)}</p></div><button class="btn outline small no-print" onclick="openProfileModal('cv')">✎ تعديل البيانات</button></div><div class="cv-grid">${items.map(([k,v])=>`<div class="cv-item"><label>${esc(k)}</label><strong>${v?esc(v):'<span style="font-weight:400;color:#9bacaa">لم يُدخل بعد</span>'}</strong></div>`).join('')}</div></div><div class="page-tools"><button class="btn outline" onclick="window.print()">⎙ طباعة الصفحة / حفظ PDF</button></div>`}
 function noteFields(id){let n=state.notes[id]||{};if(window.__PUBLISHED_SNAPSHOT__)return `<div class="card card-pad"><h3>التوثيق المهني والأثر</h3>${[['الممارسات المنفذة',n.practices],['الأثر التعليمي',n.impact],['التأمل المهني',n.reflection],['خطوات التطوير',n.improve]].filter(x=>x[1]).map(x=>`<div class="feature-box"><strong>${esc(x[0])}</strong>${esc(x[1])}</div>`).join('')||'<p class="muted">لم تُضف ملاحظات لهذا العنصر.</p>'}</div>`;return `<div class="card card-pad"><h3>التوثيق المهني والتأمل</h3><div class="form-grid"><div class="field full"><label>الممارسات المنفذة</label><textarea id="notes-practices" placeholder="اكتبي الممارسات التي نُفذت بالفعل...">${esc(n.practices||'')}</textarea></div><div class="field full"><label>الأثر التعليمي</label><textarea id="notes-impact" placeholder="اكتبي أثر الممارسات أو النتائج الموثقة...">${esc(n.impact||'')}</textarea></div><div class="field"><label>التأمل المهني</label><textarea id="notes-reflection" placeholder="نقاط القوة وفرص التحسين...">${esc(n.reflection||'')}</textarea></div><div class="field"><label>خطوات التطوير</label><textarea id="notes-improve" placeholder="إجراءات التحسين المستقبلية...">${esc(n.improve||'')}</textarea></div></div><div class="page-tools"><button class="btn small" onclick="saveNotes('${id}')">حفظ التوثيق</button><span class="hint">تحفظ هذه النصوص محليًا على الجهاز الحالي.</span></div></div>`}
-function detail(c){return intro(c.id.startsWith('c')?'عنصر التقييم رقم '+c.id.slice(1):'قسم الإنجاز المهني',c.name,c.description)+`<div class="page-tools"><button class="btn" onclick="openEvidenceModal('${c.id}')">＋ إضافة شاهد لهذا العنصر</button><button class="btn outline" onclick="navigate('evaluation')">↩ عناصر التقييم</button></div><div class="grid two-cols"><div class="card card-pad"><h3>الممارسات المهنية المقترحة للتوثيق</h3>${c.practices?`<ul class="mini-list">${c.practices.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:'<p>أدرجي في هذا القسم الممارسات المهنية المرتبطة به مدعومة بأدلة وشواهد حقيقية.</p>'}<p class="muted">هذه أمثلة إرشادية وليست إثباتًا لتنفيذ الممارسة.</p></div><div class="card card-pad"><h3>ملخص توثيق العنصر</h3><div class="stat" style="box-shadow:none"><div><span class="number">${count(c.id)}</span><span class="label">شواهد مضافة</span></div><span class="iconbox">▣</span></div><div class="feature-box"><strong>حالة التوثيق</strong>${count(c.id)?'يتضمن هذا العنصر روابط لشواهد مضافة.':'لم تُضف شواهد لهذا العنصر بعد.'}</div></div></div><div class="section-head"><div><h2>الأدلة والشواهد</h2><p>روابط المستندات والمجلدات الداعمة لهذا العنصر</p></div></div>${evidenceList(state.evidence.filter(e=>e.category===c.id))}<div class="section-head"><h2>الأثر والتأمل والتطوير</h2></div>${noteFields(c.id)}`}
-function evidenceList(list){if(!list.length)return `<div class="empty"><div class="empty-icon">▤</div><b>لا توجد شواهد مضافة حتى الآن</b><p>أضيفي رابط الملف أو المجلد من Google Drive، وسيتاح فتحه مباشرة للمراجعة وفق صلاحيات مشاركته.</p><button class="btn small" onclick="openEvidenceModal('${cat(current)?current:''}')">＋ إضافة أول شاهد</button></div>`;return `<div>${list.map(e=>`<div class="evidence"><div style="min-width:0;flex:1"><div class="evtitle">▣ ${esc(e.title)}</div><div class="evmeta">${esc(cat(e.category)?.name||'قسم غير معروف')} ${e.date?' · '+esc(e.date):''} ${e.tag?' · '+esc(e.tag):''}</div>${e.desc?`<div class="evdesc">${esc(e.desc)}</div>`:''}</div><div class="evactions"><a class="btn small" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">↗ فتح الشاهد</a><button class="btn outline small" onclick="openEvidenceModal(null,'${esc(e.id)}')">تعديل</button><button class="btn danger small" onclick="deleteEvidence('${esc(e.id)}')">حذف</button></div></div>`).join('')}</div>`}
+function detail(c){return intro(c.id.startsWith('c')?'عنصر التقييم رقم '+c.id.slice(1):'قسم الإنجاز المهني',c.name,c.description)+`<div class="page-tools"><button class="btn" onclick="openEvidenceModal('${c.id}')">＋ إضافة شاهد لهذا العنصر</button><button class="btn outline" onclick="navigate('evaluation')">↩ عناصر التقييم</button></div><div class="grid two-cols"><div class="card card-pad"><h3>الممارسات المهنية المقترحة للتوثيق</h3>${c.practices?`<ul class="mini-list">${c.practices.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:'<p>أدرجي في هذا القسم الممارسات المهنية المرتبطة به مدعومة بأدلة وشواهد حقيقية.</p>'}<p class="muted">هذه أمثلة إرشادية وليست إثباتًا لتنفيذ الممارسة.</p></div><div class="card card-pad"><h3>ملخص توثيق العنصر</h3><div class="stat" style="box-shadow:none"><div><span class="number">${count(c.id)}</span><span class="label">شواهد مضافة</span></div><span class="iconbox">▣</span></div><div class="feature-box"><strong>حالة التوثيق</strong>${sectionHasContent(c.id)?'✓ مكتمل مبدئيًا: يوجد محتوى مضاف لهذا القسم.':'○ غير مكتمل: أضيفي شاهدًا أو رابط مجلد أو توثيقًا مهنيًا.'}</div></div></div><div class="section-head"><div><h2>الأدلة والشواهد</h2><p>روابط المستندات والمجلدات الداعمة لهذا العنصر</p></div></div>${evidenceList(state.evidence.filter(e=>e.category===c.id))}<div class="section-head"><h2>الأثر والتأمل والتطوير</h2></div>${noteFields(c.id)}`}
+function evidenceList(list){if(!list.length)return `<div class="empty"><div class="empty-icon">▤</div><b>لا توجد شواهد مضافة حتى الآن</b><p>أضيفي رابط الملف أو المجلد من Google Drive، وسيتاح فتحه مباشرة للمراجعة وفق صلاحيات مشاركته.</p><button class="btn small edit-control" onclick="openEvidenceModal('${cat(current)?current:''}')">＋ إضافة أول شاهد</button></div>`;return `<div>${list.map(e=>`<div class="evidence"><div style="min-width:0;flex:1"><div class="evtitle">▣ ${esc(e.title)}</div><div class="evmeta">${esc(cat(e.category)?.name||'قسم غير معروف')} ${e.date?' · '+esc(e.date):''} ${e.tag?' · '+esc(e.tag):''}</div>${e.desc?`<div class="evdesc">${esc(e.desc)}</div>`:''}</div><div class="evactions"><a class="btn small" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">↗ فتح الشاهد</a><button class="btn outline small" onclick="openEvidenceModal(null,'${esc(e.id)}')">تعديل</button><button class="btn danger small" onclick="deleteEvidence('${esc(e.id)}')">حذف</button></div></div>`).join('')}</div>`}
 function allEvidence(){let list=state.evidence.filter(e=>(!query||[e.title,e.desc,e.tag,cat(e.category)?.name].some(v=>String(v||'').includes(query))));return intro('أرشيف الشواهد','جميع الأدلة والشواهد','استعراض مركزي للروابط المضافة إلى عناصر التقييم والأقسام المهنية.')+`<div class="page-tools"><input class="search" style="max-width:380px" placeholder="ابحثي باسم الشاهد أو العنصر..." value="${esc(query)}" oninput="query=this.value;document.getElementById('evidenceArea').innerHTML=evidenceList(state.evidence.filter(e=>[e.title,e.desc,e.tag,cat(e.category)?.name].some(v=>String(v||'').includes(query))))"><button class="btn" onclick="openEvidenceModal()">＋ إضافة شاهد</button></div><div id="evidenceArea">${evidenceList(list)}</div>`}
 function settings(){return intro('إدارة الملف','الإعدادات والنسخ الاحتياطي','إدارة بيانات المعلمة والنسخ الاحتياطية وروابط الأدلة. لا تتطلب تشغيل خادم.')+`<div class="grid two-cols"><div class="card card-pad"><h3>البيانات المهنية</h3><p>تعديل اسم المعلمة، المدرسة، العام الدراسي والبيانات المرتبطة بالسيرة الذاتية.</p><button class="btn outline" onclick="openProfileModal('cv')">✎ تعديل البيانات</button></div><div class="card card-pad"><h3>النسخة الاحتياطية</h3><p>احفظي نسخة من البيانات والشواهد بصيغة JSON، أو استوردي نسخة سابقة على جهاز آخر.</p><div class="quick"><button class="btn" onclick="exportData()">↓ تصدير البيانات</button><button class="btn outline" onclick="document.getElementById('importFile').click()">↑ استيراد البيانات</button></div></div></div><div class="note"><b>تنبيه مهم:</b> روابط الشواهد والملاحظات محفوظة في تخزين المتصفح على هذا الجهاز فقط. لا توجد مزامنة تلقائية مع Google Drive أو الأجهزة الأخرى. استخدام التصفح الخاص أو حذف بيانات المتصفح قد يؤدي لفقدانها. احفظي نسخًا احتياطية بانتظام.</div><div class="card card-pad"><h3>كيفية ربط شاهد من Google Drive</h3><div class="numbered-list"><div><span class="num-dot">1</span>افتحي الملف أو المجلد المطلوب في Google Drive.</div><div><span class="num-dot">2</span>انسخي رابط المشاركة، وتحققي من أن المقيّمة لديها الإذن المناسب لعرضه.</div><div><span class="num-dot">3</span>اضغطي «إضافة شاهد»، وحددي العنصر، والصقي الرابط، واكتبي اسمًا واضحًا للشاهد.</div><div><span class="num-dot">4</span>احفظي الشاهد واختبري فتحه من حساب المقيّمة عند الإمكان.</div></div></div><div class="page-tools"><button class="btn danger" onclick="resetData()">إعادة ضبط البيانات المحلية</button></div>`}
 function openModal(title,html){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=html;document.getElementById('modalLayer').classList.add('show');document.body.style.overflow='hidden'}function closeModal(){document.getElementById('modalLayer').classList.remove('show');document.body.style.overflow=''}
 function openEvidenceModal(category,editing){let e=editing?state.evidence.find(x=>x.id===editing):null;editId=e?.id||null;let selected=e?.category||category||'c1';openModal(e?'تعديل الشاهد':'إضافة شاهد جديد',`<form id="evForm" onsubmit="submitEvidence(event)"><div class="form-grid"><div class="field full"><label for="evtitle">عنوان الشاهد *</label><input required id="evtitle" maxlength="180" value="${esc(e?.title||'')}" placeholder="مثال: تقرير تطبيق استراتيجية التعلم باللعب"></div><div class="field"><label for="evcat">عنصر التقييم / القسم *</label><select required id="evcat">${ALL.map(c=>`<option value="${c.id}" ${selected===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div><div class="field"><label for="evdate">تاريخ الشاهد</label><input id="evdate" type="date" value="${esc(e?.date||'')}"></div><div class="field full"><label for="evurl">رابط Google Drive أو رابط الشاهد *</label><input type="url" required id="evurl" dir="ltr" style="text-align:left" value="${esc(e?.url||'')}" placeholder="https://drive.google.com/..."></div><div class="field full"><label for="evdesc">وصف مختصر</label><textarea id="evdesc" placeholder="ما الذي يوثقه هذا الشاهد؟">${esc(e?.desc||'')}</textarea></div><div class="field full"><label for="evtag">وسم أو تصنيف (اختياري)</label><input id="evtag" maxlength="90" value="${esc(e?.tag||'')}" placeholder="مثال: تغذية راجعة / ورشة / تقرير"></div></div><p class="hint">إضافة الرابط لا تغيّر صلاحيات Google Drive. تأكدي من توفر حق العرض للمقيّمة.</p><div class="modal-footer"><button type="submit" class="btn">حفظ الشاهد</button><button type="button" class="btn outline" onclick="closeModal()">إلغاء</button></div></form>`)}
 function submitEvidence(ev){ev.preventDefault();let title=document.getElementById('evtitle').value.trim(),url=document.getElementById('evurl').value.trim(),category=document.getElementById('evcat').value;if(!title||!isValidUrl(url)||!cat(category)){toast('تحققي من عنوان الشاهد والرابط والعنصر.');return}let obj={id:editId||('ev_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)),title,url,category,date:document.getElementById('evdate').value,desc:document.getElementById('evdesc').value.trim(),tag:document.getElementById('evtag').value.trim()};let idx=state.evidence.findIndex(x=>x.id===editId);if(idx>=0)state.evidence[idx]=obj;else state.evidence.unshift(obj);save();closeModal();render();toast('تم حفظ الشاهد بنجاح')}
 function deleteEvidence(id){if(!confirm('هل تريدين حذف رابط هذا الشاهد من ملف الإنجاز؟ (لن يُحذف الملف من Google Drive)'))return;state.evidence=state.evidence.filter(e=>e.id!==id);save();render();toast('تم حذف الرابط من الملف')}
-function saveNotes(id){state.notes[id]={practices:document.getElementById('notes-practices').value,impact:document.getElementById('notes-impact').value,reflection:document.getElementById('notes-reflection').value,improve:document.getElementById('notes-improve').value};save();toast('تم حفظ التوثيق المهني')}
+function saveNotes(id){state.notes[id]={...(state.notes[id]||{}),practices:document.getElementById('notes-practices').value,impact:document.getElementById('notes-impact').value,reflection:document.getElementById('notes-reflection').value,improve:document.getElementById('notes-improve').value};save();render();toast('تم حفظ التوثيق وتحديث حالة الاكتمال تلقائيًا')}
 function openProfileModal(kind){if(kind==='vision'){openModal('تعديل الرؤية والرسالة',`<form onsubmit="saveVision(event)"><div class="field"><label>الرؤية</label><textarea id="vvision" style="min-height:105px">${esc(state.vision)}</textarea></div><div class="field" style="margin-top:13px"><label>الرسالة</label><textarea id="vmission" style="min-height:105px">${esc(state.mission)}</textarea></div><div class="modal-footer"><button class="btn" type="submit">حفظ التعديلات</button><button class="btn outline" type="button" onclick="closeModal()">إلغاء</button></div></form>`);return}let fields=[['name','الاسم'],['job','المسمى الوظيفي'],['school','المدرسة'],['office','الإدارة التعليمية'],['year','العام الدراسي'],['qualification','المؤهل العلمي'],['specialty','التخصص'],['experience','سنوات الخبرة'],['skills','المهارات المهنية'],['training','الدورات التدريبية'],['email','البريد المهني']];openModal('تعديل البيانات المهنية',`<form onsubmit="saveProfile(event)"><div class="form-grid">${fields.map(([k,label])=>`<div class="field ${['skills','training'].includes(k)?'full':''}"><label for="p_${k}">${label}</label>${['skills','training'].includes(k)?`<textarea id="p_${k}">${esc(state.profile[k])}</textarea>`:`<input id="p_${k}" value="${esc(state.profile[k])}">`}</div>`).join('')}</div><div class="modal-footer"><button class="btn" type="submit">حفظ البيانات</button><button class="btn outline" type="button" onclick="closeModal()">إلغاء</button></div></form>`)}
 function saveVision(ev){ev.preventDefault();state.vision=document.getElementById('vvision').value.trim();state.mission=document.getElementById('vmission').value.trim();save();closeModal();render();toast('تم حفظ الرؤية والرسالة')}
 function saveProfile(ev){ev.preventDefault();Object.keys(BASE.profile).forEach(k=>{let inp=document.getElementById('p_'+k);if(inp)state.profile[k]=inp.value.trim()});save();closeModal();render();toast('تم حفظ البيانات المهنية')}
 function exportData(){let blob=new Blob([JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2)],{type:'application/json;charset=utf-8'});let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='نسخة_احتياطية_ملف_الإنجاز.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('تم إنشاء ملف النسخة الاحتياطية')}
-async function importData(ev){let file=ev.target.files?.[0];if(!file)return;try{let data=JSON.parse(await file.text());if(!data||!data.profile||!Array.isArray(data.evidence))throw Error('format');if(!confirm('استيراد النسخة سيستبدل بيانات الملف الحالية. هل تريدين المتابعة؟'))return;let safeEvidence=data.evidence.filter(e=>e&&typeof e.title==='string'&&typeof e.url==='string'&&isValidUrl(e.url)&&cat(e.category)).map(e=>({id:String(e.id||'ev_'+Math.random()),title:e.title,url:e.url,category:e.category,date:String(e.date||''),desc:String(e.desc||''),tag:String(e.tag||'')}));state={profile:{...BASE.profile,...Object.fromEntries(Object.keys(BASE.profile).map(k=>[k,String(data.profile[k]||'')]))},vision:typeof data.vision==='string'?data.vision:BASE.vision,mission:typeof data.mission==='string'?data.mission:BASE.mission,goals:Array.isArray(data.goals)?data.goals.filter(g=>typeof g==='string'):BASE.goals,evidence:safeEvidence,notes:(data.notes&&typeof data.notes==='object'&&!Array.isArray(data.notes))?data.notes:{},folders:(data.folders&&typeof data.folders==='object'&&!Array.isArray(data.folders))?Object.fromEntries(Object.entries(data.folders).filter(([k,v])=>cat(k)&&typeof v==='string'&&isValidUrl(v))):{}};save();navigate('home');toast('تم استيراد النسخة الاحتياطية بنجاح')}catch(e){toast('ملف النسخة الاحتياطية غير صالح')}finally{ev.target.value=''}}
+async function importData(ev){let file=ev.target.files?.[0];if(!file)return;try{let data=JSON.parse(await file.text());if(!data||!data.profile||!Array.isArray(data.evidence))throw Error('format');if(!confirm('استيراد النسخة سيستبدل بيانات الملف الحالية. هل تريدين المتابعة؟'))return;let safeEvidence=data.evidence.filter(e=>e&&typeof e.title==='string'&&typeof e.url==='string'&&isValidUrl(e.url)&&cat(e.category)).map(e=>({id:String(e.id||'ev_'+Math.random()),title:e.title,url:e.url,category:e.category,date:String(e.date||''),desc:String(e.desc||''),tag:String(e.tag||'')}));state={profile:{...BASE.profile,...Object.fromEntries(Object.keys(BASE.profile).map(k=>[k,String(data.profile[k]||'')]))},vision:typeof data.vision==='string'?data.vision:BASE.vision,mission:typeof data.mission==='string'?data.mission:BASE.mission,goals:Array.isArray(data.goals)?data.goals.filter(g=>typeof g==='string'):BASE.goals,evidence:safeEvidence,initiatives:(Array.isArray(data.initiatives)?data.initiatives:[]).filter(x=>x&&typeof x.title==='string'&&x.title.trim()).map(x=>({id:String(x.id||'initiative_'+Math.random().toString(36).slice(2)),title:String(x.title).slice(0,180),type:String(x.type||'مبادرة تعليمية').slice(0,80),date:String(x.date||''),description:String(x.description||''),goals:String(x.goals||''),impact:String(x.impact||''),url:typeof x.url==='string'&&isValidUrl(x.url)?x.url:'',preview:typeof x.preview==='string'&&isValidUrl(x.preview)?x.preview:''})),notes:(data.notes&&typeof data.notes==='object'&&!Array.isArray(data.notes))?data.notes:{},folders:(data.folders&&typeof data.folders==='object'&&!Array.isArray(data.folders))?Object.fromEntries(Object.entries(data.folders).filter(([k,v])=>cat(k)&&typeof v==='string'&&isValidUrl(v))):{}};save();navigate('home');toast('تم استيراد النسخة الاحتياطية بنجاح')}catch(e){toast('ملف النسخة الاحتياطية غير صالح')}finally{ev.target.value=''}}
 function resetData(){if(confirm('هل تريدين إزالة جميع الشواهد والتعديلات المحلية؟ هذا الإجراء لا يمكن التراجع عنه دون نسخة احتياطية.')){state=structuredClone(BASE);save();navigate('home');toast('أُعيد ضبط البيانات المحلية')}}
 function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('overlay').classList.toggle('show')}function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
 let toastTimer;function toast(msg){let el=document.getElementById('toast');el.textContent=msg;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',3400)}document.getElementById('modalLayer').addEventListener('click',e=>{if(e.target.id==='modalLayer')closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
@@ -87,7 +254,7 @@ function modeButton(){if(window.__PUBLISHED_SNAPSHOT__)return `<span class="tag"
 function toggleEvaluator(){if(window.__PUBLISHED_SNAPSHOT__)return;evaluatorMode=!evaluatorMode;document.body.classList.toggle('evaluator',evaluatorMode);if(evaluatorMode&&current==='settings')current='evaluation';render();toast(evaluatorMode?'وضع العرض مفعل: أدوات التحرير مخفية للعرض فقط، وليس حماية بكلمة مرور.':'تمت العودة لوضع التحرير')}
 function exportReviewer(){
   if(window.__PUBLISHED_SNAPSHOT__)return;
-  if(!state.evidence.length && !Object.keys(state.folders||{}).length && !confirm('لا توجد روابط شواهد أو مجلدات حاليًا. هل تريدين تصدير نسخة فارغة للمقيّمة؟'))return;
+  if(!state.evidence.length && !Object.keys(state.folders||{}).length && !(state.initiatives||[]).length && !confirm('لا توجد شواهد أو مبادرات حاليًا. هل تريدين تصدير نسخة فارغة للمقيّمة؟'))return;
   const snapshot=JSON.stringify(state).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
   const doc='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
   const output=doc.replace('<script>', '<script>window.__PUBLISHED_SNAPSHOT__='+snapshot+';<'+'/script><script>');
@@ -100,11 +267,11 @@ function editFolder(id){if(evaluatorMode)return;let c=cat(id);if(!c)return;let n
 function folderSection(c){let link=folderUrl(c.id);return `<div class="folder-strip"><div><strong>▤ مجلد الشواهد على Google Drive</strong><p>${link?'رابط المجلد متاح — تأكدي من منح المقيّمة صلاحية العرض.':'لم يُربط مجلد لهذا العنصر بعد. يمكن إضافة شواهد فردية أيضًا.'}</p></div><div class="quick">${link?`<a class="btn outline" href="${esc(link)}" target="_blank" rel="noopener noreferrer">↗ فتح مجلد الشواهد</a>`:''}<button class="btn outline edit-control" onclick="editFolder('${c.id}')">${link?'✎ تعديل رابط المجلد':'＋ ربط مجلد Drive'}</button></div></div>`}
 function qualitySection(c){let v=(state.notes[c.id]||{}).quality||{};let checks=[['dated','تواريخ الأدلة واضحة'],['relevance','الأدلة مرتبطة بالعنصر'],['privacy','خصوصية الطالبات محفوظة']];return `<div class="card card-pad" style="margin:20px 0"><div class="evidence-head"><h3>قائمة مراجعة الشواهد</h3><span class="tag">مراجعة ذاتية، لا تمثل تقييمًا رسميًا</span></div><div class="quality-grid">${checks.map(([id,t])=>`<label><input type="checkbox" ${v[id]?'checked':''} onchange="setQuality('${c.id}','${id}',this.checked)" ${evaluatorMode?'disabled':''}>${t}</label>`).join('')}</div></div>`}
 function setQuality(id,key,checked){if(evaluatorMode)return;state.notes[id]??={};state.notes[id].quality??={};state.notes[id].quality[key]=checked;save();toast('حُفظت المراجعة الذاتية')}
-function enhancedHome(){let missing=CATEGORIES.filter(c=>!count(c.id)&&!folderUrl(c.id));return `<div class="mode-banner"><span><strong>✦ لوحة المعلمة</strong> · أضيفي الشواهد، ثم اضغطي «إنشاء نسخة المقيّمة» وارفعي reviewer.html إلى GitHub. أي تعديل جديد يتطلب تصدير النسخة ورفعها مرة أخرى.</span><button onclick="navigate('report')">عرض تقرير التوثيق ←</button></div>${home()}<div class="card card-pad" style="margin-top:22px"><div class="evidence-head"><h3>العناصر التي تحتاج إلى توثيق</h3><span class="tag">${missing.length} عناصر دون شاهد أو مجلد</span></div>${missing.length?`<div class="grid cards">${missing.slice(0,6).map(c=>`<button class="card" style="text-align:right;padding:12px;border:1px solid #e1ebe8" onclick="navigate('${c.id}')"><strong>${esc(c.name)}</strong><p class="muted" style="margin:4px 0 0">إضافة شاهد أو رابط مجلد ←</p></button>`).join('')}</div>`:'<p>جميع العناصر مرتبطة على الأقل بشاهد أو مجلد. راجعي دقة الأدلة وصلاحيات عرضها.</p>'}</div>`}
+function enhancedHome(){let missing=CATEGORIES.filter(c=>!sectionHasContent(c.id));return `<div class="mode-banner"><span><strong>✦ لوحة المعلمة</strong> · أضيفي الشواهد، ثم اضغطي «إنشاء نسخة المقيّمة» وارفعي reviewer.html إلى GitHub. أي تعديل جديد يتطلب تصدير النسخة ورفعها مرة أخرى.</span><button onclick="navigate('report')">عرض تقرير التوثيق ←</button></div>${home()}<div class="card card-pad" style="margin-top:22px"><div class="evidence-head"><h3>العناصر التي تحتاج إلى توثيق</h3><span class="tag">${missing.length} عناصر دون توثيق</span></div>${missing.length?`<div class="grid cards">${missing.slice(0,6).map(c=>`<button class="card" style="text-align:right;padding:12px;border:1px solid #e1ebe8" onclick="navigate('${c.id}')"><strong>${esc(c.name)}</strong><p class="muted" style="margin:4px 0 0">إضافة محتوى أو شاهد ←</p></button>`).join('')}</div>`:'<p>تحتوي جميع العناصر على توثيق أولي. راجعي جودة الشواهد وصلاحيات عرضها.</p>'}</div>`}
 function enhancedDetail(c){return detail(c).replace('<div class="page-tools">',folderSection(c)+'<div class="page-tools">')+qualitySection(c)}
 function enhancedEvaluation(){return `<div class="page-tools"><button class="btn outline" onclick="navigate('report')">▤ تقرير حالة التوثيق</button><button class="btn outline edit-control" onclick="navigate('settings')">⚙ إدارة الملف</button></div>`+evaluation()}
 function safeLink(href,label){return isValidUrl(href)?`<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`:'—'}
-function report(){let total=state.evidence.length,linked=CATEGORIES.filter(c=>count(c.id)||folderUrl(c.id)).length;return intro('تقرير شامل','ملخص توثيق ملف الإنجاز','عرض العناصر والشواهد المرتبطة بها بصورة منظمة للطباعة أو الحفظ بصيغة PDF.')+`<div class="report-actions page-tools no-print"><button class="btn" onclick="window.print()">⎙ طباعة التقرير / حفظ PDF</button><button class="btn outline" onclick="navigate('evaluation')">العودة لعناصر التقييم</button></div><div class="card card-pad"><div class="report-header"><h3>ملف الإنجاز المهني | ${esc(state.profile.name)}</h3><p>${esc(state.profile.job)} · ${esc(state.profile.school)} · ${esc(state.profile.year||'العام الدراسي غير محدد')}</p></div><div class="report-kpi"><span>عناصر التقييم: <strong>11</strong></span><span>العناصر المرتبطة بشواهد أو مجلدات: <strong>${linked}</strong></span><span>الشواهد الفردية: <strong>${total}</strong></span><span>نسبة التغطية: <strong>${Math.round(linked/11*100)}%</strong></span></div><table class="report-table"><thead><tr><th style="width:40px">م</th><th>عنصر التقييم</th><th>الشواهد الفردية</th><th>المجلد</th><th>الحالة</th></tr></thead><tbody>${CATEGORIES.map((c,i)=>`<tr><td>${i+1}</td><td><strong>${esc(c.name)}</strong></td><td>${count(c.id)?state.evidence.filter(e=>e.category===c.id).map(e=>safeLink(e.url,e.title)).join('<hr style="border:0;border-top:1px solid #eee">'):'—'}</td><td>${folderUrl(c.id)?safeLink(folderUrl(c.id),'فتح المجلد'):'—'}</td><td>${count(c.id)||folderUrl(c.id)?'مرتبط بأدلة':'بحاجة لتوثيق'}</td></tr>`).join('')}</tbody></table><p class="muted">ملاحظة: تعرض هذه الصفحة وجود الروابط وعددها فقط؛ ولا تتحقق من محتواها أو صلاحية الوصول إليها، ولا تمثل درجة تقييم الأداء.</p></div>`}
+function report(){let total=state.evidence.length,linked=CATEGORIES.filter(c=>sectionHasContent(c.id)).length;return intro('تقرير شامل','ملخص توثيق ملف الإنجاز','عرض العناصر والشواهد المرتبطة بها بصورة منظمة للطباعة أو الحفظ بصيغة PDF.')+`<div class="report-actions page-tools no-print"><button class="btn" onclick="window.print()">⎙ طباعة التقرير / حفظ PDF</button><button class="btn outline" onclick="navigate('evaluation')">العودة لعناصر التقييم</button></div><div class="card card-pad"><div class="report-header"><h3>ملف الإنجاز المهني | ${esc(state.profile.name)}</h3><p>${esc(state.profile.job)} · ${esc(state.profile.school)} · ${esc(state.profile.year||'العام الدراسي غير محدد')}</p></div><div class="report-kpi"><span>عناصر التقييم: <strong>11</strong></span><span>العناصر التي تحتوي على توثيق: <strong>${linked}</strong></span><span>الشواهد الفردية: <strong>${total}</strong></span><span>نسبة التغطية: <strong>${Math.round(linked/11*100)}%</strong></span></div><table class="report-table"><thead><tr><th style="width:40px">م</th><th>عنصر التقييم</th><th>الشواهد الفردية</th><th>المجلد</th><th>الحالة</th></tr></thead><tbody>${CATEGORIES.map((c,i)=>`<tr><td>${i+1}</td><td><strong>${esc(c.name)}</strong></td><td>${count(c.id)?state.evidence.filter(e=>e.category===c.id).map(e=>safeLink(e.url,e.title)).join('<hr style="border:0;border-top:1px solid #eee">'):'—'}</td><td>${folderUrl(c.id)?safeLink(folderUrl(c.id),'فتح المجلد'):'—'}</td><td>${sectionHasContent(c.id)?'مكتمل مبدئيًا':'غير مكتمل'}</td></tr>`).join('')}</tbody></table><p class="muted">ملاحظة: تعني عبارة «مكتمل مبدئيًا» إضافة محتوى إلى العنصر (شاهد أو مجلد أو توثيق مهني)، ولا تعني التأكد من جودة الشواهد أو تحقيق متطلبات التقييم رسميًا. تأكدي من صلاحيات Google Drive.</p></div>`}
 const oldRenderNav=renderNav;
 renderNav=function(){oldRenderNav();let nav=document.getElementById('nav');let item=navitem('report','تقرير التوثيق','▤');let anchor=nav.querySelector('.nav-title:last-of-type');if(anchor)anchor.insertAdjacentHTML('beforebegin',item);else nav.insertAdjacentHTML('beforeend',item);nav.querySelectorAll('.nav-btn').forEach(b=>{let t=b.textContent.trim();if(t.includes('الإعدادات والنسخ'))b.dataset.private='1';if(window.__PUBLISHED_SNAPSHOT__ && (/الرئيسية|تقرير التوثيق/.test(t)))b.remove()});};
 render=function(){renderNav();let t={home:'الرئيسية',vision:'الرؤية والرسالة',cv:'السيرة الذاتية',evaluation:'عناصر التقييم',all:'جميع الشواهد',settings:'الإعدادات',report:'تقرير التوثيق'}[current]||cat(current)?.name||'الرئيسية';document.getElementById('crumb').textContent=t;let root=document.getElementById('content');root.innerHTML=current==='home'?enhancedHome():current==='vision'?vision():current==='cv'?cv():current==='evaluation'?enhancedEvaluation():current==='all'?allEvidence():current==='settings'?settings():current==='report'?report():cat(current)?enhancedDetail(cat(current)):enhancedHome();document.querySelectorAll('.top-actions').forEach(el=>{let prev=el.querySelector('.mode-toggle');if(prev)prev.remove();el.insertAdjacentHTML('afterbegin',`<span class="mode-toggle">${modeButton()}</span>`)});document.body.classList.toggle('evaluator',evaluatorMode);if(evaluatorMode){root.querySelectorAll('button').forEach(b=>{let text=b.textContent||'',fn=b.getAttribute('onclick')||'';if(/إضافة شاهد|تعديل|حذف|حفظ|إدارة|استيراد|تصدير|ربط مجلد/.test(text)||/openEvidenceModal|openProfileModal|saveNotes|deleteEvidence|editFolder|resetData/.test(fn))b.classList.add('edit-control')});root.querySelectorAll('textarea,input:not([type="search"]),select').forEach(b=>b.disabled=true)}};
@@ -112,6 +279,337 @@ const oldOpenEvidenceModal=openEvidenceModal;
 openEvidenceModal=function(...args){if(evaluatorMode){toast('عرض المقيّمة لا يسمح بتعديل البيانات');return}return oldOpenEvidenceModal(...args)};
 const oldSettings=settings;
 settings=function(){return oldSettings()+`<div class="card card-pad" style="margin-top:18px"><h3>ترقية تنظيم الشواهد</h3><p>يمكن الآن ربط مجلد Drive مستقل لكل عنصر من صفحة العنصر، وإظهار جميع الروابط في تقرير موحد. حفظ البيانات يتم محليًا ويمكن تصديرها للاستعادة على جهاز آخر.</p><button class="btn outline" onclick="navigate('report')">▤ استعراض التقرير</button></div>`};
+
+
+/* تطوير الإصدار الثالث: حالة اكتمال تلقائية + إضافة المبادرات مباشرة من الواجهة */
+function hasWrittenContent(id){
+ const n=state.notes?.[id]||{};
+ return ['practices','impact','reflection','improve'].some(k=>String(n[k]||'').trim().length>0);
+}
+function sectionHasContent(id){
+ return count(id)>0||!!folderUrl(id)||hasWrittenContent(id)||(id==='x3'&&state.initiatives.length>0);
+}
+function openInitiativeModal(editing){
+ if(evaluatorMode){toast('لا يمكن تعديل المبادرات في عرض المقيّمة');return;}
+ const item=editing?state.initiatives.find(x=>x.id===editing):null;
+ const types=['مبادرة تعليمية','مشروع رقمي','برنامج مدرسي','مسابقة','نشاط تفاعلي','مشاركة مجتمعية'];
+ openModal(item?'تعديل مبادرة أو مشروع':'إضافة مبادرة أو مشروع',`<form id="initiativeForm" onsubmit="submitInitiative(event)">
+ <input id="init-id" type="hidden" value="${esc(item?.id||'')}">
+ <div class="form-grid">
+ <div class="field full"><label for="init-title">اسم المبادرة / المشروع *</label><input id="init-title" required maxlength="180" value="${esc(item?.title||'')}" placeholder="مثال: التحديات البرمجية لتعزيز الدافعية"></div>
+ <div class="field"><label for="init-type">نوع العمل</label><select id="init-type">${types.map(t=>`<option ${item?.type===t?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
+ <div class="field"><label for="init-date">تاريخ التنفيذ (اختياري)</label><input type="date" id="init-date" value="${esc(item?.date||'')}"></div>
+ <div class="field full"><label for="init-description">نبذة عن المبادرة</label><textarea id="init-description" placeholder="وصف موجز للمبادرة وطريقة تنفيذها...">${esc(item?.description||'')}</textarea></div>
+ <div class="field full"><label for="init-goals">الأهداف</label><textarea id="init-goals" placeholder="ما الهدف من تنفيذ المبادرة؟">${esc(item?.goals||'')}</textarea></div>
+ <div class="field full"><label for="init-impact">الأثر والنتائج</label><textarea id="init-impact" placeholder="ما نتائج التنفيذ؟ اكتبي ما يمكن توثيقه فقط.">${esc(item?.impact||'')}</textarea></div>
+ <div class="field full"><label for="init-url">رابط الشاهد في Google Drive (اختياري)</label><input id="init-url" dir="ltr" style="text-align:left" type="url" value="${esc(item?.url||'')}" placeholder="https://drive.google.com/..."></div>
+ </div><p class="hint">يكفي إدخال اسم المبادرة لحفظها. يمكنكِ إضافة تفاصيلها ورابط الشاهد لاحقًا. تأكدي من صلاحية العرض للمقيّمة.</p>
+ <div class="modal-footer"><button type="submit" class="btn">حفظ المبادرة</button><button type="button" class="btn outline" onclick="closeModal()">إلغاء</button></div></form>`);
+}
+function submitInitiative(ev){
+ ev.preventDefault();if(evaluatorMode)return;
+ const title=document.getElementById('init-title').value.trim();
+ const url=document.getElementById('init-url').value.trim();
+ if(!title){toast('يرجى إدخال اسم المبادرة');return;}
+ if(url&&!isValidUrl(url)){toast('رابط الشاهد غير صالح');return;}
+ const id=document.getElementById('init-id').value;
+ const item={id:id||'initiative_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),title,
+ type:document.getElementById('init-type').value,date:document.getElementById('init-date').value,
+ description:document.getElementById('init-description').value.trim(),goals:document.getElementById('init-goals').value.trim(),
+ impact:document.getElementById('init-impact').value.trim(),url};
+ const i=state.initiatives.findIndex(x=>x.id===id);
+ if(i>=0)state.initiatives[i]=item;else state.initiatives.unshift(item);
+ save();closeModal();navigate('x3');toast('حُفظت المبادرة وأصبح القسم مكتملًا تلقائيًا');
+}
+function deleteInitiative(id){
+ if(evaluatorMode)return;
+ if(!confirm('هل تريدين حذف هذه المبادرة من ملف الإنجاز؟ لن يُحذف أي ملف من Google Drive.'))return;
+ state.initiatives=state.initiatives.filter(i=>i.id!==id);
+ save();render();toast('تم حذف المبادرة وتحديث حالة القسم');
+}
+function initiativeCard(item){
+ return `<article class="initiative-card">
+ <div class="meta"><span class="initiative-label">${esc(item.type||'مبادرة تعليمية')}</span>${item.date?`<span>▦ ${esc(item.date)}</span>`:''}</div>
+ <h3>${esc(item.title)}</h3>
+ ${item.description?`<p>${esc(item.description)}</p>`:''}
+ ${item.goals?`<p><strong>الأهداف:</strong> ${esc(item.goals)}</p>`:''}
+ ${item.impact?`<p><strong>الأثر:</strong> ${esc(item.impact)}</p>`:''}
+ <div class="actions">
+ ${item.url&&isValidUrl(item.url)?`<a class="btn small" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">↗ فتح الشاهد</a>`:'<span class="muted">لم يُربط شاهد بعد</span>'}
+ <button class="btn outline small edit-control initiative-admin" onclick="openInitiativeModal('${esc(item.id)}')">✎ تعديل</button>
+ <button class="btn danger small edit-control initiative-admin" onclick="deleteInitiative('${esc(item.id)}')">حذف</button>
+ </div></article>`;
+}
+function initiativesSection(){
+ const list=state.initiatives;
+ return `<section class="initiatives-section">
+ <div class="initiative-highlight"><strong>المبادرات والمشروعات</strong><p class="muted" style="margin:5px 0 0">أضيفي المبادرات هنا مباشرة دون تغيير التصميم. عند إدخال مبادرة واحدة على الأقل تظهر حالة القسم «مكتمل».</p></div>
+ <div class="init-tools"><div><h2 style="margin:0;font-size:19px">سجل المبادرات والمشروعات</h2><p>${list.length} ${list.length===1?'مبادرة أو مشروع':'مبادرات ومشروعات'} مضافة</p></div>
+ <button class="btn edit-control initiative-admin" onclick="openInitiativeModal()">＋ إضافة مبادرة مباشرة</button></div>
+ ${list.length?`<div class="initiative-grid">${list.map(initiativeCard).join('')}</div>`:`<div class="empty"><div class="empty-icon">◈</div><b>لم تُضاف مبادرات بعد</b><p>اضغطي «إضافة مبادرة مباشرة»، واكتبي الاسم والتفاصيل. يمكن إرفاق الشاهد لاحقًا.</p><button class="btn edit-control initiative-admin" onclick="openInitiativeModal()">＋ إضافة أول مبادرة</button></div>`}
+ </section>`;
+}
+const enhancedDetailBeforeV3=enhancedDetail;
+enhancedDetail=function(c){
+ let html=enhancedDetailBeforeV3(c);
+ if(c.id==='x3')html=html.replace('<div class="section-head"><div><h2>الأدلة والشواهد</h2>',initiativesSection()+'<div class="section-head"><div><h2>الأدلة والشواهد</h2>');
+ return html;
+};
+const enhancedHomeBeforeV3=enhancedHome;
+enhancedHome=function(){
+ let html=enhancedHomeBeforeV3();
+ const shortcut=`<div class="direct-actions"><button class="btn" onclick="openInitiativeModal()">＋ إضافة مبادرة مباشرة</button><button class="btn outline" onclick="navigate('x3')">◈ استعراض المبادرات (${state.initiatives.length})</button><span class="muted">يُحتسب اكتمال كل قسم تلقائيًا عند إضافة محتوى فعلي إليه.</span></div>`;
+ return html.replace('<div class="grid stats">',shortcut+'<div class="grid stats">');
+};
+const settingsBeforeV3=settings;
+settings=function(){
+ let html=settingsBeforeV3();
+ const extra=`<div class="card card-pad" style="margin-top:18px"><h3>إدارة المبادرات واكتمال الأقسام</h3><p>أضيفي المبادرات من لوحة المعلمة مباشرة. تظهر حالة «مكتمل» تلقائيًا عند إضافة شاهد أو مجلد أو نص توثيق، أو إضافة مبادرة داخل قسم المبادرات. هذا مؤشر لتنظيم الملف فقط وليس تقييمًا رسميًا.</p><div class="quick"><button class="btn" onclick="openInitiativeModal()">＋ إضافة مبادرة</button><button class="btn outline" onclick="navigate('x3')">استعراض المبادرات</button></div></div>`;
+ return html+extra;
+};
+
+
+/* تطوير احترافي للمبادرات – إصدار 4 */
+function driveFileId(url){
+ try{
+   const u=new URL(url);
+   if(u.hostname.includes('drive.google.com')){
+     const m1=u.pathname.match(/\/file\/d\/([^/]+)/); if(m1) return m1[1];
+     const m2=u.pathname.match(/\/d\/([^/]+)/); if(m2) return m2[1];
+     const id=u.searchParams.get('id'); if(id) return id;
+   }
+ }catch(e){}
+ return '';
+}
+function mediaPreview(url){
+ if(!url || !isValidUrl(url)) return '';
+ const clean=String(url).trim();
+ if(/\.(png|jpe?g|gif|webp|svg)(\?|#|$)/i.test(clean)) return clean;
+ const fid=driveFileId(clean);
+ if(fid) return 'https://drive.google.com/thumbnail?id='+fid+'&sz=w1600';
+ return '';
+}
+function initiativePreview(item){return mediaPreview(item.preview)||mediaPreview(item.url)||''}
+function shortText(v,n=140){v=String(v||'').trim();return v.length>n?v.slice(0,n)+'…':v}
+openInitiativeModal=function(editing){
+ if(evaluatorMode){toast('لا يمكن تعديل المبادرات في عرض المقيّمة');return;}
+ const item=editing?state.initiatives.find(x=>x.id===editing):null;
+ const types=['مبادرة تعليمية','مشروع رقمي','برنامج مدرسي','مسابقة','نشاط تفاعلي','مشاركة مجتمعية'];
+ openModal(item?'تعديل مبادرة أو مشروع':'إضافة مبادرة أو مشروع',`<form id="initiativeForm" onsubmit="submitInitiative(event)">
+ <input id="init-id" type="hidden" value="${esc(item?.id||'')}">
+ <div class="form-grid">
+ <div class="field full"><label for="init-title">اسم المبادرة / المشروع *</label><input id="init-title" required maxlength="180" value="${esc(item?.title||'')}" placeholder="مثال: التحديات البرمجية لتعزيز الدافعية"></div>
+ <div class="field"><label for="init-type">نوع العمل</label><select id="init-type">${types.map(t=>`<option ${item?.type===t?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
+ <div class="field"><label for="init-date">تاريخ التنفيذ (اختياري)</label><input type="date" id="init-date" value="${esc(item?.date||'')}"></div>
+ <div class="field full"><label for="init-description">نبذة عن المبادرة</label><textarea id="init-description" placeholder="وصف موجز للمبادرة وطريقة تنفيذها...">${esc(item?.description||'')}</textarea></div>
+ <div class="field full"><label for="init-goals">الأهداف</label><textarea id="init-goals" placeholder="ما الهدف من تنفيذ المبادرة؟">${esc(item?.goals||'')}</textarea></div>
+ <div class="field full"><label for="init-impact">الأثر والنتائج</label><textarea id="init-impact" placeholder="ما نتائج التنفيذ؟ اكتبي ما يمكن توثيقه فقط.">${esc(item?.impact||'')}</textarea></div>
+ <div class="field full"><label for="init-url">رابط الشاهد في Google Drive أو الويب (اختياري)</label><input id="init-url" dir="ltr" style="text-align:left" type="url" value="${esc(item?.url||'')}" placeholder="https://drive.google.com/... أو رابط صفحة/ملف"></div>
+ <div class="field full"><label for="init-preview">رابط صورة المعاينة (اختياري)</label><input id="init-preview" dir="ltr" style="text-align:left" type="url" value="${esc(item?.preview||'')}" placeholder="رابط صورة JPG/PNG أو ملف صورة من Drive ليظهر عند المرور على البطاقة"></div>
+ </div><p class="hint">لإظهار المرفق كصورة عند المرور على البطاقة، أضيفي رابط صورة المعاينة. وإن تركته فارغًا فسيحاول الموقع استخدام رابط الشاهد أو صورة مصغرة من Google Drive إن أمكن.</p>
+ <div class="modal-footer"><button type="submit" class="btn">حفظ المبادرة</button><button type="button" class="btn outline" onclick="closeModal()">إلغاء</button></div></form>`);
+}
+submitInitiative=function(ev){
+ ev.preventDefault();if(evaluatorMode)return;
+ const title=document.getElementById('init-title').value.trim();
+ const url=document.getElementById('init-url').value.trim();
+ const preview=document.getElementById('init-preview').value.trim();
+ if(!title){toast('يرجى إدخال اسم المبادرة');return;}
+ if(url&&!isValidUrl(url)){toast('رابط الشاهد غير صالح');return;}
+ if(preview&&!isValidUrl(preview)){toast('رابط صورة المعاينة غير صالح');return;}
+ const id=document.getElementById('init-id').value;
+ const item={id:id||'initiative_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),title,
+ type:document.getElementById('init-type').value,date:document.getElementById('init-date').value,
+ description:document.getElementById('init-description').value.trim(),goals:document.getElementById('init-goals').value.trim(),
+ impact:document.getElementById('init-impact').value.trim(),url,preview};
+ const i=state.initiatives.findIndex(x=>x.id===id);
+ if(i>=0)state.initiatives[i]=item;else state.initiatives.unshift(item);
+ save();closeModal();navigate('x3');toast('حُفظت المبادرة بالتنسيق الجديد وأصبح القسم مكتملًا تلقائيًا');
+}
+function setPreviewPanel(title,img){
+ let panel=document.getElementById('initiativePreviewPanel');
+ if(!panel){
+   panel=document.createElement('div');panel.id='initiativePreviewPanel';panel.className='initiative-preview-panel';
+   document.body.appendChild(panel);
+ }
+ if(img){
+   panel.innerHTML=`<img src="${esc(img)}" alt="${esc(title)}"><span class="label">معاينة المرفق</span>`;
+ }else{
+   panel.innerHTML=`<div class="fallback">${esc(title)}<br><small style="display:block;margin-top:10px;font-size:13px;font-weight:600;color:#466960">لا توجد معاينة صورية متاحة</small></div><span class="label">المبادرة</span>`;
+ }
+ panel.classList.add('active');
+}
+function clearPreviewPanel(){const panel=document.getElementById('initiativePreviewPanel');if(panel)panel.classList.remove('active')}
+initiativeCard=function(item){
+ const preview=initiativePreview(item);
+ const summary=shortText(item.description||item.goals||item.impact||'لم تُضف نبذة مختصرة بعد.',155);
+ const goals=shortText(item.goals||'يمكن إضافة أهداف المبادرة هنا.',80);
+ const impact=shortText(item.impact||'يمكن إضافة الأثر والنتائج هنا.',80);
+ const openAttrs=`onmouseenter="setPreviewPanel('${esc(item.title).replace(/&#39;/g,"\\'")}', '${esc(preview)}')" onmouseleave="clearPreviewPanel()"`;
+ return `<article class="initiative-card" ${openAttrs}>
+ <div class="initiative-top"><span class="initiative-kind">◈ ${esc(item.type||'مبادرة تعليمية')}</span>${item.date?`<span class="initiative-date">▦ ${esc(item.date)}</span>`:''}</div>
+ <div class="initiative-title-box"><h3>${esc(item.title)}</h3><p>مرري المؤشر على البطاقة لإظهار معاينة المرفق بصورة بارزة.</p></div>
+ <div class="initiative-visual ${preview?'has-image':''}">
+   ${preview?`<img src="${esc(preview)}" alt="${esc(item.title)}">`:`<div class="initiative-placeholder"><div class="ph-mark">◈</div></div>`}
+   <div class="initiative-hover-note"><span class="badge">${preview?'معاينة جاهزة':'بدون صورة معاينة'}</span><span class="tip">${preview?'تظهر الصورة بشكل بارز عند المرور':'أضيفي رابط صورة معاينة لإبراز المرفق'}</span></div>
+ </div>
+ <div class="initiative-body">
+   <div class="initiative-snippet">${esc(summary)}</div>
+   <div class="initiative-meta-grid">
+     <div class="initiative-pill"><strong>الأهداف</strong><span>${esc(goals)}</span></div>
+     <div class="initiative-pill"><strong>الأثر</strong><span>${esc(impact)}</span></div>
+   </div>
+ </div>
+ <div class="initiative-actions">
+   ${item.url&&isValidUrl(item.url)?`<a class="btn small" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">↗ فتح الشاهد</a>`:'<span class="muted">لم يُربط شاهد بعد</span>'}
+   <button class="btn outline small edit-control initiative-admin" onclick="openInitiativeModal('${esc(item.id)}')">✎ تعديل</button>
+   <button class="btn danger small edit-control initiative-admin" onclick="deleteInitiative('${esc(item.id)}')">حذف</button>
+ </div></article>`;
+}
+initiativesSection=function(){
+ const list=state.initiatives;
+ return `<section class="initiatives-section">
+ <div class="initiative-highlight"><strong>المبادرات والمشروعات</strong><p class="muted" style="margin:7px 0 0">قسم احترافي لعرض المبادرات على شكل بطاقات تفاعلية. أضيفي اسم المبادرة والتفاصيل، ولإبراز المرفق كصورة عند المرور، أضيفي رابط صورة المعاينة.</p></div>
+ <div class="init-tools"><div><h2 style="margin:0">سجل المبادرات والمشروعات</h2><p>${list.length} ${list.length===1?'مبادرة أو مشروع':'مبادرات ومشروعات'} مضافة · تظهر أسماء المبادرات داخل بطاقات احترافية</p></div>
+ <button class="btn edit-control initiative-admin" onclick="openInitiativeModal()">＋ إضافة مبادرة مباشرة</button></div>
+ ${list.length?`<div class="initiative-grid">${list.map(initiativeCard).join('')}</div>`:`<div class="empty"><div class="empty-icon">◈</div><b>لم تُضاف مبادرات بعد</b><p>أضيفي المبادرات لتظهر داخل بطاقات احترافية، ويمكنكِ لاحقًا إرفاق رابط صورة معاينة لكل مبادرة.</p><button class="btn edit-control initiative-admin" onclick="openInitiativeModal()">＋ إضافة أول مبادرة</button></div>`}
+ </section>`;
+}
+settings=function(){
+ let html=settingsBeforeV3();
+ const extra=`<div class="card card-pad" style="margin-top:18px"><h3>إدارة المبادرات – المظهر الجديد</h3><p>يمكنكِ الآن عرض المبادرات داخل بطاقات احترافية، مع صورة معاينة بارزة تظهر عند المرور على البطاقة. أضيفي «رابط صورة المعاينة» داخل نموذج المبادرة للحصول على أفضل نتيجة بصرية.</p><div class="quick"><button class="btn" onclick="openInitiativeModal()">＋ إضافة مبادرة</button><button class="btn outline" onclick="navigate('x3')">استعراض المبادرات</button></div></div>`;
+ return html+extra;
+}
+
+
+/* الإصدار الخامس: تفاعلات المعرض – لا يمس هيكل البيانات أو التخزين */
+let initiativeGalleryView='grid', initiativeGallerySearch='', initiativeGalleryType='الكل', initiativeCarouselIndex=0, initiativeLightboxId=null, initiativeLightboxFocus=null;
+const initiativeIconMarkup=`<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="13" y="19" width="74" height="62" rx="11"/><circle cx="37" cy="40" r="8"/><path d="M22 70l18-19 17 17 12-13 12 14"/><path d="M32 9h36" stroke-linecap="round"/></svg>`;
+function initiativeSafeArg(s){return esc(JSON.stringify(String(s??'')))}
+function initiativeMatched(){
+ const q=initiativeGallerySearch.trim().toLocaleLowerCase('ar');
+ return state.initiatives.filter(i=>(initiativeGalleryType==='الكل'||i.type===initiativeGalleryType)&&(!q||[i.title,i.type,i.description,i.goals,i.impact].some(x=>String(x||'').toLocaleLowerCase('ar').includes(q))));
+}
+function initiativeHasPreview(i){return !!initiativePreview(i)}
+function initiativePremiumCard(i){
+ const preview=initiativePreview(i), id=initiativeSafeArg(i.id), title=esc(i.title), url=isValidUrl(i.url)?esc(i.url):'', date=esc(i.date||'');
+ const descr=esc(shortText(i.description||i.goals||i.impact||'يمكن استعراض تفاصيل المبادرة والمرفقات المرتبطة بها.',130));
+ return `<article class="initiative-card premium-card" data-initiative-id="${esc(i.id)}">
+ <button class="initiative-cover ${preview?'':'cover-image-failed'}" type="button" aria-label="معاينة مبادرة ${title}" onclick="openInitiativeLightbox(${id})">
+ <div class="media-abstract" ${preview?'style="display:none"':''}>${initiativeIconMarkup}</div>
+ ${preview?`<img src="${esc(preview)}" loading="lazy" alt="صورة لمبادرة ${title}" onerror="this.style.display='none';this.parentElement.classList.add('cover-image-failed')">`:''}
+ <span class="initiative-cover-label">◈ ${esc(i.type||'مبادرة تعليمية')}</span>
+ <span class="cover-bottom"><span>${title}</span><span class="zoom-chip">⤢ تكبير</span></span></button>
+ <div class="initiative-card-info"><div class="card-type">${esc(i.type||'مبادرة تعليمية')}</div><h3>${title}</h3><p>${descr}</p>${date?`<div class="card-date">▦ تاريخ التنفيذ: ${date}</div>`:''}</div>
+ <div class="initiative-card-actions"><button type="button" class="btn small" onclick="openInitiativeLightbox(${id})">◉ عرض المرفق</button>
+ ${url?`<a class="btn small outline" target="_blank" rel="noopener noreferrer" href="${url}">فتح الأصل ↗</a>`:''}
+ <button type="button" class="btn small outline edit-control initiative-admin" onclick="openInitiativeModal(${id})" aria-label="تعديل ${title}">✎</button>
+ <button type="button" class="btn small danger edit-control initiative-admin" onclick="deleteInitiative(${id})" aria-label="حذف ${title}">×</button></div>
+ </article>`;
+}
+function initiativeGridBody(items){
+ if(!items.length){
+  const hasAny=state.initiatives.length>0;
+  return `<div class="empty"><div class="empty-icon">◈</div><b>${hasAny?'لا توجد نتائج مطابقة':'مساحة تليق بإنجازاتكِ'}</b><p>${hasAny?'غيّري خيارات التصفية أو البحث لتظهر المبادرات.':'أضيفي أول مبادرة؛ ستظهر في معرض بصري احترافي مع صورة معاينة للشاهد.'}</p>${hasAny?'':`<button type="button" class="btn edit-control initiative-admin" onclick="openInitiativeModal()">＋ إضافة أول مبادرة</button>`}</div>`;
+ }
+ return `<div class="initiative-grid premium-grid ${initiativeGalleryView==='carousel'?'is-carousel':''}" id="initiative-gallery-track">${items.map(initiativePremiumCard).join('')}</div>`;
+}
+function setInitiativeGalleryView(v){
+ initiativeGalleryView=v==='carousel'?'carousel':'grid'; initiativeCarouselIndex=0;updateInitiativeGallery();
+}
+function updateInitiativeGallery(){
+ const items=initiativeMatched(), wrap=document.getElementById('initiative-gallery-content');
+ if(!wrap)return;
+ wrap.innerHTML=initiativeGridBody(items);
+ const countEl=document.getElementById('initiative-filter-count'); if(countEl)countEl.textContent=`${items.length} من ${state.initiatives.length} مبادرات ومشروعات`;
+ document.querySelectorAll('.initiative-gallery-switch button').forEach(b=>{const isActive=b.dataset.view===initiativeGalleryView;b.classList.toggle('active',isActive);b.setAttribute('aria-pressed',String(isActive))});
+ const arrows=document.getElementById('initiative-carousel-arrows'); if(arrows)arrows.hidden=initiativeGalleryView!=='carousel'||items.length<2;
+}
+function initiativeCarouselStep(n){
+ const items=initiativeMatched(); if(!items.length)return;
+ initiativeCarouselIndex=(initiativeCarouselIndex+n+items.length)%items.length;
+ const cards=document.querySelectorAll('#initiative-gallery-track .initiative-card');
+ cards[initiativeCarouselIndex]?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+}
+initiativesSection=function(){
+ const initiatives=state.initiatives||[];const linked=initiatives.filter(i=>i.url&&isValidUrl(i.url)).length;
+ const previews=initiatives.filter(initiativeHasPreview).length;
+ const types=[...new Set(initiatives.map(i=>i.type||'مبادرة تعليمية'))];
+ const available=initiativeMatched();
+ return `<section class="initiatives-section" aria-label="معرض المبادرات والمشروعات">
+ <header class="initiative-showcase">
+  <div class="initiative-showcase-top"><div><div class="initiative-showcase-eyebrow">ملف الإنجاز المهني · سجل الابتكار</div><h2>مبادرات تصنع أثرًا رقميًا</h2><p>معرض للمبادرات والمشروعات التعليمية، يجمع اسم المبادرة وأهدافها وأثرها وشواهدها في تجربة تفاعلية راقية، مناسبة للعرض المهني والتقييم.</p></div><button class="btn initiative-showcase-add edit-control initiative-admin" onclick="openInitiativeModal()">＋ إضافة مبادرة</button></div>
+  <div class="initiative-showcase-stats"><span><b>${initiatives.length}</b> إجمالي المبادرات</span><span><b>${linked}</b> مرفقات مرتبطة</span><span><b>${previews}</b> صور معاينة</span></div>
+ </header>
+ <div class="initiative-gallery-bar">
+  <div><h3>معرض المبادرات والمشروعات</h3><div id="initiative-filter-count" class="meta-line">${available.length} من ${initiatives.length} مبادرات ومشروعات</div></div>
+  <div class="initiative-gallery-controls">
+    <input class="initiative-control searchy" aria-label="البحث في المبادرات" placeholder="ابحثي عن مبادرة..." value="${esc(initiativeGallerySearch)}" oninput="initiativeGallerySearch=this.value;initiativeCarouselIndex=0;updateInitiativeGallery()">
+    <select class="initiative-control" aria-label="تصفية نوع المبادرة" onchange="initiativeGalleryType=this.value;initiativeCarouselIndex=0;updateInitiativeGallery()"><option value="الكل">جميع الأنواع</option>${types.map(type=>`<option value="${esc(type)}" ${type===initiativeGalleryType?'selected':''}>${esc(type)}</option>`).join('')}</select>
+    <div class="initiative-gallery-switch" role="group" aria-label="طريقة العرض"><button type="button" data-view="grid" aria-pressed="${initiativeGalleryView==='grid'}" class="${initiativeGalleryView==='grid'?'active':''}" onclick="setInitiativeGalleryView('grid')">▦ بطاقات</button><button type="button" data-view="carousel" aria-pressed="${initiativeGalleryView==='carousel'}" class="${initiativeGalleryView==='carousel'?'active':''}" onclick="setInitiativeGalleryView('carousel')">▤ معرض متحرك</button></div>
+    <div class="initiative-gallery-arrows" id="initiative-carousel-arrows" ${initiativeGalleryView!=='carousel'||available.length<2?'hidden':''}><button type="button" aria-label="المبادرة السابقة" onclick="initiativeCarouselStep(-1)">›</button><button type="button" aria-label="المبادرة التالية" onclick="initiativeCarouselStep(1)">‹</button></div>
+  </div>
+ </div>
+ <div class="initiative-gallery-shell" id="initiative-gallery-content">${initiativeGridBody(available)}</div>
+ <p class="muted" style="margin:13px 3px 4px">مرري المؤشر على البطاقة لتكبير معاينة الصورة، أو اضغطي «عرض المرفق» لفتحه بصورة كبيرة مع التفاصيل. على الجوال اضغطي البطاقة مباشرة.</p>
+ </section>`;
+}
+function initiativeLightboxElement(){
+ let node=document.getElementById('initiative-fullscreen');
+ if(!node){node=document.createElement('div');node.id='initiative-fullscreen';node.className='initiative-lightbox';node.setAttribute('role','dialog');node.setAttribute('aria-modal','true');node.setAttribute('aria-label','معاينة المبادرة');node.hidden=true;node.addEventListener('click',e=>{if(e.target===node)closeInitiativeLightbox()});document.body.appendChild(node)}
+ return node;
+}
+function openInitiativeLightbox(id){
+ const i=state.initiatives.find(x=>String(x.id)===String(id));if(!i)return;
+ initiativeLightboxFocus=document.activeElement;initiativeLightboxId=i.id;
+ const list=initiativeMatched(); let idx=list.findIndex(x=>String(x.id)===String(id));const inFilter=idx>=0;
+ if(!inFilter)idx=0;
+ const image=initiativePreview(i);
+ const imageHtml=image?`<img src="${esc(image)}" alt="معاينة مرفق ${esc(i.title)}" onerror="this.outerHTML=decodeURIComponent('${encodeURIComponent('<div class="media-placeholder">لا يمكن عرض معاينة الصورة. يمكنكِ فتح الشاهد الأصلي من الزر المجاور.</div>')}')">`:`<div class="media-placeholder">${initiativeIconMarkup}<div style="font-weight:800;font-size:17px">${esc(i.title)}</div><p>لا تتوفر صورة معاينة لهذه المبادرة. يمكنكِ إضافة رابط صورة من لوحة المعلمة.</p></div>`;
+ const node=initiativeLightboxElement();clearPreviewPanel();
+ node.innerHTML=`<div class="initiative-lightbox-inner"><div class="initiative-lightbox-media">
+ ${imageHtml}<button class="initiative-lightbox-close" type="button" aria-label="إغلاق المعاينة" onclick="closeInitiativeLightbox()">×</button>
+ ${list.length>1&&inFilter?`<button type="button" class="initiative-lightbox-nav prev" aria-label="المبادرة السابقة" onclick="switchInitiativeLightbox(-1)">›</button><button type="button" class="initiative-lightbox-nav next" aria-label="المبادرة التالية" onclick="switchInitiativeLightbox(1)">‹</button>`:''}
+ ${inFilter?`<span class="initiative-lightbox-count">${idx+1} / ${list.length}</span>`:''}</div>
+ <aside class="initiative-lightbox-meta"><div class="lb-eyebrow">◈ ${esc(i.type||'مبادرة تعليمية')} ${i.date?`· ${esc(i.date)}`:''}</div><h2>${esc(i.title)}</h2>
+ ${i.description?`<p>${esc(i.description)}</p>`:''}
+ ${i.goals?`<div class="lb-mini"><strong>الأهداف</strong><p>${esc(i.goals)}</p></div>`:''}
+ ${i.impact?`<div class="lb-mini"><strong>الأثر والنتائج</strong><p>${esc(i.impact)}</p></div>`:''}
+ <div class="lb-action">${isValidUrl(i.url)?`<a href="${esc(i.url)}" class="btn" rel="noopener noreferrer" target="_blank">↗ فتح المرفق الأصلي</a>`:`<span class="muted">لم يُربط مرفق أصلي بعد</span>`}</div></aside></div>`;
+ node.hidden=false;document.body.style.overflow='hidden';node.querySelector('.initiative-lightbox-close')?.focus();
+}
+function switchInitiativeLightbox(step){
+ const list=initiativeMatched();if(!list.length)return;
+ const idx=list.findIndex(x=>String(x.id)===String(initiativeLightboxId)); const next=list[(Math.max(idx,0)+step+list.length)%list.length];
+ if(next)openInitiativeLightbox(next.id);
+}
+function closeInitiativeLightbox(){const box=document.getElementById('initiative-fullscreen');if(box)box.hidden=true;document.body.style.overflow='';initiativeLightboxId=null;initiativeLightboxFocus?.focus?.();}
+document.addEventListener('keydown',e=>{
+ const box=document.getElementById('initiative-fullscreen');if(!box||box.hidden)return;
+ if(e.key==='Escape'){e.preventDefault();closeInitiativeLightbox()}
+ if(e.key==='ArrowLeft'){e.preventDefault();switchInitiativeLightbox(1)}
+ if(e.key==='ArrowRight'){e.preventDefault();switchInitiativeLightbox(-1)}
+});
+// معاينة عائمة عند المرور بالفأرة، مع إبقاء الفتح بالضغط للأجهزة اللمسية.
+document.addEventListener('pointerover', e=>{
+ if(e.pointerType!=='mouse')return;
+ const card=e.target.closest?.('.initiative-card.premium-card');
+ if(!card || card.contains(e.relatedTarget))return;
+ const item=state.initiatives.find(i=>String(i.id)===card.dataset.initiativeId);
+ if(item){const preview=initiativePreview(item);if(preview)setPreviewPanel(item.title,preview)}
+});
+document.addEventListener('pointerout',e=>{
+ if(e.pointerType!=='mouse')return;
+ const card=e.target.closest?.('.initiative-card.premium-card');
+ if(card && !card.contains(e.relatedTarget))clearPreviewPanel();
+});
+// تصميم صفحة المنزل: رابط سريع للمعرض من دون إلغاء لوحة التحكم.
+const _premiumPreviousHome=enhancedHome;
+enhancedHome=function(){
+ const old=_premiumPreviousHome();
+ const mini=`<div class="card card-pad" style="margin-top:20px;background:linear-gradient(130deg,#f4fbf7,#fff);border:1px solid #dcefe5"><div class="evidence-head"><div><h3 style="margin:0 0 3px">◈ معرض المبادرات والمشروعات</h3><p style="margin:0">اعرضي أعمالكِ في بطاقات تفاعلية وصور مرفقات كبيرة</p></div><button class="btn outline" onclick="navigate('x3')">استعراض المعرض ←</button></div><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:10px"><div class="initiative-pill"><strong>المبادرات</strong><span>${state.initiatives.length}</span></div><div class="initiative-pill"><strong>مرتبطة بمرفقات</strong><span>${state.initiatives.filter(i=>isValidUrl(i.url)).length}</span></div><div class="initiative-pill"><strong>صور معاينة</strong><span>${state.initiatives.filter(initiativeHasPreview).length}</span></div></div></div>`;
+ return old+mini;
+};
 
 render();
 </script></body></html>
