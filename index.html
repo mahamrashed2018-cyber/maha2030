@@ -572,7 +572,7 @@ const CATEGORIES=[
 {id:'c11',name:'تنوع أساليب التقويم',icon:'✓',description:'تطبيق أدوات تقويم متنوعة مع تغذية راجعة تدعم التعلم.',practices:['تنويع التقويم القبلي والبنائي والختامي.','استخدام الاختبارات والتطبيقات العملية.','تقديم تغذية راجعة فورية ودقيقة.']}
 ];
 const PROFILE_FIELDS=[['name','الاسم'],['job','المسمى الوظيفي'],['authority','الجهة'],['office','الإدارة التعليمية'],['school','المدرسة'],['year','العام الدراسي'],['qualification','المؤهل العلمي'],['specialty','التخصص'],['experience','سنوات الخبرة'],['skills','المهارات المهنية'],['training','الدورات التدريبية'],['email','البريد المهني']];
-const EXTRAS=[{id:'x1',name:'التخطيط التعليمي',icon:'▤',description:'الخطط الدراسية وتحضير الدروس والخطط العلاجية والإثرائية.'},{id:'x2',name:'التطوير المهني',icon:'✦',description:'الدورات والورش والمجتمعات المهنية والتعلم الذاتي.'},{id:'x3',name:'معرض المبادرات',icon:'◈',description:'المشروعات الرقمية والتحديات والأنشطة الإبداعية.'},{id:'x4',name:'الذكاء الاصطناعي في التعليم',icon:'⌘',description:'نماذج توظيف أدوات الذكاء الاصطناعي في التعليم بصورة مسؤولة.'},{id:'x5',name:'التحصيل الدراسي وقياس الأثر',icon:'↗',description:'المؤشرات والتحليل والتقارير وخطط التحسين.'},{id:'x6',name:'الإنجازات والتكريم',icon:'☆',description:'الشهادات وخطابات الشكر والإنجازات المهنية.'},{id:'x7',name:'الممارسات التعليمية المتميزة',icon:'✺',description:'تجارب واستراتيجيات تعليمية مبتكرة.'},{id:'x8',name:'التأمل المهني والتطوير',icon:'◉',description:'التأملات المهنية والفرص التطويرية وخطوات التحسين.'}];
+const EXTRAS=[{id:'x1',name:'التخطيط التعليمي',icon:'▤',description:'الخطط الدراسية وتحضير الدروس والخطط العلاجية والإثرائية.'},{id:'x2',name:'التطوير المهني',icon:'✦',description:'الدورات والورش والمجتمعات المهنية والتعلم الذاتي.'},{id:'x3',name:'معرض المبادرات',icon:'◈',description:'مبادرات ومشروعات في تعليم المهارات الرقمية والتوجيه الصحي المدرسي.'},{id:'x4',name:'الذكاء الاصطناعي في التعليم',icon:'⌘',description:'نماذج توظيف أدوات الذكاء الاصطناعي في التعليم بصورة مسؤولة.'},{id:'x5',name:'التحصيل الدراسي وقياس الأثر',icon:'↗',description:'المؤشرات والتحليل والتقارير وخطط التحسين.'},{id:'x6',name:'الإنجازات والتكريم',icon:'☆',description:'الشهادات وخطابات الشكر والإنجازات المهنية.'},{id:'x7',name:'الممارسات التعليمية المتميزة',icon:'✺',description:'تجارب واستراتيجيات تعليمية مبتكرة.'},{id:'x8',name:'التأمل المهني والتطوير',icon:'◉',description:'التأملات المهنية والفرص التطويرية وخطوات التحسين.'}];
 const ALL=[...CATEGORIES,...EXTRAS];const BASE={profile:{name:'مها بنت محمد الراشد',job:'',authority:'وزارة التعليم',school:'الابتدائية الأولى بنعام',office:'الإدارة العامة للتعليم بمنطقة الرياض',year:'',qualification:'',specialty:'',experience:'',skills:'',training:'',email:''},vision:'التميز في تعليم المهارات الرقمية، وإعداد متعلمات مبدعات وواعيات رقميًا، قادرات على توظيف التقنية بفاعلية وأمان في التعلم والحياة.',mission:'تقديم خبرات تعليمية رقمية تفاعلية ومحفزة، تعتمد على الابتكار والتعلم النشط والتقويم المستمر، لتنمية مهارات التفكير وحل المشكلات وتعزيز الكفايات الرقمية لدى المتعلمات.',goals:['تنمية المهارات الرقمية والتفكير الحاسوبي.','توظيف التقنيات الحديثة والذكاء الاصطناعي بصورة مسؤولة.','تحسين نواتج التعلم بالتخطيط والتقويم الفعال.','مراعاة الفروق الفردية وتنويع الاستراتيجيات.','تعزيز المواطنة الرقمية والاستخدام الآمن للتقنية.'],evidence:[],notes:{},folders:{},initiatives:[]};
 const STORE='maha_portfolio_v1';let state=load(),current='home',query='',editId=null;state.initiatives=Array.isArray(state.initiatives)?state.initiatives:[];
 function load(){if(window.__PUBLISHED_SNAPSHOT__)return window.__PUBLISHED_SNAPSHOT__;try{let v=JSON.parse(localStorage.getItem(STORE));if(v?.profile)v.profile.job=cleanJob(v.profile.job);if(v&&v.profile&&Array.isArray(v.evidence))return {...structuredClone(BASE),...v,profile:{...BASE.profile,...v.profile},notes:v.notes||{}}}catch(e){}return structuredClone(BASE)}
@@ -683,11 +683,11 @@ function sectionHasContent(id){
 function openInitiativeModal(editing){
  if(evaluatorMode){toast('لا يمكن تعديل المبادرات في عرض المقيّمة');return;}
  const item=editing?state.initiatives.find(x=>x.id===editing):null;
- const types=['مبادرة تعليمية','مشروع رقمي','برنامج مدرسي','مسابقة','نشاط تفاعلي','مشاركة مجتمعية'];
+ const types=['مبادرة تعليمية','مشروع رقمي','مبادرة صحية','برنامج مدرسي','مسابقة','نشاط تفاعلي','مشاركة مجتمعية'];
  openModal(item?'تعديل مبادرة أو مشروع':'إضافة مبادرة أو مشروع',`<form id="initiativeForm" onsubmit="submitInitiative(event)">
  <input id="init-id" type="hidden" value="${esc(item?.id||'')}">
  <div class="form-grid">
- <div class="field full"><label for="init-title">اسم المبادرة / المشروع *</label><input id="init-title" required maxlength="180" value="${esc(item?.title||'')}" placeholder="مثال: التحديات البرمجية لتعزيز الدافعية"></div>
+ <div class="field full"><label for="init-title">اسم المبادرة / المشروع *</label><input id="init-title" required maxlength="180" value="${esc(item?.title||'')}" placeholder="مثال: التحديات البرمجية أو بصمة زرقاء"></div>
  <div class="field"><label for="init-type">نوع العمل</label><select id="init-type">${types.map(t=>`<option ${item?.type===t?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
  <div class="field"><label for="init-date">تاريخ التنفيذ (اختياري)</label><input type="date" id="init-date" value="${esc(item?.date||'')}"></div>
  <div class="field full"><label for="init-description">نبذة عن المبادرة</label><textarea id="init-description" placeholder="وصف موجز للمبادرة وطريقة تنفيذها...">${esc(item?.description||'')}</textarea></div>
@@ -785,11 +785,11 @@ function shortText(v,n=140){v=String(v||'').trim();return v.length>n?v.slice(0,n
 openInitiativeModal=function(editing){
  if(evaluatorMode){toast('لا يمكن تعديل المبادرات في عرض المقيّمة');return;}
  const item=editing?state.initiatives.find(x=>x.id===editing):null;
- const types=['مبادرة تعليمية','مشروع رقمي','برنامج مدرسي','مسابقة','نشاط تفاعلي','مشاركة مجتمعية'];
+ const types=['مبادرة تعليمية','مشروع رقمي','مبادرة صحية','برنامج مدرسي','مسابقة','نشاط تفاعلي','مشاركة مجتمعية'];
  openModal(item?'تعديل مبادرة أو مشروع':'إضافة مبادرة أو مشروع',`<form id="initiativeForm" onsubmit="submitInitiative(event)">
  <input id="init-id" type="hidden" value="${esc(item?.id||'')}">
  <div class="form-grid">
- <div class="field full"><label for="init-title">اسم المبادرة / المشروع *</label><input id="init-title" required maxlength="180" value="${esc(item?.title||'')}" placeholder="مثال: التحديات البرمجية لتعزيز الدافعية"></div>
+ <div class="field full"><label for="init-title">اسم المبادرة / المشروع *</label><input id="init-title" required maxlength="180" value="${esc(item?.title||'')}" placeholder="مثال: التحديات البرمجية أو بصمة زرقاء"></div>
  <div class="field"><label for="init-type">نوع العمل</label><select id="init-type">${types.map(t=>`<option ${item?.type===t?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
  <div class="field"><label for="init-date">تاريخ التنفيذ (اختياري)</label><input type="date" id="init-date" value="${esc(item?.date||'')}"></div>
  <div class="field full"><label for="init-description">نبذة عن المبادرة</label><textarea id="init-description" placeholder="وصف موجز للمبادرة وطريقة تنفيذها...">${esc(item?.description||'')}</textarea></div>
@@ -929,7 +929,7 @@ initiativesSection=function(){
  const available=initiativeMatched();
  return `<section class="initiatives-section" aria-label="معرض المبادرات والمشروعات">
  <header class="initiative-showcase">
-  <div class="initiative-showcase-top"><div><div class="initiative-showcase-eyebrow">ملف الإنجاز المهني · سجل الابتكار</div><h2>مبادرات تصنع أثرًا رقميًا</h2><p>معرض للمبادرات والمشروعات التعليمية، يجمع اسم المبادرة وأهدافها وأثرها وشواهدها في تجربة تفاعلية راقية، مناسبة للعرض المهني والتقييم.</p></div><button class="btn initiative-showcase-add edit-control initiative-admin" onclick="openInitiativeModal()">＋ إضافة مبادرة</button></div>
+  <div class="initiative-showcase-top"><div><div class="initiative-showcase-eyebrow">المهارات الرقمية · التوجيه الصحي</div><h2>مبادرات للتعلّم والصحة المدرسية</h2><p>يوثّق المعرض مبادرات تنمّي المهارات الرقمية لدى الطالبات، وبرامج تعزّز الوعي الصحي والممارسات الوقائية في المجتمع المدرسي. تعرض كل مبادرة أهدافها وأثرها والشواهد المرتبطة بها.</p></div><button class="btn initiative-showcase-add edit-control initiative-admin" onclick="openInitiativeModal()">＋ إضافة مبادرة</button></div>
   <div class="initiative-showcase-stats"><span><b>${initiatives.length}</b> إجمالي المبادرات</span><span><b>${linked}</b> مرفقات مرتبطة</span><span><b>${previews}</b> صور معاينة</span></div>
  </header>
  <div class="initiative-gallery-bar">
@@ -1183,7 +1183,7 @@ renderNav=function(){
 function homeInitiativeGallery(){
  const initiatives=state.initiatives;
  return `<section class="home-initiatives">
- <div class="home-initiatives-heading"><div><h2>معرض المبادرات</h2><p>المبادرات والمشروعات التعليمية وشواهد أثرها</p></div>
+ <div class="home-initiatives-heading"><div><h2>معرض المبادرات</h2><p>مبادرات المهارات الرقمية والتوجيه الصحي وشواهد أثرها</p></div>
  <div class="quick"><button type="button" class="btn outline" onclick="navigate('x3')">فتح المعرض ←</button>
  ${evaluatorMode?'':'<button type="button" class="btn edit-control" onclick="openInitiativeModal()">＋ إضافة مبادرة</button>'}</div></div>
  ${initiatives.length?`<div class="initiative-grid premium-grid">${initiatives.slice(0,3).map(initiativePremiumCard).join('')}</div>`:'<p class="gallery-empty">ستظهر المبادرات هنا بعد إضافتها.</p>'}
