@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مختبر الحركة الذكي – من اللبنات إلى الحركة</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+    body {
+      background: radial-gradient(circle at top right, #f3e8ff 0%, #e0f2fe 45%, #f8fafc 100%);
+      color: #1e1b4b;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 3D Studio Cards & Buttons */
+    .studio-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(167, 139, 250, 0.25);
+      box-shadow: 0 12px 28px -6px rgba(76, 29, 149, 0.12), 0 4px 10px -2px rgba(14, 165, 233, 0.08);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .studio-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px -8px rgba(76, 29, 149, 0.18), 0 6px 14px -2px rgba(14, 165, 233, 0.14);
+    }
+
+    .btn-3d {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+    }
+    .btn-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    /* Official Scratch 3.0 Block Styling */
+    .scratch-block {
+      position: relative;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      user-select: none;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .scratch-block:hover {
+      filter: brightness(1.04);
+    }
+    .scratch-events {
+      background: #FFBF00;
+      color: #1e1b4b;
+      border-top-right-radius: 22px;
+      border-top-left-radius: 22px;
+    }
+    .scratch-motion {
+      background: #4C97FF;
+      color: #ffffff;
+    }
+    .scratch-looks {
+      background: #9966FF;
+      color: #ffffff;
+    }
+    .scratch-control {
+      background: #FFAB19;
+      color: #ffffff;
+    }
+    .scratch-indented {
+      margin-right: 22px;
+      border-right: 5px solid #FFAB19;
+    }
+
+    .block-input {
+      background: #ffffff;
+      color: #1e293b;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-weight: 800;
+      min-width: 54px;
+      text-align: center;
+      border: 2px solid rgba(0, 0, 0, 0.15);
+    }
+
+    /* Stage Grid Pattern */
+    .stage-grid {
+      background-color: #f0f9ff;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.18) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+
+    /* Smooth Fade Transition */
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb { background: #c4b5fd; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb:hover { background: #8b5cf6; }
+  </style>
+</head>
+<body class="flex flex-col">
+
+  <!-- Top Navigation & Progress Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-2 border-purple-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Home Button -->
+      <button onclick="goHome()" class="flex items-center gap-3 text-right group focus:outline-none">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-600 to-sky-500 text-white flex items-center justify-center text-2xl shadow-md group-hover:scale-105 transition">
+          🎬
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-black text-indigo-950 leading-tight">مختبر الحركة الذكي</h1>
+          <p class="text-xs font-bold text-purple-600">من اللبنات إلى الحركة • الصف السادس الابتدائي</p>
+        </div>
+      </button>
+
+      <!-- Progress Bar (1 to 7) -->
+      <div class="flex-1 max-w-md mx-2">
+        <div class="flex items-center justify-between text-xs font-extrabold text-slate-700 mb-1">
+          <span>رحلة الاكتشاف والإنجاز</span>
+          <span id="progress-label" class="text-purple-700">0 / 7 بيئات مكتملة</span>
+        </div>
+        <div class="w-full h-3.5 bg-purple-100 rounded-full overflow-hidden p-0.5 border border-purple-200">
+          <div id="progress-bar" class="h-full bg-gradient-to-l from-sky-400 via-purple-500 to-indigo-600 rounded-full transition-all duration-500" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Controls: Differentiated Mode, Fullscreen, Teacher Panel -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Differentiated Learning Toggle -->
+        <div class="bg-purple-50 p-1 rounded-xl border border-purple-200 flex items-center text-xs font-bold">
+          <button id="mode-guided" onclick="setDiffMode('guided')" class="px-2.5 py-1.5 rounded-lg bg-purple-600 text-white shadow-sm transition">
+            🧭 استكشاف موجّه
+          </button>
+          <button id="mode-independent" onclick="setDiffMode('independent')" class="px-2.5 py-1.5 rounded-lg text-purple-800 hover:bg-purple-100 transition">
+            🚀 تحدي مستقل
+          </button>
+        </div>
+
+        <!-- Fullscreen Button -->
+        <button onclick="toggleFullscreen()" title="ملء الشاشة" class="p-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-bold text-sm transition">
+          ⛶
+        </button>
+
+        <!-- Teacher Mode Button -->
+        <button onclick="toggleTeacherModal(true)" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition">
+          <span>👩‍🏫</span>
+          <span>وضع المعلمة</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="app-container" class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+    <!-- Dynamic Content Injected Here -->
+  </main>
+
+  <!-- Teacher Mode Modal -->
+  <div id="teacher-modal" class="fixed inset-0 z-50 bg-indigo-950/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 border-2 border-purple-200 shadow-2xl fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-5">
+        <div class="flex items-center gap-3">
+          <span class="text-3xl">👩‍🏫</span>
+          <div>
+            <h2 class="text-xl font-black text-indigo-950">لوحة تحكم المعلمة</h2>
+            <p class="text-xs font-bold text-slate-500">إدارة التقدم، تجاوز المراحل، واستعراض الحلول النموذجية</p>
+          </div>
+        </div>
+        <button onclick="toggleTeacherModal(false)" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 font-black text-lg">✕</button>
+      </div>
+
+      <!-- Teacher Actions -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+        <button onclick="unlockAllLabs()" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold py-3 px-4 rounded-2xl text-sm flex items-center justify-center gap-2">
+          <span>🔓</span>
+          <span>فتح جميع البيئات السبع (تجاوز القيود)</span>
+        </button>
+        <button onclick="resetAllProgress()" class="btn-3d bg-rose-500 hover:bg-rose-600 text-white font-extrabold py-3 px-4 rounded-2xl text-sm flex items-center justify-center gap-2">
+          <span>🔄</span>
+          <span>إعادة ضبط التقدم بالكامل</span>
+        </button>
+      </div>
+
+      <!-- Model Solutions Accordion / List -->
+      <div class="bg-purple-50/70 rounded-2xl p-4 border border-purple-200 space-y-3">
+        <h3 class="font-black text-purple-900 text-base flex items-center gap-2">
+          <span>📘</span>
+          <span>دليل الحلول النموذجية للبيئات السبع:</span>
+        </h3>
+        <div class="text-sm space-y-2.5 text-slate-800 leading-relaxed">
+          <div class="bg-white p-3 rounded-xl border border-purple-100">
+            <strong class="text-purple-800">1. مرصد الحركة:</strong> اختيار «تحرك عناصر الخلفية من اليمين إلى اليسار» ثم تشغيل المشهد.
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-purple-100">
+            <strong class="text-purple-800">2. ذاكرة اللبنات:</strong> عند النقر على العلم (بدء التشغيل) • تحرك 10 خطوة (الحركة الأفقية) • كرر باستمرار (إعادة التنفيذ) • المظهر التالي (تبديل الشكل).
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-purple-100">
+            <strong class="text-purple-800">3. عالم الإحداثيات:</strong> تحريك الكائن إلى الهدف <code>X = 120</code> و <code>Y = 60</code>.
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-purple-100">
+            <strong class="text-purple-800">4. استوديو المظاهر:</strong> الضغط على «المظهر التالي» ثم تفعيل التكرار المستمر لمشاهدة مشي الكائن.
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-purple-100">
+            <strong class="text-purple-800">5. صناعة الإيحاء بالحركة:</strong> ترتيب اللبنات: <code>عند النقر على العلم</code> ← <code>كرر باستمرار</code> ← <code>غيّر الموضع س بمقدار (-10)</code> ← <code>المظهر التالي</code>.
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-purple-100">
+            <strong class="text-purple-800">6. محقق الأخطاء البرمجية:</strong>
+            <br>• المقطع 1: تعديل <code>+10</code> إلى <code>-10</code> لتحريك الخلفية يسارًا.
+            <br>• المقطع 2: وضع لبنة <code>عند النقر على العلم</code> في بداية المقطع.
+            <br>• المقطع 3: إضافة لبنة <code>كرر باستمرار</code> لتستمر الحركة.
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-purple-100">
+            <strong class="text-purple-800">7. مصممة الألعاب:</strong> إضافة لبنات تحكم بالأسهم للكائن + تحريك عناصر المشهد بالسالب في X داخل تكرار + تفعيل «المظهر التالي».
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STATE MANAGEMENT & LOCAL STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'scratch_smart_motion_lab_v1';
+
+    const LABS_META = [
+      { id: 1, title: 'مرصد الحركة', icon: '🔭', time: 'دقيقتان', desc: 'اكتشفي سر الإيحاء بالحركة بالمقارنة والملاحظة.' },
+      { id: 2, title: 'ذاكرة اللبنات', icon: '🧩', time: 'دقيقتان', desc: 'استرجعي وظائف لبنات سكراتش التي تعلمتِها سابقًا.' },
+      { id: 3, title: 'عالم الإحداثيات', icon: '🧭', time: 'دقيقتان', desc: 'تحكمي في موضع الكائن على المحورين X و Y.' },
+      { id: 4, title: 'استوديو المظاهر', icon: '🎭', time: 'دقيقتان', desc: 'اكتشفي أثر لبنة «المظهر التالي» في واقعية الحركة.' },
+      { id: 5, title: 'صناعة الإيحاء بالحركة', icon: '🎬', time: 'دقيقتان', desc: 'اجمعي الحركة الأفقية والتكرار والمظاهر لصنع مشهد متحرك.' },
+      { id: 6, title: 'محقق الأخطاء البرمجية', icon: '🔍', time: 'دقيقتان', desc: 'افحصي 3 مقاطع برمجية واكتشفي الخطأ وصححيه.' },
+      { id: 7, title: 'مصممة الألعاب', icon: '🎮', time: 'دقيقتان', desc: 'طبّقي ما تعلمتِه لبناء لعبة تفاعلية قابلة للعب!' }
+    ];
+
+    let appState = {
+      currentView: 'home', // 'home' or 1..7
+      completed: [],       // array of completed lab IDs [1, 2, ...]
+      unlockedAll: false,
+      diffMode: 'guided'   // 'guided' or 'independent'
+    };
+
+    let activeIntervals = [];
+    let activeKeyListeners = [];
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) {
+        console.warn('LocalStorage unavailable:', e);
+      }
+      updateHeaderUI();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          completed: appState.completed,
+          unlockedAll: appState.unlockedAll,
+          diffMode: appState.diffMode
+        }));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+      updateHeaderUI();
+    }
+
+    function clearTimersAndListeners() {
+      activeIntervals.forEach(id => clearInterval(id));
+      activeIntervals = [];
+      activeKeyListeners.forEach(fn => window.removeEventListener('keydown', fn));
+      activeKeyListeners = [];
+    }
+
+    function isLabUnlocked(labId) {
+      if (appState.unlockedAll || labId === 1) return true;
+      return appState.completed.includes(labId - 1) || appState.completed.includes(labId);
+    }
+
+    function markLabCompleted(labId) {
+      if (!appState.completed.includes(labId)) {
+        appState.completed.push(labId);
+        saveState();
+      }
+      const nextBtn = document.getElementById('next-lab-btn');
+      if (nextBtn) {
+        nextBtn.disabled = false;
+        nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        nextBtn.classList.add('animate-bounce');
+      }
+      const badge = document.getElementById('lab-complete-badge');
+      if (badge) {
+        badge.classList.remove('hidden');
+      }
+    }
+
+    function updateHeaderUI() {
+      const count = appState.completed.length;
+      const pct = Math.round((count / 7) * 100);
+      document.getElementById('progress-label').textContent = `${count} / 7 بيئات مكتملة`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+
+      const gBtn = document.getElementById('mode-guided');
+      const iBtn = document.getElementById('mode-independent');
+      if (appState.diffMode === 'guided') {
+        gBtn.className = 'px-2.5 py-1.5 rounded-lg bg-purple-600 text-white shadow-sm transition';
+        iBtn.className = 'px-2.5 py-1.5 rounded-lg text-purple-800 hover:bg-purple-100 transition';
+      } else {
+        iBtn.className = 'px-2.5 py-1.5 rounded-lg bg-sky-600 text-white shadow-sm transition';
+        gBtn.className = 'px-2.5 py-1.5 rounded-lg text-purple-800 hover:bg-purple-100 transition';
+      }
+    }
+
+    function setDiffMode(mode) {
+      appState.diffMode = mode;
+      saveState();
+      if (appState.currentView !== 'home') {
+        openLab(appState.currentView);
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function toggleTeacherModal(show) {
+      const modal = document.getElementById('teacher-modal');
+      if (show) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function unlockAllLabs() {
+      appState.unlockedAll = true;
+      saveState();
+      toggleTeacherModal(false);
+      if (appState.currentView === 'home') renderHome();
+      else openLab(appState.currentView);
+    }
+
+    function resetAllProgress() {
+      appState.completed = [];
+      appState.unlockedAll = false;
+      saveState();
+      toggleTeacherModal(false);
+      goHome();
+    }
+
+    function goHome() {
+      clearTimersAndListeners();
+      appState.currentView = 'home';
+      renderHome();
+    }
+
+    function openLab(labId) {
+      if (!isLabUnlocked(labId)) return;
+      clearTimersAndListeners();
+      appState.currentView = labId;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const builders = {
+        1: renderLab1,
+        2: renderLab2,
+        3: renderLab3,
+        4: renderLab4,
+        5: renderLab5,
+        6: renderLab6,
+        7: renderLab7
+      };
+      builders[labId]();
+    }
+
+    // =========================================================================
+    // SHARED LAB SHELL BUILDER
+    // =========================================================================
+    function buildLabWrapper(labId, goalText, instructionText, hintText, bodyHTML) {
+      const meta = LABS_META[labId - 1];
+      const isDone = appState.completed.includes(labId);
+      const isGuided = appState.diffMode === 'guided';
+
+      return `
+        <div class="fade-in space-y-5">
+          <!-- Lab Top Breadcrumb & Mini Stepper -->
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-white/80 p-3 rounded-2xl border border-purple-100 shadow-sm">
+            <button onclick="goHome()" class="px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 font-extrabold text-sm flex items-center gap-1.5 transition">
+              <span>🏠</span>
+              <span>البوابات السبع</span>
+            </button>
+
+            <div class="flex items-center gap-1.5 overflow-x-auto py-1">
+              ${LABS_META.map(m => {
+                const active = m.id === labId;
+                const done = appState.completed.includes(m.id);
+                const unlocked = isLabUnlocked(m.id);
+                let cls = 'bg-slate-100 text-slate-400 cursor-not-allowed';
+                if (active) cls = 'bg-purple-600 text-white ring-2 ring-purple-300 scale-105';
+                else if (done) cls = 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200 cursor-pointer';
+                else if (unlocked) cls = 'bg-sky-100 text-sky-800 hover:bg-sky-200 cursor-pointer';
+                return `<button onclick="${unlocked ? `openLab(${m.id})` : ''}" class="w-9 h-9 rounded-xl font-black text-sm flex items-center justify-center transition ${cls}" title="${m.title}">${done && !active ? '✓' : m.id}</button>`;
+              }).join('')}
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span id="lab-complete-badge" class="${isDone ? '' : 'hidden'} px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-300 font-black text-xs">
+                ✅ مكتملة
+              </span>
+              ${labId < 7 ? `
+                <button id="next-lab-btn" onclick="openLab(${labId + 1})" ${isDone || appState.unlockedAll ? '' : 'disabled'} class="btn-3d px-4 py-2 rounded-xl bg-gradient-to-l from-purple-600 to-sky-500 text-white font-extrabold text-sm flex items-center gap-1.5 ${isDone || appState.unlockedAll ? '' : 'opacity-50 cursor-not-allowed'}">
+                  <span>البيئة التالية</span>
+                  <span>⬅</span>
+                </button>
+              ` : `
+                <button onclick="goHome()" class="btn-3d px-4 py-2 rounded-xl bg-emerald-600 text-white font-extrabold text-sm">
+                  🎉 إنهاء الرحلة
+                </button>
+              `}
+            </div>
+          </div>
+
+          <!-- Lab Header Card (Title, Goal, Instructions, Hint Button) -->
+          <div class="studio-card rounded-3xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div class="space-y-2 flex-1">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 font-black text-xs">البيئة ${labId} من 7 • ${meta.time}</span>
+                  <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 font-bold text-xs">🎯 الهدف: ${goalText}</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-indigo-950 flex items-center gap-2.5">
+                  <span>${meta.icon}</span>
+                  <span>${meta.title}</span>
+                </h2>
+                <div class="bg-gradient-to-l from-purple-50 to-sky-50 border-r-4 border-purple-500 p-3.5 rounded-xl">
+                  <p class="text-base sm:text-lg font-extrabold text-indigo-950">👩‍💻 تعليماتكِ: «${instructionText}»</p>
+                </div>
+              </div>
+
+              <!-- Hint Toggle -->
+              <div class="flex flex-col items-end gap-2">
+                <button onclick="toggleHintBox()" class="btn-3d px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-indigo-950 font-black text-sm flex items-center gap-2">
+                  <span>💡</span>
+                  <span>تلميح ذكي</span>
+                </button>
+                <span class="text-xs font-bold text-slate-500">${isGuided ? 'الوضع: استكشاف موجّه' : 'الوضع: تحدي مستقل'}</span>
+              </div>
+            </div>
+
+            <!-- Hint Box -->
+            <div id="hint-box" class="${isGuided ? '' : 'hidden'} mt-4 bg-amber-50 border border-amber-300 rounded-2xl p-3.5 text-amber-950 font-bold text-sm flex items-start gap-2.5">
+              <span class="text-xl">💡</span>
+              <div>${hintText}</div>
+            </div>
+          </div>
+
+          <!-- Lab Interactive Workspace -->
+          ${bodyHTML}
+        </div>
+      `;
+    }
+
+    function toggleHintBox() {
+      const box = document.getElementById('hint-box');
+      if (box) box.classList.toggle('hidden');
+    }
+
+    function showFeedback(elementId, isSuccess, customMessage) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const prefix = isSuccess
+        ? 'رائع! لقد نجحتِ في استخدام اللبنات لتحقيق الحركة المطلوبة. '
+        : 'محاولة جيدة! لاحظي اتجاه حركة الكائن، وراجعي قيمة الإحداثيات. ';
+      el.className = `mt-4 p-4 rounded-2xl border-2 font-extrabold text-base flex items-start gap-3 fade-in ${
+        isSuccess
+          ? 'bg-emerald-50 border-emerald-400 text-emerald-900'
+          : 'bg-rose-50 border-rose-300 text-rose-900'
+      }`;
+      el.innerHTML = `<span class="text-2xl">${isSuccess ? '🌟' : '🔎'}</span><div>${prefix}${customMessage ? `<br><span class="font-bold text-sm opacity-90">${customMessage}</span>` : ''}</div>`;
+      el.classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // HOME SCREEN (7 PORTALS)
+    // =========================================================================
+    function renderHome() {
+      const container = document.getElementById('app-container');
+      const nextLab = LABS_META.find(l => !appState.completed.includes(l.id))?.id || 1;
+
+      container.innerHTML = `
+        <div class="fade-in space-y-7">
+          <!-- Welcome Studio Banner -->
+          <div class="relative overflow-hidden rounded-3xl bg-gradient-to-l from-indigo-950 via-purple-900 to-sky-900 text-white p-6 sm:p-10 shadow-xl border-2 border-purple-400/30">
+            <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+              <div class="space-y-4 max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-sky-200 font-bold text-xs sm:text-sm">
+                  <span>✨ استوديو البرمجة التفاعلي • تقنيات الرسوم المتحركة في سكراتش</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-black leading-tight">
+                  مختبر الحركة الذكي – من اللبنات إلى الحركة
+                </h2>
+                <p class="text-base sm:text-lg text-purple-100 font-semibold leading-relaxed bg-white/10 p-4 rounded-2xl border border-white/15">
+                  «مرحبًا بكِ في مختبر الحركة الذكي! أمامكِ سبع بيئات لاكتشاف أسرار الحركة. ابدئي رحلتكِ، وجرّبي اللبنات، ولاحظي النتائج».
+                </p>
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <button onclick="openLab(${nextLab})" class="btn-3d px-6 py-3.5 rounded-2xl bg-sky-400 hover:bg-sky-300 text-indigo-950 font-black text-base sm:text-lg flex items-center gap-2">
+                    <span>🚀</span>
+                    <span>${appState.completed.length > 0 ? `تابعي رحلتكِ (البيئة ${nextLab})` : 'ابدئي رحلتكِ من البيئة الأولى'}</span>
+                  </button>
+                  <span class="text-xs sm:text-sm text-sky-200 font-bold">⏱️ الزمن المقترح للمختبر: 14 دقيقة (دقيقتان لكل بيئة)</span>
+                </div>
+              </div>
+
+              <!-- Decorative 3D Scratch Blocks Illustration -->
+              <div class="w-full lg:w-80 bg-white/10 backdrop-blur-md rounded-3xl p-5 border border-white/20 space-y-2.5 shadow-inner">
+                <div class="text-xs font-extrabold text-sky-200 mb-1">معاينة لبنات الاستوديو:</div>
+                <div class="scratch-block scratch-events text-sm"><span>عند النقر على ⚑</span><span>🚩</span></div>
+                <div class="scratch-block scratch-control text-sm"><span>كرر باستمرار</span><span>🔁</span></div>
+                <div class="scratch-block scratch-motion scratch-indented text-sm"><span>غيّر الموضع س بمقدار -10</span><span>↔️</span></div>
+                <div class="scratch-block scratch-looks scratch-indented text-sm"><span>المظهر التالي</span><span>🎭</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7 Portals Grid -->
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-xl sm:text-2xl font-black text-indigo-950 flex items-center gap-2">
+                <span>🚪</span>
+                <span>بوابات التعلم السبع (مرتبة بالتسلسل التعليمي)</span>
+              </h3>
+              <span class="text-xs sm:text-sm font-bold text-purple-700 bg-purple-100 px-3 py-1 rounded-full">أنجزي كل بيئة لفتح البوابة التالية</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              ${LABS_META.map(lab => {
+                const done = appState.completed.includes(lab.id);
+                const unlocked = isLabUnlocked(lab.id);
+                return `
+                  <div onclick="${unlocked ? `openLab(${lab.id})` : ''}" class="studio-card rounded-3xl p-5 flex flex-col justify-between relative ${unlocked ? 'cursor-pointer' : 'opacity-65 cursor-not-allowed bg-slate-100'}">
+                    <div>
+                      <div class="flex items-center justify-between mb-3">
+                        <span class="w-10 h-10 rounded-2xl ${done ? 'bg-emerald-500 text-white' : unlocked ? 'bg-purple-600 text-white' : 'bg-slate-300 text-slate-600'} font-black text-lg flex items-center justify-center shadow-sm">
+                          ${done ? '✓' : lab.id}
+                        </span>
+                        <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${done ? 'bg-emerald-100 text-emerald-800' : unlocked ? 'bg-sky-100 text-sky-800' : 'bg-slate-200 text-slate-600'}">
+                          ${done ? 'مكتملة 🌟' : unlocked ? 'متاحة الآن' : 'مغلقة 🔒'}
+                        </span>
+                      </div>
+                      <div class="text-4xl mb-2">${lab.icon}</div>
+                      <h4 class="text-lg font-black text-indigo-950 mb-1">${lab.title}</h4>
+                      <p class="text-sm font-semibold text-slate-600 leading-relaxed mb-4">${lab.desc}</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                      <span class="text-xs font-bold text-slate-400">⏱️ ${lab.time}</span>
+                      <span class="text-sm font-black ${unlocked ? 'text-purple-700' : 'text-slate-400'}">
+                        ${unlocked ? 'ادخلي البيئة ⬅' : 'أكملي السابقة'}
+                      </span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // LAB 1: مرصد الحركة (Observatory of Motion)
+    // =========================================================================
+    function renderLab1() {
+      const container = document.getElementById('app-container');
+      const bodyHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Two Scenes Comparison -->
+          <div class="studio-card rounded-3xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-black text-lg text-indigo-950">📺 منصة المراقبة البصرية</h3>
+              <div class="flex gap-2">
+                <button onclick="runLab1Scenes()" class="btn-3d px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm">▶ شغّلي المشهد</button>
+                <button onclick="stopLab1Scenes()" class="btn-3d px-3 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-sm">⏹ إيقاف</button>
+              </div>
+            </div>
+
+            <!-- Scene A: Static -->
+            <div class="rounded-2xl border-2 border-slate-200 bg-slate-50 p-3">
+              <div class="text-xs font-black text-slate-600 mb-2">المشهد (أ): كائن بدون حركة خلفية</div>
+              <div class="relative h-28 rounded-xl bg-gradient-to-b from-sky-100 to-emerald-100 overflow-hidden flex items-center justify-center border border-slate-200">
+                <span class="absolute top-2 right-6 text-2xl">☁️</span>
+                <span class="absolute bottom-2 left-8 text-2xl">🌲</span>
+                <div id="lab1-cat-a" class="text-4xl z-10">🐱</div>
+              </div>
+            </div>
+
+            <!-- Scene B: Moving Background Elements -->
+            <div class="rounded-2xl border-2 border-purple-300 bg-purple-50/40 p-3">
+              <div class="text-xs font-black text-purple-800 mb-2">المشهد (ب): كائن رئيسي + عناصر مشهد متحركة</div>
+              <div class="relative h-28 rounded-xl bg-gradient-to-b from-sky-200 to-emerald-200 overflow-hidden flex items-center justify-center border border-purple-200">
+                <span id="lab1-cloud" class="absolute top-2 text-2xl" style="left: 80%;">☁️</span>
+                <span id="lab1-tree1" class="absolute bottom-2 text-2xl" style="left: 70%;">🌲</span>
+                <span id="lab1-tree2" class="absolute bottom-2 text-2xl" style="left: 25%;">🌳</span>
+                <div id="lab1-cat-b" class="text-4xl z-10 transition-transform">🐱</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inquiry Selection -->
+          <div class="studio-card rounded-3xl p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <h3 class="font-black text-lg text-indigo-950">🤔 حددي إجابتكِ بعد تشغيل المشهدين:</h3>
+              <p class="text-sm font-bold text-slate-600">ما الذي جعلكِ تشعرين بأن الكائن في المشهد (ب) يتحرك إلى الأمام؟</p>
+
+              <div class="space-y-2.5" id="lab1-options">
+                <label class="flex items-center gap-3 p-3.5 rounded-2xl border-2 border-slate-200 hover:border-purple-400 cursor-pointer bg-white transition">
+                  <input type="radio" name="lab1q" value="wrong1" class="w-5 h-5 accent-purple-600" />
+                  <span class="font-bold text-sm sm:text-base">لأن الكائن الرئيس يخرج خارج حدود المنصة نحو اليمين.</span>
+                </label>
+                <label class="flex items-center gap-3 p-3.5 rounded-2xl border-2 border-slate-200 hover:border-purple-400 cursor-pointer bg-white transition">
+                  <input type="radio" name="lab1q" value="correct" class="w-5 h-5 accent-purple-600" />
+                  <span class="font-bold text-sm sm:text-base">لأن عناصر المشهد (الأشجار والسحب) تتحرك من اليمين إلى اليسار فتُعطي الإيحاء بتقدم الكائن.</span>
+                </label>
+                <label class="flex items-center gap-3 p-3.5 rounded-2xl border-2 border-slate-200 hover:border-purple-400 cursor-pointer bg-white transition">
+                  <input type="radio" name="lab1q" value="wrong2" class="w-5 h-5 accent-purple-600" />
+                  <span class="font-bold text-sm sm:text-base">لأن لون الخلفية يتغير باستمرار دون أي حركة.</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <button onclick="checkLab1Answer()" class="btn-3d w-full py-3.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-black text-base">
+                ✔ تحققي من إجابتكِ
+              </button>
+              <div id="lab1-feedback" class="hidden"></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = buildLabWrapper(
+        1,
+        'اكتشاف الإيحاء بالحركة بالملاحظة.',
+        'شاهدي المشهدين، ثم حددي: ما الذي جعلكِ تشعرين بأن الكائن يتحرك إلى الأمام؟',
+        'اضغطي على زر «شغّلي المشهد» وراقبي اتجاه حركة الأشجار والسحب في المشهد (ب) مقارنة بثبات موضع القط.',
+        bodyHTML
+      );
+      runLab1Scenes();
+    }
+
+    let lab1Running = false;
+    function runLab1Scenes() {
+      if (lab1Running) return;
+      lab1Running = true;
+      let cloudX = 80, t1X = 70, t2X = 25, step = 0;
+      const iv = setInterval(() => {
+        cloudX -= 1.2; if (cloudX < -15) cloudX = 105;
+        t1X -= 2.2; if (t1X < -15) t1X = 105;
+        t2X -= 2.2; if (t2X < -15) t2X = 105;
+        step++;
+        const cEl = document.getElementById('lab1-cloud');
+        const t1El = document.getElementById('lab1-tree1');
+        const t2El = document.getElementById('lab1-tree2');
+        const catB = document.getElementById('lab1-cat-b');
+        if (cEl) cEl.style.left = `${cloudX}%`;
+        if (t1El) t1El.style.left = `${t1X}%`;
+        if (t2El) t2El.style.left = `${t2X}%`;
+        if (catB) catB.style.transform = step % 6 < 3 ? 'translateY(-3px) rotate(-3deg)' : 'translateY(0px) rotate(3deg)';
+      }, 60);
+      activeIntervals.push(iv);
+    }
+
+    function stopLab1Scenes() {
+      clearTimersAndListeners();
+      lab1Running = false;
+    }
+
+    function checkLab1Answer() {
+      const selected = document.querySelector('input[name="lab1q"]:checked');
+      if (!selected) {
+        showFeedback('lab1-feedback', false, 'اختاري إحدى الإجابات أولًا قبل التحقق.');
+        return;
+      }
+      if (selected.value === 'correct') {
+        showFeedback('lab1-feedback', true, 'عندما تتحرك عناصر المشهد نحو اليسار باستمرار، تخدع العين البصرية وتُعطي إيحاءً واقعيًا بأن الكائن يتقدم إلى الأمام!');
+        markLabCompleted(1);
+      } else {
+        showFeedback('lab1-feedback', false, 'راقبي الأشجار والسحب في المشهد (ب): في أي اتجاه تتحرك بينما يبقى القط في منتصف المنصة؟');
+      }
+    }
+
+    // =========================================================================
+    // LAB 2: ذاكرة اللبنات (Blocks Memory Matching)
+    // =========================================================================
+    const LAB2_ITEMS = [
+      { id: 'ev', label: 'عند النقر على ⚑', cls: 'scratch-events', func: 'بدء تشغيل المقطع البرمجي عند الضغط على العلم' },
+      { id: 'mo', label: 'تحرك 10 خطوة', cls: 'scratch-motion', func: 'تغيير موضع الكائن أفقيًا على المنصة' },
+      { id: 'co', label: 'كرر باستمرار', cls: 'scratch-control', func: 'إعادة تنفيذ اللبنات بداخلها دون توقف' },
+      { id: 'lo', label: 'المظهر التالي', cls: 'scratch-looks', func: 'التبديل إلى الشكل التالي من مظاهر الكائن' }
+    ];
+
+    function renderLab2() {
+      const container = document.getElementById('app-container');
+      const shuffledBlocks = [...LAB2_ITEMS].sort(() => Math.random() - 0.5);
+
+      const bodyHTML = `
+        <div class="studio-card rounded-3xl p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="font-black text-lg text-indigo-950">🧩 اربطي كل وظيفة برمجية باللبنة المناسبة من سكراتش:</h3>
+            <button onclick="renderLab2()" class="btn-3d px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm">🔄 إعادة المحاولة</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${LAB2_ITEMS.map((item, idx) => `
+              <div class="p-4 rounded-2xl bg-purple-50/60 border-2 border-purple-100 flex flex-col justify-between gap-3">
+                <div class="flex items-start gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-purple-600 text-white font-black text-sm flex items-center justify-center shrink-0">${idx + 1}</span>
+                  <p class="font-extrabold text-indigo-950 text-base">${item.func}</p>
+                </div>
+                <select id="lab2-sel-${item.id}" class="w-full p-3 rounded-xl border-2 border-purple-300 bg-white font-extrabold text-indigo-950 focus:outline-none focus:border-purple-600">
+                  <option value="">-- اختاري اللبنة المناسبة --</option>
+                  ${shuffledBlocks.map(b => `<option value="${b.id}">${b.label}</option>`).join('')}
+                </select>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Visual Reference Bar of Scratch Blocks -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+            ${LAB2_ITEMS.map(b => `<div class="scratch-block ${b.cls} justify-center text-center text-xs sm:text-sm">${b.label}</div>`).join('')}
+          </div>
+
+          <div class="pt-2">
+            <button onclick="checkLab2Answers()" class="btn-3d w-full py-3.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-black text-base">
+              ✔ تحققي من المطابقة
+            </button>
+            <div id="lab2-feedback" class="hidden"></div>
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = buildLabWrapper(
+        2,
+        'استدعاء الخبرات البرمجية السابقة.',
+        'اختاري اللبنة المناسبة لكل وظيفة برمجية.',
+        'تذكري ألوان فئات سكراتش: الأصفر للأحداث، الأزرق للحركة، البرتقالي للتحكم والتكرار، والبنفسجي للمظاهر.',
+        bodyHTML
+      );
+    }
+
+    function checkLab2Answers() {
+      let correctCount = 0;
+      LAB2_ITEMS.forEach(item => {
+        const sel = document.getElementById(`lab2-sel-${item.id}`);
+        if (sel && sel.value === item.id) {
+          correctCount++;
+          sel.classList.remove('border-rose-400');
+          sel.classList.add('border-emerald-500', 'bg-emerald-50');
+        } else if (sel) {
+          sel.classList.remove('border-emerald-500', 'bg-emerald-50');
+          sel.classList.add('border-rose-400');
+        }
+      });
+
+      if (correctCount === LAB2_ITEMS.length) {
+        showFeedback('lab2-feedback', true, 'أنتِ جاهزة الآن لربط هذه اللبنات وصناعة الرسوم المتحركة!');
+        markLabCompleted(2);
+      } else {
+        showFeedback('lab2-feedback', false, `أصبتِ في ${correctCount} من ${LAB2_ITEMS.length}. راجعي الحقول المحددة باللون الأحمر.`);
+      }
+    }
+
+    // =========================================================================
+    // LAB 3: عالم الإحداثيات (X and Y Coordinates)
+    // =========================================================================
+    let lab3X = 0, lab3Y = 0;
+    const TARGET_X = 120, TARGET_Y = 60;
+
+    function renderLab3() {
+      lab3X = 0;
+      lab3Y = 0;
+      const container = document.getElementById('app-container');
+      const bodyHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Controls Column -->
+          <div class="lg:col-span-5 studio-card rounded-3xl p-5 space-y-4">
+            <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3.5">
+              <h3 class="font-black text-sky-900 text-base mb-1">🎯 التحدي القصير:</h3>
+              <p class="text-sm font-bold text-slate-700">أوصلي الكائن 🐱 إلى النجمة الذهبية ⭐ عند الإحداثيات: <span class="px-2 py-0.5 bg-white rounded-lg border border-sky-300 text-purple-800 font-black" dir="ltr">X = ${TARGET_X}, Y = ${TARGET_Y}</span></p>
+            </div>
+
+            <!-- X Axis Controls -->
+            <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-black text-blue-900">↔️ المحور الأفقي (X):</span>
+                <span id="lab3-x-disp" class="px-3 py-1 rounded-full bg-blue-600 text-white font-black text-sm" dir="ltr">X = 0</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="changeLab3Coord(-30, 0)" class="btn-3d py-2.5 px-3 rounded-xl bg-blue-500 text-white font-extrabold text-sm">يسار (X - 30)</button>
+                <button onclick="changeLab3Coord(30, 0)" class="btn-3d py-2.5 px-3 rounded-xl bg-blue-600 text-white font-extrabold text-sm">يمين (X + 30)</button>
+              </div>
+            </div>
+
+            <!-- Y Axis Controls -->
+            <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-black text-purple-900">↕️ المحور الرأسي (Y):</span>
+                <span id="lab3-y-disp" class="px-3 py-1 rounded-full bg-purple-600 text-white font-black text-sm" dir="ltr">Y = 0</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="changeLab3Coord(0, 30)" class="btn-3d py-2.5 px-3 rounded-xl bg-purple-600 text-white font-extrabold text-sm">أعلى (Y + 30)</button>
+                <button onclick="changeLab3Coord(0, -30)" class="btn-3d py-2.5 px-3 rounded-xl bg-purple-500 text-white font-extrabold text-sm">أسفل (Y - 30)</button>
+              </div>
+            </div>
+
+            <!-- Direct Numeric Input -->
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <span class="text-xs font-extrabold text-slate-600">أو أدخلي القيم مباشرة (من -180 إلى 180):</span>
+              <div class="flex items-center gap-2">
+                <label class="text-xs font-black">X:</label>
+                <input id="lab3-in-x" type="number" step="30" min="-180" max="180" value="0" class="w-20 p-2 rounded-xl border border-slate-300 font-black text-center" />
+                <label class="text-xs font-black">Y:</label>
+                <input id="lab3-in-y" type="number" step="30" min="-120" max="120" value="0" class="w-20 p-2 rounded-xl border border-slate-300 font-black text-center" />
+                <button onclick="applyLab3DirectInputs()" class="btn-3d flex-1 py-2 px-3 rounded-xl bg-emerald-500 text-white font-extrabold text-xs">انتقل</button>
+              </div>
+            </div>
+
+            <button onclick="renderLab3()" class="w-full py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs">🔄 إعادة الكائن للمركز (0, 0)</button>
+          </div>
+
+          <!-- 2D Coordinate Stage -->
+          <div class="lg:col-span-7 studio-card rounded-3xl p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-black text-indigo-950">📐 منصة الإحداثيات ثنائية الأبعاد</span>
+              <span id="lab3-live-badge" class="px-3 py-1 rounded-full bg-indigo-950 text-sky-300 font-black text-xs" dir="ltr">(X: 0, Y: 0)</span>
+            </div>
+
+            <div class="relative w-full h-80 rounded-2xl stage-grid border-2 border-sky-300 overflow-hidden select-none">
+              <!-- Axes Lines -->
+              <div class="absolute inset-x-0 top-1/2 h-0.5 bg-blue-500/70"></div>
+              <div class="absolute inset-y-0 left-1/2 w-0.5 bg-purple-500/70"></div>
+              <span class="absolute top-2 left-1/2 -translate-x-1/2 bg-white/90 px-2 py-0.5 rounded text-xs font-black text-purple-700">+Y أعلى</span>
+              <span class="absolute bottom-2 left-1/2 -translate-x-1/2 bg-white/90 px-2 py-0.5 rounded text-xs font-black text-purple-700">-Y أسفل</span>
+              <span class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 px-2 py-0.5 rounded text-xs font-black text-blue-700">+X يمين</span>
+              <span class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 px-2 py-0.5 rounded text-xs font-black text-blue-700">-X يسار</span>
+
+              <!-- Target Star at X=120, Y=60 -->
+              <div id="lab3-star" class="absolute text-3xl -translate-x-1/2 -translate-y-1/2 animate-pulse" style="left: calc(50% + 120px); top: calc(50% - 60px);" title="الهدف (120, 60)">
+                ⭐
+              </div>
+
+              <!-- Movable Cat Sprite -->
+              <div id="lab3-sprite" class="absolute text-4xl -translate-x-1/2 -translate-y-1/2 transition-all duration-300 drop-shadow-md" style="left: 50%; top: 50%;">
+                🐱
+              </div>
+            </div>
+
+            <div id="lab3-feedback" class="hidden"></div>
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = buildLabWrapper(
+        3,
+        'تطبيق الحركة على المحورين X و Y.',
+        'غيّري قيمة X ولاحظي اتجاه الحركة، ثم جرّبي تغيير Y لإيصال الكائن إلى النجمة ⭐.',
+        'القيمة الموجبة في X تحرك الكائن يمينًا، والقيمة الموجبة في Y ترفعه للأعلى. اضغطي «يمين» 4 مرات و«أعلى» مرتين.',
+        bodyHTML
+      );
+    }
+
+    function changeLab3Coord(dx, dy) {
+      lab3X = Math.max(-180, Math.min(180, lab3X + dx));
+      lab3Y = Math.max(-120, Math.min(120, lab3Y + dy));
+      updateLab3Visuals();
+    }
+
+    function applyLab3DirectInputs() {
+      const ix = parseInt(document.getElementById('lab3-in-x').value, 10);
+      const iy = parseInt(document.getElementById('lab3-in-y').value, 10);
+      if (isNaN(ix) || isNaN(iy)) {
+        showFeedback('lab3-feedback', false, 'أدخلي أرقامًا صحيحة في حقلي X و Y.');
+        return;
+      }
+      lab3X = Math.max(-180, Math.min(180, ix));
+      lab3Y = Math.max(-120, Math.min(120, iy));
+      updateLab3Visuals();
+    }
+
+    function updateLab3Visuals() {
+      const sprite = document.getElementById('lab3-sprite');
+      if (sprite) {
+        sprite.style.left = `calc(50% + ${lab3X}px)`;
+        sprite.style.top = `calc(50% - ${lab3Y}px)`;
+      }
+      document.getElementById('lab3-x-disp').textContent = `X = ${lab3X}`;
+      document.getElementById('lab3-y-disp').textContent = `Y = ${lab3Y}`;
+      document.getElementById('lab3-live-badge').textContent = `(X: ${lab3X}, Y: ${lab3Y})`;
+      document.getElementById('lab3-in-x').value = lab3X;
+      document.getElementById('lab3-in-y').value = lab3Y;
+
+      if (lab3X === TARGET_X && lab3Y === TARGET_Y) {
+        showFeedback('lab3-feedback', true, `أحسنتِ! وصل الكائن بدقة إلى الإحداثيات الصحيحة (X = ${TARGET_X}, Y = ${TARGET_Y}).`);
+        markLabCompleted(3);
+      }
+    }
+
+    // =========================================================================
+    // LAB 4: استوديو المظاهر (Costumes Studio)
+    // =========================================================================
+    const COSTUMES_LIST = [
+      { name: 'المظهر 1: الوقوف', emoji: '🧍‍♀️', tilt: 'rotate(0deg) scale(1)' },
+      { name: 'المظهر 2: رفع القدم', emoji: '🚶‍♀️', tilt: 'rotate(-6deg) translateY(-6px)' },
+      { name: 'المظهر 3: خطوة سريعة', emoji: '🏃‍♀️', tilt: 'rotate(6deg) translateY(-10px)' },
+      { name: 'المظهر 4: الهبوط', emoji: '🚶‍♀️', tilt: 'rotate(-3deg) translateY(-3px)' }
+    ];
+    let currentCostumeIdx = 0;
+    let manualClicks = 0;
+    let loopTested = false;
+
+    function renderLab4() {
+      currentCostumeIdx = 0;
+      manualClicks = 0;
+      loopTested = false;
+      const container = document.getElementById('app-container');
+
+      const bodyHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Blocks Panel -->
+          <div class="lg:col-span-5 studio-card rounded-3xl p-5 space-y-4">
+            <h3 class="font-black text-lg text-indigo-950">🧰 صندوق لبنات المظاهر والتكرار</h3>
+            <p class="text-xs font-bold text-slate-600">1. اضغطي على لبنة «المظهر التالي» عدة مرات يدويًا، ثم 2. شغّلي التكرار المتتابع:</p>
+
+            <button onclick="stepCostumeManual()" class="scratch-block scratch-looks w-full cursor-pointer py-3.5 text-base">
+              <span>🎭 المظهر التالي (اضغطي للتجربة)</span>
+              <span class="bg-white/25 px-2 py-0.5 rounded-lg text-xs">نقرة واحدة</span>
+            </button>
+
+            <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-200 space-y-2.5">
+              <div class="text-xs font-black text-amber-900">دمج التكرار مع تغيير المظهر:</div>
+              <div class="scratch-block scratch-control text-sm"><span>🔁 كرر باستمرار</span></div>
+              <div class="scratch-block scratch-looks scratch-indented text-sm"><span>🎭 المظهر التالي</span></div>
+              <div class="flex gap-2 pt-2">
+                <button onclick="startCostumeLoop()" class="btn-3d flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm">▶ تشغيل التكرار</button>
+                <button onclick="stopCostumeLoop()" class="btn-3d px-4 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-sm">⏹ إيقاف</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comparison Stage: Fixed vs Animated Costumes -->
+          <div class="lg:col-span-7 studio-card rounded-3xl p-5 flex flex-col justify-between space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Fixed Costume Box -->
+              <div class="rounded-2xl bg-slate-100 border-2 border-slate-200 p-4 text-center space-y-2">
+                <span class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 font-black text-xs">كائن ثابت المظهر</span>
+                <div class="h-36 flex items-center justify-center text-6xl">🧍‍♀️</div>
+                <p class="text-xs font-bold text-slate-600">مظهر واحد ثابت (يبدو جامدًا)</p>
+              </div>
+
+              <!-- Animated Costumes Box -->
+              <div class="rounded-2xl bg-purple-50 border-2 border-purple-300 p-4 text-center space-y-2">
+                <span id="lab4-costume-badge" class="px-2.5 py-1 rounded-full bg-purple-600 text-white font-black text-xs">المظهر 1: الوقوف</span>
+                <div class="h-36 flex items-center justify-center">
+                  <div id="lab4-char" class="text-6xl transition-all duration-150">🧍‍♀️</div>
+                </div>
+                <p class="text-xs font-extrabold text-purple-800">تبديل المظاهر يصنع حركة واقعية!</p>
+              </div>
+            </div>
+
+            <!-- Costumes Filmstrip -->
+            <div class="grid grid-cols-4 gap-2">
+              ${COSTUMES_LIST.map((c, idx) => `
+                <div id="c-thumb-${idx}" class="p-2 rounded-xl border text-center ${idx === 0 ? 'bg-purple-100 border-purple-500' : 'bg-white border-slate-200'}">
+                  <div class="text-2xl">${c.emoji}</div>
+                  <div class="text-[11px] font-bold text-slate-700 mt-1">مظهر ${idx + 1}</div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div id="lab4-feedback" class="hidden"></div>
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = buildLabWrapper(
+        4,
+        'اكتشاف دور تغيير المظاهر في الرسوم المتحركة.',
+        'اجعلي الكائن يغيّر مظهره بصورة متتابعة، ثم شاهدي الفرق بين المظهر الثابت والمظاهر المتغيرة.',
+        'اضغطي أولًا على لبنة «المظهر التالي» مرتين، ثم اضغطي «▶ تشغيل التكرار» لمشاهدة تتابع المظاهر تلقائيًا.',
+        bodyHTML
+      );
+    }
+
+    function applyCostumeFrame() {
+      const c = COSTUMES_LIST[currentCostumeIdx];
+      const charEl = document.getElementById('lab4-char');
+      const badgeEl = document.getElementById('lab4-costume-badge');
+      if (charEl) {
+        charEl.textContent = c.emoji;
+        charEl.style.transform = c.tilt;
+      }
+      if (badgeEl) badgeEl.textContent = c.name;
+      COSTUMES_LIST.forEach((_, idx) => {
+        const th = document.getElementById(`c-thumb-${idx}`);
+        if (th) {
+          th.className = `p-2 rounded-xl border text-center ${idx === currentCostumeIdx ? 'bg-purple-100 border-purple-500 font-black' : 'bg-white border-slate-200'}`;
+        }
+      });
+    }
+
+    function stepCostumeManual() {
+      currentCostumeIdx = (currentCostumeIdx + 1) % COSTUMES_LIST.length;
+      manualClicks++;
+      applyCostumeFrame();
+      checkLab4Progress();
+    }
+
+    function startCostumeLoop() {
+      stopCostumeLoop();
+      loopTested = true;
+      const iv = setInterval(() => {
+        currentCostumeIdx = (currentCostumeIdx + 1) % COSTUMES_LIST.length;
+        applyCostumeFrame();
+      }, 240);
+      activeIntervals.push(iv);
+      checkLab4Progress();
+    }
+
+    function stopCostumeLoop() {
+      clearTimersAndListeners();
+    }
+
+    function checkLab4Progress() {
+      if (manualClicks >= 2 && loopTested) {
+        showFeedback('lab4-feedback', true, 'لاحظتِ كيف حولت لبنة «المظهر التالي» مع التكرار الصور الثابتة إلى حركة مشي نابضة بالحياة!');
+        markLabCompleted(4);
+      } else if (loopTested && manualClicks < 2) {
+        showFeedback('lab4-feedback', false, 'ممتاز! جرّبي أيضًا الضغط على لبنة «المظهر التالي» يدويًا مرتين لملاحظة كل إطار على حدة.');
+      }
+    }
+
+    // =========================================================================
+    // LAB 5: صناعة الإيحاء بالحركة (Building Illusion of Motion)
+    // =========================================================================
+    let lab5Blocks = [];
+    let lab5StepX = -10;
+
+    function renderLab5() {
+      lab5Blocks = [];
+      lab5StepX = -10;
+      const container = document.getElementById('app-container');
+
+      const palette = [
+        { type: 'event', label: 'عند النقر على ⚑', cls: 'scratch-events' },
+        { type: 'loop', label: 'كرر باستمرار', cls: 'scratch-control' },
+        { type: 'moveX', label: 'غيّر الموضع س بمقدار', cls: 'scratch-motion', hasInput: true },
+        { type: 'costume', label: 'المظهر التالي', cls: 'scratch-looks' }
+      ];
+
+      const bodyHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Toolbox -->
+          <div class="lg:col-span-4 studio-card rounded-3xl p-4 space-y-3">
+            <h3 class="font-black text-base text-indigo-950">🧰 صندوق اللبنات (انقري للإضافة)</h3>
+            <div class="space-y-2.5">
+              ${palette.map(b => `
+                <button onclick="addLab5Block('${b.type}')" class="scratch-block ${b.cls} w-full cursor-pointer text-sm">
+                  <span>${b.label} ${b.hasInput ? '[ -10 ]' : ''}</span>
+                  <span class="bg-white/25 px-2 py-0.5 rounded-lg text-xs">+ إضافة</span>
+                </button>
+              `).join('')}
+            </div>
+            <div class="pt-2 border-t border-slate-100 flex gap-2">
+              <button onclick="clearLab5Blocks()" class="btn-3d flex-1 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs">🗑 مسح المقطع</button>
+            </div>
+          </div>
+
+          <!-- Workspace Script Area -->
+          <div class="lg:col-span-4 studio-card rounded-3xl p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <h3 class="font-black text-base text-indigo-950 mb-2">🧱 مساحة تجميع اللبنات</h3>
+              <div id="lab5-workspace" class="min-h-[230px] p-3 rounded-2xl bg-slate-50 border-2 border-dashed border-purple-300 space-y-2">
+                <p class="text-xs font-bold text-slate-400 text-center py-12">اضغطي على اللبنات من الصندوق لبناء المقطع البرمجي...</p>
+              </div>
+            </div>
+
+            <div class="flex gap-2">
+              <button onclick="runLab5Script()" class="btn-3d flex-1 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm">▶ تشغيل وتجربة</button>
+              <button onclick="stopLab5Script()" class="btn-3d px-4 py-3 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-black text-sm">⏹ إيقاف</button>
+            </div>
+          </div>
+
+          <!-- Stage Output -->
+          <div class="lg:col-span-4 studio-card rounded-3xl p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-black text-base text-indigo-950">🎬 منصة العرض</h3>
+                <span id="lab5-dir-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800">جاهزة</span>
+              </div>
+              <div class="relative h-56 rounded-2xl bg-gradient-to-b from-sky-200 via-sky-100 to-emerald-200 border-2 border-sky-300 overflow-hidden flex items-center justify-center">
+                <span id="lab5-cloud" class="absolute top-4 text-3xl" style="left: 75%;">☁️</span>
+                <span id="lab5-tree" class="absolute bottom-3 text-4xl" style="left: 80%;">🌲</span>
+                <span id="lab5-bush" class="absolute bottom-3 text-3xl" style="left: 35%;">🌿</span>
+                <div id="lab5-hero" class="text-5xl z-10 transition-transform">🐱</div>
+              </div>
+            </div>
+            <div id="lab5-feedback" class="hidden"></div>
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = buildLabWrapper(
+        5,
+        'توظيف الحركة والتكرار وتغيير المظاهر.',
+        'اجعلي عناصر المشهد تتحرك من اليمين إلى اليسار، ثم شاهدي كيف يبدو الكائن الرئيس وكأنه يتحرك إلى الأمام.',
+        'رتّبي اللبنات بهذا التسلسل: 1) عند النقر على العلم، 2) كرر باستمرار، 3) غيّر الموضع س بمقدار قيمة سالبة (-10)، 4) المظهر التالي.',
+        bodyHTML
+      );
+    }
+
+    function addLab5Block(type) {
+      lab5Blocks.push(type);
+      renderLab5Workspace();
+    }
+
+    function moveLab5Block(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= lab5Blocks.length) return;
+      [lab5Blocks[idx], lab5Blocks[target]] = [lab5Blocks[target], lab5Blocks[idx]];
+      renderLab5Workspace();
+    }
+
+    function removeLab5Block(idx) {
+      lab5Blocks.splice(idx, 1);
+      renderLab5Workspace();
+    }
+
+    function clearLab5Blocks() {
+      stopLab5Script();
+      lab5Blocks = [];
+      renderLab5Workspace();
+    }
+
+    function renderLab5Workspace() {
+      const ws = document.getElementById('lab5-workspace');
+      if (!ws) return;
+      if (lab5Blocks.length === 0) {
+        ws.innerHTML = `<p class="text-xs font-bold text-slate-400 text-center py-12">اضغطي على اللبنات من الصندوق لبناء المقطع البرمجي...</p>`;
+        return;
+      }
+
+      const loopIndex = lab5Blocks.indexOf('loop');
+      ws.innerHTML = lab5Blocks.map((type, idx) => {
+        const isInsideLoop = loopIndex !== -1 && idx > loopIndex;
+        let cls = 'scratch-motion', text = '';
+        if (type === 'event') { cls = 'scratch-events'; text = 'عند النقر على ⚑'; }
+        if (type === 'loop') { cls = 'scratch-control'; text = 'كرر باستمرار'; }
+        if (type === 'costume') { cls = 'scratch-looks'; text = 'المظهر التالي'; }
+        if (type === 'moveX') {
+          cls = 'scratch-motion';
+          text = `غيّر الموضع س بمقدار <input type="number" value="${lab5StepX}" onchange="lab5StepX = Number(this.value) || 0" class="block-input" />`;
+        }
+        return `
+          <div class="scratch-block ${cls} ${isInsideLoop ? 'scratch-indented' : ''} text-xs sm:text-sm">
+            <div class="flex items-center gap-1.5 flex-wrap">${text}</div>
+            <div class="flex items-center gap-1">
+              <button onclick="moveLab5Block(${idx}, -1)" class="px-1.5 py-0.5 rounded bg-black/20 hover:bg-black/35 text-xs" title="أعلى">▲</button>
+              <button onclick="moveLab5Block(${idx}, 1)" class="px-1.5 py-0.5 rounded bg-black/20 hover:bg-black/35 text-xs" title="أسفل">▼</button>
+              <button onclick="removeLab5Block(${idx})" class="px-1.5 py-0.5 rounded bg-rose-600/80 hover:bg-rose-600 text-xs" title="حذف">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function stopLab5Script() {
+      clearTimersAndListeners();
+      const b = document.getElementById('lab5-dir-badge');
+      if (b) b.textContent = 'متوقف';
+    }
+
+    function runLab5Script() {
+      stopLab5Script();
+      if (lab5Blocks.length === 0) {
+        showFeedback('lab5-feedback', false, 'أضيفي اللبنات إلى مساحة التجميع أولًا.');
+        return;
+      }
+      if (lab5Blocks[0] !== 'event') {
+        showFeedback('lab5-feedback', false, 'يجب أن يبدأ المقطع البرمجي بلبنة الحدث «عند النقر على ⚑».');
+        return;
+      }
+
+      const hasLoop = lab5Blocks.includes('loop');
+      const hasMove = lab5Blocks.includes('moveX');
+      const hasCostume = lab5Blocks.includes('costume');
+
+      if (!hasMove) {
+        showFeedback('lab5-feedback', false, 'أضيفي لبنة «غيّر الموضع س بمقدار» لتحريك عناصر المشهد.');
+        return;
+      }
+
+      let treeX = 80, cloudX = 75, bushX = 35, frame = 0;
+      const stepFn = () => {
+        treeX += lab5StepX * 0.45;
+        cloudX += lab5StepX * 0.25;
+        bushX += lab5StepX * 0.45;
+
+        if (treeX < -15) treeX = 105; if (treeX > 105) treeX = -15;
+        if (cloudX < -15) cloudX = 105; if (cloudX > 105) cloudX = -15;
+        if (bushX < -15) bushX = 105; if (bushX > 105) bushX = -15;
+
+        const tEl = document.getElementById('lab5-tree');
+        const cEl = document.getElementById('lab5-cloud');
+        const bEl = document.getElementById('lab5-bush');
+        const hEl = document.getElementById('lab5-hero');
+        if (tEl) tEl.style.left = `${treeX}%`;
+        if (cEl) cEl.style.left = `${cloudX}%`;
+        if (bEl) bEl.style.left = `${bushX}%`;
+
+        if (hasCostume && hEl) {
+          frame++;
+          hEl.textContent = frame % 2 === 0 ? '🐱' : '🐈';
+          hEl.style.transform = frame % 2 === 0 ? 'translateY(-4px)' : 'translateY(0)';
+        }
+      };
+
+      const badge = document.getElementById('lab5-dir-badge');
+      if (hasLoop) {
+        if (badge) badge.textContent = 'يعمل باستمرار ▶';
+        const iv = setInterval(stepFn, 110);
+        activeIntervals.push(iv);
+      } else {
+        if (badge) badge.textContent = 'نفّذ مرة واحدة';
+        stepFn();
+        showFeedback('lab5-feedback', false, 'تحرك المشهد مرة واحدة فقط! أضيفي لبنة «كرر باستمرار» لتستمر الحركة.');
+        return;
+      }
+
+      if (lab5StepX < 0 && hasCostume && hasLoop) {
+        showFeedback('lab5-feedback', true, 'تحركت عناصر المشهد من اليمين إلى اليسار مع تغيير مظهر الكائن، فبدا متقدمًا إلى الأمام بواقعية!');
+        markLabCompleted(5);
+      } else if (lab5StepX >= 0) {
+        showFeedback('lab5-feedback', false, 'القيمة موجبة أو صفر فتتحرك العناصر لليمين! اجعلي قيمة X سالبة (مثل -10) لتتحرك نحو اليسار.');
+      } else if (!hasCostume) {
+        showFeedback('lab5-feedback', false, 'أضيفي لبنة «المظهر التالي» داخل التكرار ليكتمل الإيحاء الواقعي بحركة الكائن.');
+      }
+    }
+
+    // =========================================================================
+    // LAB 6: محقق الأخطاء البرمجية (Debugging 3 Snippets)
+    // =========================================================================
+    let lab6Solved = [false, false, false];
+    let lab6HintLevel = [0, 0, 0];
+
+    function renderLab6() {
+      const container = document.getElementById('app-container');
+      const bodyHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Bug 1: Wrong X Sign -->
+          <div class="studio-card rounded-3xl p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 font-black text-xs">المقطع 1: اتجاه الحركة</span>
+                <span id="bug1-status" class="text-xs font-black ${lab6Solved[0] ? 'text-emerald-600' : 'text-rose-600'}">${lab6Solved[0] ? '✅ مُصحّح' : '⚠️ به خطأ'}</span>
+              </div>
+              <p class="text-xs font-bold text-slate-600">المطلوب: تحريك الخلفية لليسار ليتقدم الكائن للأمام.</p>
+
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="scratch-block scratch-events text-xs">عند النقر على ⚑</div>
+                <div class="scratch-block scratch-control text-xs">كرر باستمرار</div>
+                <div class="scratch-block scratch-motion scratch-indented text-xs">
+                  <span>غيّر س بمقدار</span>
+                  <select id="bug1-fix" class="block-input text-xs">
+                    <option value="+10">+10 (الوضع الحالي)</option>
+                    <option value="-10">-10</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Mini Simulation Stage 1 -->
+              <div class="relative h-24 rounded-xl bg-sky-100 border border-sky-200 overflow-hidden flex items-center justify-center">
+                <span id="bug1-tree" class="absolute bottom-2 text-2xl" style="left: 50%;">🌲</span>
+                <span class="text-3xl z-10">🐱</span>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex gap-2">
+                <button onclick="testBug1()" class="btn-3d flex-1 py-2.5 rounded-xl bg-emerald-500 text-white font-extrabold text-xs">▶ شغّلي واختبري</button>
+                <button onclick="nextBugHint(0)" class="btn-3d px-3 py-2.5 rounded-xl bg-amber-400 text-indigo-950 font-extrabold text-xs">💡 تلميح</button>
+              </div>
+              <div id="bug1-fb" class="hidden text-xs"></div>
+            </div>
+          </div>
+
+          <!-- Bug 2: Missing Event Block -->
+          <div class="studio-card rounded-3xl p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 font-black text-xs">المقطع 2: بداية التشغيل</span>
+                <span id="bug2-status" class="text-xs font-black ${lab6Solved[1] ? 'text-emerald-600' : 'text-rose-600'}">${lab6Solved[1] ? '✅ مُصحّح' : '⚠️ به خطأ'}</span>
+              </div>
+              <p class="text-xs font-bold text-slate-600">المطلوب: تشغيل الحركة وتبديل المظهر عند الضغط على العلم.</p>
+
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                <select id="bug2-fix" class="w-full p-2 rounded-xl border-2 border-amber-400 bg-amber-50 font-extrabold text-xs text-indigo-950">
+                  <option value="none">-- لا توجد لبنة حدث في البداية --</option>
+                  <option value="event">إضافة: عند النقر على ⚑</option>
+                  <option value="wait">إضافة: انتظر 1 ثانية</option>
+                </select>
+                <div class="scratch-block scratch-control text-xs">كرر باستمرار</div>
+                <div class="scratch-block scratch-looks scratch-indented text-xs">المظهر التالي</div>
+              </div>
+
+              <!-- Mini Simulation Stage 2 -->
+              <div class="relative h-24 rounded-xl bg-purple-100 border border-purple-200 overflow-hidden flex items-center justify-center">
+                <span id="bug2-char" class="text-4xl">🧍‍♀️</span>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex gap-2">
+                <button onclick="testBug2()" class="btn-3d flex-1 py-2.5 rounded-xl bg-emerald-500 text-white font-extrabold text-xs">▶ شغّلي واختبري</button>
+                <button onclick="nextBugHint(1)" class="btn-3d px-3 py-2.5 rounded-xl bg-amber-400 text-indigo-950 font-extrabold text-xs">💡 تلميح</button>
+              </div>
+              <div id="bug2-fb" class="hidden text-xs"></div>
+            </div>
+          </div>
+
+          <!-- Bug 3: Missing Repeat Loop -->
+          <div class="studio-card rounded-3xl p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 font-black text-xs">المقطع 3: استمرار الحركة</span>
+                <span id="bug3-status" class="text-xs font-black ${lab6Solved[2] ? 'text-emerald-600' : 'text-rose-600'}">${lab6Solved[2] ? '✅ مُصحّح' : '⚠️ به خطأ'}</span>
+              </div>
+              <p class="text-xs font-bold text-slate-600">المطلوب: استمرار تقدم الكائن وتبديل مظهره دون توقف.</p>
+
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="scratch-block scratch-events text-xs">عند النقر على ⚑</div>
+                <select id="bug3-fix" class="w-full p-2 rounded-xl border-2 border-orange-400 bg-orange-50 font-extrabold text-xs text-indigo-950">
+                  <option value="none">-- ينفذ مرة واحدة فقط --</option>
+                  <option value="loop">إحاطتها بلبنة: كرر باستمرار</option>
+                  <option value="stop">إضافة: أوقف الكل</option>
+                </select>
+                <div class="scratch-block scratch-motion text-xs">تحرك 10 خطوة</div>
+                <div class="scratch-block scratch-looks text-xs">المظهر التالي</div>
+              </div>
+
+              <!-- Mini Simulation Stage 3 -->
+              <div class="relative h-24 rounded-xl bg-emerald-100 border border-emerald-200 overflow-hidden flex items-center">
+                <span id="bug3-cat" class="absolute text-3xl transition-all" style="left: 15%;">🐱</span>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex gap-2">
+                <button onclick="testBug3()" class="btn-3d flex-1 py-2.5 rounded-xl bg-emerald-500 text-white font-extrabold text-xs">▶ شغّلي واختبري</button>
+                <button onclick="nextBugHint(2)" class="btn-3d px-3 py-2.5 rounded-xl bg-amber-400 text-indigo-950 font-extrabold text-xs">💡 تلميح</button>
+              </div>
+              <div id="bug3-fb" class="hidden text-xs"></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = buildLabWrapper(
+        6,
+        'تنمية مهارة اكتشاف الأخطاء وتصحيحها.',
+        'افحصي المقاطع البرمجية الثلاثة، واكتشفي سبب عدم ظهور الحركة المطلوبة، ثم صححيه وشغّلي المحاكاة.',
+        'استخدمي زر «💡 تلميح» أسفل كل مقطع برمجي للحصول على مساعدة تدريجية دون كشف الحل مباشرة.',
+        bodyHTML
+      );
+    }
+
+    function nextBugHint(bugIdx) {
+      lab6HintLevel[bugIdx]++;
+      const hints = [
+        ['راقبي اتجاه حركة الشجرة عند اختيار +10: إنها تتحرك لليمين!', 'لتحريك الخلفية نحو اليسار نحتاج إلى إشارة سالبة في المحور X.'],
+        ['كيف يعرف برنامج سكراتش متى يبدأ تنفيذ اللبنات؟', 'نحتاج إلى لبنة صفراء من فئة الأحداث في أعلى المقطع البرمجي.'],
+        ['الكائن يتحرك خطوة واحدة ثم يتوقف فورًا!', 'نحتاج إلى لبنة برتقالية من فئة التحكم تُعيد تنفيذ الحركة والمظهر.']
+      ];
+      const msg = hints[bugIdx][Math.min(lab6HintLevel[bugIdx] - 1, 1)];
+      showFeedback(`bug${bugIdx + 1}-fb`, false, `تلميح ${lab6HintLevel[bugIdx]}: ${msg}`);
+    }
+
+    function checkAllLab6Solved() {
+      if (lab6Solved.every(Boolean)) {
+        markLabCompleted(6);
+      }
+    }
+
+    function testBug1() {
+      const val = document.getElementById('bug1-fix').value;
+      let pos = 50;
+      const iv = setInterval(() => {
+        pos += val === '-10' ? -4 : 4;
+        if (pos < 0) pos = 95; if (pos > 95) pos = 0;
+        const el = document.getElementById('bug1-tree');
+        if (el) el.style.left = `${pos}%`;
+      }, 100);
+      activeIntervals.push(iv);
+
+      if (val === '-10') {
+        lab6Solved[0] = true;
+        document.getElementById('bug1-status').textContent = '✅ مُصحّح';
+        document.getElementById('bug1-status').className = 'text-xs font-black text-emerald-600';
+        showFeedback('bug1-fb', true, 'القيمة -10 حرّكت الشجرة يسارًا فظهر القط متقدمًا للأمام!');
+        checkAllLab6Solved();
+      } else {
+        showFeedback('bug1-fb', false, 'مع +10 تتحرك الشجرة لليمين! جربي تغيير القيمة إلى السالب.');
+      }
+    }
+
+    function testBug2() {
+      const val = document.getElementById('bug2-fix').value;
+      if (val === 'event') {
+        let f = 0;
+        const iv = setInterval(() => {
+          f = (f + 1) % 2;
+          const el = document.getElementById('bug2-char');
+          if (el) el.textContent = f === 0 ? '🧍‍♀️' : '🏃‍♀️';
+        }, 250);
+        activeIntervals.push(iv);
+        lab6Solved[1] = true;
+        document.getElementById('bug2-status').textContent = '✅ مُصحّح';
+        document.getElementById('bug2-status').className = 'text-xs font-black text-emerald-600';
+        showFeedback('bug2-fb', true, 'إضافة «عند النقر على ⚑» أطلقت الحركة وتغيير المظاهر!');
+        checkAllLab6Solved();
+      } else {
+        showFeedback('bug2-fb', false, 'المقطع لم يعمل لأنه يفتقد لبنة البداية من فئة الأحداث.');
+      }
+    }
+
+    function testBug3() {
+      const val = document.getElementById('bug3-fix').value;
+      const catEl = document.getElementById('bug3-cat');
+      if (val === 'loop') {
+        let x = 15, f = 0;
+        const iv = setInterval(() => {
+          x += 4; if (x > 85) x = 10;
+          f++;
+          if (catEl) {
+            catEl.style.left = `${x}%`;
+            catEl.textContent = f % 2 === 0 ? '🐱' : '🐈';
+          }
+        }, 120);
+        activeIntervals.push(iv);
+        lab6Solved[2] = true;
+        document.getElementById('bug3-status').textContent = '✅ مُصحّح';
+        document.getElementById('bug3-status').className = 'text-xs font-black text-emerald-600';
+        showFeedback('bug3-fb', true, 'لبنة «كرر باستمرار» جعلت الكائن يواصل الحركة وتبديل المظهر!');
+        checkAllLab6Solved();
+      } else {
+        if (catEl) catEl.style.left = '22%';
+        showFeedback('bug3-fb', false, 'تحرك الكائن مرة واحدة وتوقف! اختاري لبنة التكرار المستمر.');
+      }
+    }
+
+    // =========================================================================
+    // LAB 7: مصممة الألعاب (Mini Game Designer Studio)
+    // =========================================================================
+    let gameConfig = {
+      arrowControl: false,
+      sceneLoop: false,
+      sceneStepX: -8,
+      costumeAnim: false
+    };
+    let gameRunning = false;
+    let playerY = 50; // percentage from top (20% to 80%)
+    let scoreStars = 0;
+
+    function renderLab7() {
+      gameConfig = { arrowControl: false, sceneLoop: false, sceneStepX: -8, costumeAnim: false };
+      gameRunning = false;
+      playerY = 50;
+      scoreStars = 0;
+      const container = document.getElementById('app-container');
+
+      const steps = [
+        '1. اختاري اللبنات',
+        '2. رتّبي المقطع البرمجي',
+        '3. اضبطي قيم الحركة',
+        '4. أضيفي تغيير المظاهر',
+        '5. شغّلي اللعبة',
+        '6. لاحظي النتيجة',
+        '7. عدّلي وحسّني'
+      ];
+
+      const bodyHTML = `
+        <div class="space-y-5">
+          <!-- 7 Application Steps Strip -->
+          <div class="bg-white/90 p-3 rounded-2xl border border-purple-200 flex items-center gap-2 overflow-x-auto">
+            ${steps.map((st, idx) => `
+              <span class="px-3 py-1.5 rounded-xl bg-purple-50 text-purple-900 font-extrabold text-xs whitespace-nowrap border border-purple-100">${st}</span>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Game Blocks Builder (Left/Right RTL) -->
+            <div class="lg:col-span-5 studio-card rounded-3xl p-5 space-y-4">
+              <h3 class="font-black text-lg text-indigo-950">🧱 برمجة عناصر اللعبة</h3>
+
+              <!-- Block Group 1: Player Arrow Controls -->
+              <div class="p-3.5 rounded-2xl bg-blue-50 border-2 ${gameConfig.arrowControl ? 'border-blue-500' : 'border-blue-200'} space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-black text-sm text-blue-950">1️⃣ برمجة حركة الكائن بالأسهم (المحور Y)</span>
+                  <input type="checkbox" id="g-chk-arrows" onchange="toggleGameBlock('arrowControl', this.checked)" class="w-5 h-5 accent-blue-600 cursor-pointer" />
+                </div>
+                <div class="scratch-block scratch-events text-xs">عند ضغط مفتاح السهم العلوي / السفلي</div>
+                <div class="scratch-block scratch-motion text-xs">غيّر الموضع ص بمقدار (+15 / -15)</div>
+              </div>
+
+              <!-- Block Group 2: Moving Scene Elements -->
+              <div class="p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-200 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-black text-sm text-amber-950">2️⃣ برمجة حركة عناصر المشهد (الإيحاء بالحركة)</span>
+                  <input type="checkbox" id="g-chk-scene" onchange="toggleGameBlock('sceneLoop', this.checked)" class="w-5 h-5 accent-amber-600 cursor-pointer" />
+                </div>
+                <div class="scratch-block scratch-control text-xs">كرر باستمرار</div>
+                <div class="scratch-block scratch-motion scratch-indented text-xs">
+                  <span>غيّر الموضع س بمقدار</span>
+                  <input id="g-step-x" type="number" value="-8" onchange="gameConfig.sceneStepX = Number(this.value) || -8" class="block-input text-xs" />
+                </div>
+              </div>
+
+              <!-- Block Group 3: Costumes Animation -->
+              <div class="p-3.5 rounded-2xl bg-purple-50 border-2 border-purple-200 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-black text-sm text-purple-950">3️⃣ إضافة تغيير المظاهر للكائن الرئيس</span>
+                  <input type="checkbox" id="g-chk-costume" onchange="toggleGameBlock('costumeAnim', this.checked)" class="w-5 h-5 accent-purple-600 cursor-pointer" />
+                </div>
+                <div class="scratch-block scratch-looks text-xs">🎭 المظهر التالي (داخل حلقة التكرار)</div>
+              </div>
+
+              <div class="flex gap-2 pt-1">
+                <button onclick="startMiniGame()" class="btn-3d flex-1 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm">▶ شغّلي اللعبة</button>
+                <button onclick="stopMiniGame()" class="btn-3d px-4 py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black text-sm">⏹ إيقاف</button>
+                <button onclick="renderLab7()" class="btn-3d px-3 py-3 rounded-2xl bg-slate-200 text-slate-800 font-extrabold text-xs">🔄 إعادة</button>
+              </div>
+            </div>
+
+            <!-- Playable Mini-Game Stage -->
+            <div class="lg:col-span-7 studio-card rounded-3xl p-5 flex flex-col justify-between space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-black text-lg text-indigo-950">🎮 منصة اللعبة المصغرة</span>
+                <div class="flex items-center gap-3">
+                  <span id="g-score-badge" class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-black text-sm">⭐ النقاط: 0 / 3</span>
+                </div>
+              </div>
+
+              <!-- Interactive Game Canvas / Stage -->
+              <div id="game-stage" class="relative h-72 rounded-2xl bg-gradient-to-b from-sky-300 via-sky-100 to-emerald-200 border-4 border-indigo-950/15 overflow-hidden select-none">
+                <span id="g-cloud1" class="absolute top-4 text-3xl opacity-90" style="left: 75%;">☁️</span>
+                <span id="g-cloud2" class="absolute top-12 text-2xl opacity-80" style="left: 30%;">☁️</span>
+                <span id="g-tree" class="absolute bottom-2 text-4xl" style="left: 85%;">🌲</span>
+
+                <!-- Collectible Star -->
+                <div id="g-star" class="absolute text-3xl -translate-y-1/2 transition-none" style="left: 90%; top: 35%;">⭐</div>
+
+                <!-- Hero Sprite -->
+                <div id="g-player" class="absolute right-12 text-5xl -translate-y-1/2 transition-all duration-100 drop-shadow-md" style="top: 50%;">🐱</div>
+
+                <!-- On-Screen Touch/Click Arrow Controls -->
+                <div class="absolute left-3 bottom-3 flex flex-col gap-1.5 z-20">
+                  <button onclick="moveGamePlayer(-12)" class="w-11 h-11 rounded-xl bg-white/90 hover:bg-white shadow-md font-black text-lg text-indigo-950 active:scale-95">▲</button>
+                  <button onclick="moveGamePlayer(12)" class="w-11 h-11 rounded-xl bg-white/90 hover:bg-white shadow-md font-black text-lg text-indigo-950 active:scale-95">▼</button>
+                </div>
+              </div>
+
+              <p class="text-xs font-bold text-slate-600 text-center">استخدمي أسهم لوحة المفاتيح (أعلى ▲ / أسفل ▼) أو الأزرار على الشاشة لجمع 3 نجوم ⭐!</p>
+
+              <div id="lab7-feedback" class="hidden"></div>
+
+              <!-- Reflection Card linking to prior Scratch performance task -->
+              <div id="lab7-reflection" class="hidden bg-gradient-to-l from-purple-100 to-sky-100 border-2 border-purple-400 rounded-2xl p-4 space-y-2 fade-in">
+                <h4 class="font-black text-purple-950 text-base flex items-center gap-2">
+                  <span>🌟</span>
+                  <span>بطاقة الربط بمشروعكِ السابق في Scratch:</span>
+                </h4>
+                <p class="text-sm font-extrabold text-indigo-950">«ما التحسين الذي يمكنكِ إضافته إلى حركة الكائنات في مشروع Scratch الذي صممتِه من قبل؟»</p>
+                <textarea rows="2" placeholder="اكتبي فكرتكِ الإبداعية هنا لمشاركتها مع معلمتكِ..." class="w-full p-2.5 rounded-xl border border-purple-300 bg-white text-sm font-bold focus:outline-none"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = buildLabWrapper(
+        7,
+        'دمج المهارات في لعبة مبسطة.',
+        'حان وقت الإبداع! استخدمي اللبنات التي تعلمتِها لصناعة نموذج لعبة مبسطة، ثم شغّليها واختبريها.',
+        'فعّلي المربعات الثلاثة في لوحة برمجة اللعبة، وتأكدي من أن قيمة X سالبة (-8)، ثم اضغطي «▶ شغّلي اللعبة» واجمعي 3 نجوم!',
+        bodyHTML
+      );
+    }
+
+    function toggleGameBlock(key, val) {
+      gameConfig[key] = val;
+    }
+
+    function moveGamePlayer(deltaY) {
+      if (!gameRunning) return;
+      if (!gameConfig.arrowControl) {
+        showFeedback('lab7-feedback', false, 'فعّلي لبنات حركة الكائن بالأسهم (1️⃣) أولًا ليتمكن الكائن من التحرك!');
+        return;
+      }
+      playerY = Math.max(18, Math.min(82, playerY + deltaY));
+      const pEl = document.getElementById('g-player');
+      if (pEl) pEl.style.top = `${playerY}%`;
+    }
+
+    function stopMiniGame() {
+      gameRunning = false;
+      clearTimersAndListeners();
+    }
+
+    function startMiniGame() {
+      stopMiniGame();
+      if (!gameConfig.arrowControl || !gameConfig.sceneLoop || !gameConfig.costumeAnim) {
+        showFeedback('lab7-feedback', false, 'أكملي تفعيل المراحل الثلاث (حركة الأسهم + حركة المشهد + تغيير المظاهر) لتشغيل اللعبة كاملة.');
+        return;
+      }
+      if (gameConfig.sceneStepX >= 0) {
+        showFeedback('lab7-feedback', false, 'تأكدي من أن قيمة التغير في س سالبة (مثل -8) لتتحرك النجمة وعناصر المشهد نحو الكائن!');
+        return;
+      }
+
+      gameRunning = true;
+      scoreStars = 0;
+      document.getElementById('g-score-badge').textContent = `⭐ النقاط: 0 / 3`;
+      document.getElementById('lab7-feedback').classList.add('hidden');
+
+      const keyHandler = (e) => {
+        if (e.key === 'ArrowUp') { e.preventDefault(); moveGamePlayer(-10); }
+        if (e.key === 'ArrowDown') { e.preventDefault(); moveGamePlayer(10); }
+      };
+      window.addEventListener('keydown', keyHandler);
+      activeKeyListeners.push(keyHandler);
+
+      let starX = 92, starY = 35, treeX = 85, c1X = 75, c2X = 30, frame = 0;
+      const iv = setInterval(() => {
+        const speed = Math.abs(gameConfig.sceneStepX) * 0.45;
+        starX -= speed;
+        treeX -= speed;
+        c1X -= speed * 0.5;
+        c2X -= speed * 0.4;
+
+        if (treeX < -10) treeX = 105;
+        if (c1X < -10) c1X = 105;
+        if (c2X < -10) c2X = 105;
+
+        // Collision check with hero at right: 12% (~85% from left)
+        if (starX >= 76 && starX <= 90 && Math.abs(starY - playerY) < 15) {
+          scoreStars++;
+          document.getElementById('g-score-badge').textContent = `⭐ النقاط: ${scoreStars} / 3`;
+          starX = 102;
+          starY = [25, 50, 75][Math.floor(Math.random() * 3)];
+
+          if (scoreStars >= 3) {
+            stopMiniGame();
+            showFeedback('lab7-feedback', true, '«أحسنتِ! لقد نجحتِ في تحويل اللبنات البرمجية إلى حركة داخل لعبتكِ».');
+            document.getElementById('lab7-reflection').classList.remove('hidden');
+            markLabCompleted(7);
+            return;
+          }
+        }
+
+        if (starX < -5) {
+          starX = 102;
+          starY = [25, 50, 75][Math.floor(Math.random() * 3)];
+        }
+
+        const stEl = document.getElementById('g-star');
+        const trEl = document.getElementById('g-tree');
+        const c1El = document.getElementById('g-cloud1');
+        const c2El = document.getElementById('g-cloud2');
+        const plEl = document.getElementById('g-player');
+
+        if (stEl) { stEl.style.left = `${starX}%`; stEl.style.top = `${starY}%`; }
+        if (trEl) trEl.style.left = `${treeX}%`;
+        if (c1El) c1El.style.left = `${c1X}%`;
+        if (c2El) c2El.style.left = `${c2X}%`;
+
+        if (plEl && gameConfig.costumeAnim) {
+          frame++;
+          plEl.textContent = frame % 2 === 0 ? '🐱' : '🐈';
+        }
+      }, 90);
+      activeIntervals.push(iv);
+    }
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderHome();
+    });
+  </script>
+</body>
+</html>

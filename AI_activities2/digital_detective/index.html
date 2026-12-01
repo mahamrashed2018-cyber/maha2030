@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مغامرة المحققة الرقمية المبدعة</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti for Celebrations -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Google Fonts (Tajawal & Cairo) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            pink: '#FF5E97',
+                            lightpink: '#FFF0F5',
+                            purple: '#7C3AED',
+                            gold: '#FFB800',
+                            teal: '#0D9488',
+                            bg: '#FAF5FF'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #FAF5FF 0%, #F3E8FF 100%);
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        .btn-bounce {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
+        }
+        .btn-bounce:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+        .btn-bounce:active {
+            transform: translateY(2px) scale(0.98);
+        }
+
+        .card-glow {
+            box-shadow: 0 10px 25px -5px rgba(236, 72, 153, 0.15), 0 8px 10px -6px rgba(124, 58, 237, 0.1);
+        }
+
+        /* Certificate Print Styling */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-certificate, #printable-certificate * {
+                visibility: visible;
+            }
+            #printable-certificate {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background: white !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+
+        /* Scratch Block Palette Colors */
+        .block-event { background-color: #FFBF00; border-color: #D9A000; color: #222; }
+        .block-motion { background-color: #4C97FF; border-color: #3373CC; color: white; }
+        .block-looks { background-color: #9966FF; border-color: #774DCB; color: white; }
+        .block-sound { background-color: #CF63CF; border-color: #BD42BD; color: white; }
+        .block-control { background-color: #FFAB19; border-color: #CF8B00; color: white; }
+        .block-pen { background-color: #0FBD8C; border-color: #0DA57A; color: white; }
+
+        @keyframes float-subtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float-subtle 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-gray-800 flex flex-col justify-between overflow-x-hidden antialiased">
+
+    <!-- VECTOR SVG SPRITES & AVATARS -->
+    <svg style="display: none;">
+        <!-- Detective Avatar Icon Sprite -->
+        <g id="svg-detective-avatar">
+            <svg viewBox="0 0 200 200" class="w-full h-full">
+                <circle cx="100" cy="100" r="95" fill="#FFE4E6" stroke="#FF5E97" stroke-width="6"/>
+                <!-- Background Glow -->
+                <circle cx="100" cy="100" r="80" fill="#FFF0F5"/>
+                <!-- Hijab / Hair -->
+                <path d="M 45 130 C 45 60, 155 60, 155 130 C 155 170, 140 185, 100 185 C 60 185, 45 170, 45 130 Z" fill="#7C3AED"/>
+                <path d="M 55 110 C 55 70, 145 70, 145 110 C 145 140, 135 175, 100 175 C 65 175, 55 140, 55 110 Z" fill="#9333EA"/>
+                <!-- Face -->
+                <ellipse cx="100" cy="115" rx="36" ry="42" fill="#FDBA74"/>
+                <ellipse cx="100" cy="118" rx="32" ry="36" fill="#FED7AA"/>
+                <!-- Cheeks -->
+                <ellipse cx="80" cy="125" rx="7" ry="4" fill="#FDA4AF" opacity="0.7"/>
+                <ellipse cx="120" cy="125" rx="7" ry="4" fill="#FDA4AF" opacity="0.7"/>
+                <!-- Eyes -->
+                <circle cx="83" cy="110" r="7" fill="#1E293B"/>
+                <circle cx="117" cy="110" r="7" fill="#1E293B"/>
+                <circle cx="85" cy="108" r="2.5" fill="#FFFFFF"/>
+                <circle cx="119" cy="108" r="2.5" fill="#FFFFFF"/>
+                <!-- Smile -->
+                <path d="M 90 132 Q 100 142 110 132" fill="none" stroke="#9A3412" stroke-width="3" stroke-linecap="round"/>
+                <!-- Magnifying Glass overlay -->
+                <g transform="translate(110, 80) rotate(-15)">
+                    <circle cx="25" cy="25" r="22" fill="rgba(224, 242, 254, 0.6)" stroke="#FFB800" stroke-width="5"/>
+                    <circle cx="25" cy="25" r="17" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.8"/>
+                    <rect x="22" y="45" width="8" height="28" rx="4" fill="#B45309"/>
+                    <!-- Sparkle -->
+                    <path d="M 15 15 L 20 20 M 20 15 L 15 20" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                </g>
+                <!-- Crown / Detective Badge -->
+                <path d="M 85 62 L 92 72 L 100 60 L 108 72 L 115 62 L 112 80 L 88 80 Z" fill="#FFB800" stroke="#D97706" stroke-width="2"/>
+                <circle cx="100" cy="72" r="2.5" fill="#EF4444"/>
+            </svg>
+        </g>
+    </svg>
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="bg-white/90 backdrop-blur-md border-b-4 border-pink-300 sticky top-0 z-40 px-4 py-3 shadow-sm">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            
+            <!-- Logo & Title -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="goToScreen('start-screen')">
+                <div class="w-12 h-12 rounded-full border-2 border-pink-400 shadow overflow-hidden bg-pink-100 flex items-center justify-center">
+                    <svg class="w-10 h-10"><use href="#svg-detective-avatar"/></svg>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg md:text-xl text-purple-900 leading-tight">مغامرة المحققة الرقمية</h1>
+                    <p class="text-xs text-pink-600 font-semibold">منهج المهارات الرقمية - المملكة العربية السعودية</p>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div id="top-stats-bar" class="hidden flex items-center gap-2 md:gap-4 bg-purple-50 px-3 py-1.5 rounded-full border border-purple-200">
+                <!-- Stars -->
+                <div class="flex items-center gap-1 text-amber-500 font-bold text-sm md:text-base">
+                    <i class="fa-solid fa-star text-amber-400 text-lg"></i>
+                    <span id="total-stars-count">0</span>
+                </div>
+                <!-- Points -->
+                <div class="flex items-center gap-1 text-pink-600 font-bold text-sm md:text-base border-r border-purple-200 pr-2 md:pr-4">
+                    <i class="fa-solid fa-trophy text-pink-500 text-lg"></i>
+                    <span id="total-points-count">0</span> نقطة
+                </div>
+                <!-- Player Name -->
+                <div class="hidden sm:flex items-center gap-1 text-purple-800 font-bold text-xs md:text-sm border-r border-purple-200 pr-2">
+                    <i class="fa-solid fa-user-circle text-purple-500"></i>
+                    <span id="player-display-name">المحققة</span>
+                </div>
+            </div>
+
+            <!-- Global Controls -->
+            <div class="flex items-center gap-2">
+                <!-- Sound Toggle -->
+                <button onclick="toggleAudio()" id="sound-btn" class="w-10 h-10 rounded-full bg-purple-100 hover:bg-purple-200 text-purple-700 flex items-center justify-center transition-all shadow-sm" title="تشغيل/إيقاف الصوت">
+                    <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                </button>
+                <!-- Map Nav Button -->
+                <button onclick="goToScreen('map-screen')" id="map-nav-btn" class="hidden bg-pink-500 hover:bg-pink-600 text-white px-3 py-2 rounded-xl text-xs md:text-sm font-bold flex items-center gap-1.5 shadow transition-all btn-bounce">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>الخريطة</span>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="max-w-5xl mx-auto w-full px-4 py-6 flex-grow flex flex-col justify-center">
+
+        <!-- ==================== 1. START SCREEN ==================== -->
+        <section id="start-screen" class="screen-view active flex flex-col items-center text-center">
+            <div class="bg-white rounded-3xl p-6 md:p-10 border-4 border-pink-200 card-glow max-w-2xl w-full relative overflow-hidden">
+                
+                <!-- SVG Detective Character Main Banner -->
+                <div class="relative mb-6 inline-block">
+                    <div class="w-48 h-48 md:w-56 md:h-56 mx-auto rounded-full bg-gradient-to-tr from-purple-200 via-pink-100 to-amber-100 p-2 border-4 border-white shadow-xl animate-float flex items-center justify-center">
+                        <svg class="w-44 h-44 md:w-52 md:h-52"><use href="#svg-detective-avatar"/></svg>
+                    </div>
+                    <span class="absolute -bottom-2 right-2 bg-amber-400 text-purple-950 font-extrabold text-xs md:text-sm px-4 py-1.5 rounded-full shadow border-2 border-white flex items-center gap-1">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> أهلاً بكِ يا بطلة!
+                    </span>
+                </div>
+
+                <h2 class="text-2xl md:text-3xl font-black text-purple-900 mb-2">مغامرة المحققة الرقمية المبدعة</h2>
+                <p class="text-gray-600 font-semibold mb-6 text-sm md:text-base">استكشفي أسرار المهارات الرقمية وسكراتش، وحلي الألغاز الممتعة لتحصلي على أوسمة البطولة!</p>
+
+                <form onsubmit="handleStartGame(event)" class="space-y-5 text-right max-w-md mx-auto">
+                    <!-- Name Input -->
+                    <div>
+                        <label class="block text-purple-900 font-bold mb-1.5 text-sm" for="student-name">
+                            <i class="fa-solid fa-signature text-pink-500 ml-1"></i> اسم المحققة المبدعة:
+                        </label>
+                        <input type="text" id="student-name" required placeholder="اكتبي اسمكِ هنا..." class="w-full px-4 py-3 rounded-2xl border-2 border-purple-200 focus:border-pink-500 focus:outline-none text-center font-bold text-lg text-purple-900 shadow-inner bg-purple-50/50">
+                    </div>
+
+                    <!-- Difficulty Choice -->
+                    <div>
+                        <label class="block text-purple-900 font-bold mb-1.5 text-sm">
+                            <i class="fa-solid fa-gauge-high text-pink-500 ml-1"></i> اختاري مستوى التحدي:
+                        </label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" onclick="setDifficulty('easy')" id="diff-easy" class="diff-btn py-2.5 px-2 rounded-xl border-2 border-green-300 bg-green-50 text-green-800 font-bold text-xs md:text-sm transition-all text-center">
+                                🌱 مبتدئة
+                            </button>
+                            <button type="button" onclick="setDifficulty('medium')" id="diff-medium" class="diff-btn py-2.5 px-2 rounded-xl border-2 border-purple-500 bg-purple-600 text-white font-bold text-xs md:text-sm transition-all text-center shadow-md">
+                                ⭐ متوسطة
+                            </button>
+                            <button type="button" onclick="setDifficulty('hard')" id="diff-hard" class="diff-btn py-2.5 px-2 rounded-xl border-2 border-amber-300 bg-amber-50 text-amber-800 font-bold text-xs md:text-sm transition-all text-center">
+                                🚀 متقدمة
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="w-full bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-black text-lg py-4 px-6 rounded-2xl shadow-xl transition-all btn-bounce flex items-center justify-center gap-2 mt-4">
+                        <span>ابدأي المغامرة الآن</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==================== 2. STAGES MAP SCREEN ==================== -->
+        <section id="map-screen" class="screen-view hidden">
+            <div class="text-center mb-6">
+                <h2 class="text-2xl md:text-3xl font-black text-purple-900">خريطة المغامرة الرقمية</h2>
+                <p class="text-gray-600 text-sm font-semibold">اختاري المرحلة التالية واجمعي كل الشارات والنجوم!</p>
+            </div>
+
+            <!-- Stages Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 max-w-4xl mx-auto">
+                
+                <!-- Stage 1 -->
+                <div id="stage-card-1" class="stage-card bg-white rounded-3xl p-5 border-4 border-pink-300 card-glow relative flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-pink-100 text-pink-700 font-extrabold px-3 py-1 rounded-full text-xs">المرحلة الأولى</span>
+                            <div class="stage-stars text-amber-400 text-base" id="stage-1-stars">
+                                <i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-14 h-14 rounded-2xl bg-pink-500 text-white flex items-center justify-center text-2xl font-black shadow-md shrink-0">
+                                <i class="fa-solid fa-list-check"></i>
+                            </div>
+                            <div class="text-right">
+                                <h3 class="font-extrabold text-lg text-purple-900">سر الخوارزمية</h3>
+                                <p class="text-xs text-gray-500">مفهوم الخوارزميات وترتيب الخطوات المنطقية.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="startStage(1)" class="w-full mt-2 bg-pink-500 hover:bg-pink-600 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition-all btn-bounce shadow flex items-center justify-center gap-2">
+                        <span>ابدأي التحدي</span>
+                        <i class="fa-solid fa-play text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Stage 2 -->
+                <div id="stage-card-2" class="stage-card bg-gray-50 rounded-3xl p-5 border-4 border-gray-200 opacity-75 relative flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-purple-100 text-purple-700 font-extrabold px-3 py-1 rounded-full text-xs">المرحلة الثانية</span>
+                            <div class="stage-stars text-amber-400 text-base" id="stage-2-stars">
+                                <i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-14 h-14 rounded-2xl bg-purple-500 text-white flex items-center justify-center text-2xl font-black shadow-md shrink-0">
+                                <i class="fa-solid fa-desktop"></i>
+                            </div>
+                            <div class="text-right">
+                                <h3 class="font-extrabold text-lg text-purple-900">عالم سكراتش</h3>
+                                <p class="text-xs text-gray-500">اكتشاف واجهة سكراتش والكائنات والتشغيل.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="stage-btn-2" disabled onclick="startStage(2)" class="w-full mt-2 bg-gray-300 text-gray-500 font-bold py-2.5 px-4 rounded-xl text-sm transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-lock text-xs"></i>
+                        <span>مغلقة (أكملي ما قبلها)</span>
+                    </button>
+                </div>
+
+                <!-- Stage 3 -->
+                <div id="stage-card-3" class="stage-card bg-gray-50 rounded-3xl p-5 border-4 border-gray-200 opacity-75 relative flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-teal-100 text-teal-700 font-extrabold px-3 py-1 rounded-full text-xs">المرحلة الثالثة</span>
+                            <div class="stage-stars text-amber-400 text-base" id="stage-3-stars">
+                                <i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-14 h-14 rounded-2xl bg-teal-500 text-white flex items-center justify-center text-2xl font-black shadow-md shrink-0">
+                                <i class="fa-solid fa-image"></i>
+                            </div>
+                            <div class="text-right">
+                                <h3 class="font-extrabold text-lg text-purple-900">مهمة الخلفيات</h3>
+                                <p class="text-xs text-gray-500">طرق إضافة وتصميم منصات وخلفيات سكراتش.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="stage-btn-3" disabled onclick="startStage(3)" class="w-full mt-2 bg-gray-300 text-gray-500 font-bold py-2.5 px-4 rounded-xl text-sm transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-lock text-xs"></i>
+                        <span>مغلقة</span>
+                    </button>
+                </div>
+
+                <!-- Stage 4 -->
+                <div id="stage-card-4" class="stage-card bg-gray-50 rounded-3xl p-5 border-4 border-gray-200 opacity-75 relative flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-amber-100 text-amber-700 font-extrabold px-3 py-1 rounded-full text-xs">المرحلة الرابعة</span>
+                            <div class="stage-stars text-amber-400 text-base" id="stage-4-stars">
+                                <i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-14 h-14 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-2xl font-black shadow-md shrink-0">
+                                <i class="fa-solid fa-cubes"></i>
+                            </div>
+                            <div class="text-right">
+                                <h3 class="font-extrabold text-lg text-purple-900">تحدي اللبنات البرمجية</h3>
+                                <p class="text-xs text-gray-500">تصنيف اللبنات وترتيب المقاطع البرمجية.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="stage-btn-4" disabled onclick="startStage(4)" class="w-full mt-2 bg-gray-300 text-gray-500 font-bold py-2.5 px-4 rounded-xl text-sm transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-lock text-xs"></i>
+                        <span>مغلقة</span>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Certificate Banner -->
+            <div id="certificate-banner" class="mt-8 bg-gradient-to-r from-amber-400 via-pink-400 to-purple-500 p-1 rounded-3xl shadow-xl hidden">
+                <div class="bg-white rounded-[22px] p-6 text-center flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4 text-right">
+                        <div class="text-4xl text-amber-400"><i class="fa-solid fa-award"></i></div>
+                        <div>
+                            <h3 class="font-black text-xl text-purple-950">مبروك! لقد أكملتِ جميع المراحل</h3>
+                            <p class="text-xs text-gray-600">شهادة المحققة الرقمية المبدعة جاهزة للاستلام والتثبيت!</p>
+                        </div>
+                    </div>
+                    <button onclick="showFinalCertificate()" class="bg-amber-400 hover:bg-amber-500 text-purple-950 font-extrabold px-6 py-3 rounded-2xl shadow-lg transition-all btn-bounce text-base whitespace-nowrap">
+                        <i class="fa-solid fa-certificate ml-1"></i> استلام الشهادة
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. GAMEPLAY SCREEN ==================== -->
+        <section id="game-screen" class="screen-view hidden flex flex-col">
+            
+            <!-- Stage Header & Progress -->
+            <div class="bg-white rounded-2xl p-4 border-2 border-purple-200 shadow-sm mb-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+                <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
+                    <span id="current-stage-tag" class="bg-purple-100 text-purple-800 font-black px-3 py-1 rounded-full text-xs">المرحلة 1</span>
+                    <h2 id="current-stage-title" class="font-extrabold text-lg text-purple-900">عنوان المرحلة</h2>
+                </div>
+
+                <!-- Speech Read Button & Hint Button -->
+                <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                    <button onclick="readQuestionAudio()" class="bg-pink-100 hover:bg-pink-200 text-pink-700 px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 transition-all" title="قراءة الصوت للتلميذات">
+                        <i class="fa-solid fa-volume-high text-pink-500"></i>
+                        <span>استمعي للتعليمات</span>
+                    </button>
+                    <button onclick="showHintModal()" class="bg-amber-100 hover:bg-amber-200 text-amber-800 px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 transition-all" title="تلميح المحققة">
+                        <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                        <span>تلميح</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Activity Viewport -->
+            <div id="activity-viewport" class="bg-white rounded-3xl p-5 md:p-8 border-4 border-purple-200 card-glow min-h-[400px] flex flex-col justify-between relative overflow-hidden">
+                <!-- Activity Content Injected Here -->
+            </div>
+
+        </section>
+
+        <!-- ==================== 4. CERTIFICATE SCREEN ==================== -->
+        <section id="certificate-screen" class="screen-view hidden">
+            <div id="printable-certificate" class="bg-white rounded-3xl p-6 md:p-10 border-8 border-double border-pink-400 card-glow text-center max-w-3xl mx-auto relative overflow-hidden">
+                
+                <div class="border-2 border-purple-200 p-6 md:p-8 rounded-2xl relative bg-gradient-to-b from-purple-50/30 to-pink-50/30">
+                    
+                    <div class="absolute top-2 right-2 text-pink-300 text-2xl"><i class="fa-solid fa-crown"></i></div>
+                    <div class="absolute top-2 left-2 text-pink-300 text-2xl"><i class="fa-solid fa-crown"></i></div>
+                    
+                    <!-- Header -->
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-4 mb-4">
+                        <div class="w-20 h-20 rounded-full border-2 border-amber-400 shadow overflow-hidden bg-pink-100 flex items-center justify-center">
+                            <svg class="w-16 h-16"><use href="#svg-detective-avatar"/></svg>
+                        </div>
+                        <div class="text-center md:text-right">
+                            <h2 class="text-xs font-bold text-purple-600 tracking-wider uppercase">المملكة العربية السعودية - وزارة التعليم</h2>
+                            <h1 class="text-2xl md:text-3xl font-black text-pink-600">شهادة تفوق وموهبة رقمية</h1>
+                        </div>
+                    </div>
+
+                    <p class="text-gray-600 font-semibold mb-2">تمنح هذه الشهادة المعتمدة بفخر وتنسيق للمبدعة الصغيرة:</p>
+                    
+                    <!-- Student Name -->
+                    <div class="my-4 inline-block px-8 py-2 border-b-4 border-pink-500 bg-white shadow-sm rounded-xl">
+                        <span id="cert-student-name" class="text-2xl md:text-3xl font-black text-purple-900">اسم الطالبة</span>
+                    </div>
+
+                    <p class="text-gray-700 font-medium max-w-lg mx-auto text-sm md:text-base leading-relaxed my-3">
+                        لاكتشافها حلول جميع ألغاز المهارات الرقمية، وإتقانها التفكير الخوارزمي ولغز البرمجة في سكراتش، واجتيازها جميع المراحل بتميز باهر في لعبة <strong class="text-pink-600">«مغامرة المحققة الرقمية»</strong>.
+                    </p>
+
+                    <!-- Score and Badges Summary Grid -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 my-6 text-center">
+                        <div class="bg-white p-3 rounded-2xl border border-pink-200 shadow-sm">
+                            <span class="block text-xs text-gray-500 font-bold">مجموع النقاط</span>
+                            <span id="cert-total-points" class="text-xl font-black text-pink-600">0</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-2xl border border-pink-200 shadow-sm">
+                            <span class="block text-xs text-gray-500 font-bold">النجوم المكتسبة</span>
+                            <span id="cert-total-stars" class="text-xl font-black text-amber-500"><i class="fa-solid fa-star ml-1"></i>0</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-2xl border border-pink-200 shadow-sm">
+                            <span class="block text-xs text-gray-500 font-bold">المستوى</span>
+                            <span id="cert-difficulty" class="text-sm font-black text-purple-800">متوسطة</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-2xl border border-pink-200 shadow-sm">
+                            <span class="block text-xs text-gray-500 font-bold">تاريخ الإنجاز</span>
+                            <span id="cert-date" class="text-xs font-black text-gray-700">2026/10/25</span>
+                        </div>
+                    </div>
+
+                    <!-- Badges Achieved -->
+                    <div class="my-4">
+                        <h4 class="text-xs font-bold text-purple-900 mb-2">الشارات والأوسمة المستحقة:</h4>
+                        <div class="flex flex-wrap justify-center gap-2" id="cert-badges-container">
+                            <!-- Badges injected dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Signature Footer -->
+                    <div class="mt-8 flex justify-between items-end text-xs font-bold text-purple-900 pt-4 border-t border-purple-100">
+                        <div class="text-center">
+                            <p class="text-gray-500">ختم التفوق الرقمي</p>
+                            <div class="w-12 h-12 rounded-full border-2 border-dashed border-amber-400 mx-auto mt-1 flex items-center justify-center text-amber-500">
+                                <i class="fa-solid fa-award text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-pink-600 font-black text-sm">المحققة الرقمية المبدعة</p>
+                            <p class="text-gray-400 text-[10px]">منهج المهارات الرقمية المرحلة الابتدائية</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Print & Restart Buttons -->
+                <div class="mt-6 flex flex-wrap justify-center gap-3 no-print">
+                    <button onclick="window.print()" class="bg-pink-500 hover:bg-pink-600 text-white font-black px-6 py-3 rounded-2xl shadow-lg transition-all btn-bounce flex items-center gap-2">
+                        <i class="fa-solid fa-print"></i>
+                        <span>طباعة الشهادة / حفظ PDF</span>
+                    </button>
+                    <button onclick="resetWholeGame()" class="bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold px-5 py-3 rounded-2xl transition-all btn-bounce flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>إعادة اللعب من جديد</span>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white/80 border-t border-purple-100 py-3 text-center text-xs text-purple-900 font-semibold no-print">
+        <p>مصمم خصيصاً لطالبات المرحلة الابتدائية بالمملكة العربية السعودية 🇸🇦 • المهارات الرقمية</p>
+    </footer>
+
+    <!-- HINT MODAL -->
+    <div id="hint-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-md w-full border-4 border-amber-300 shadow-2xl relative text-center">
+            <button onclick="closeHintModal()" class="absolute top-3 left-3 text-gray-400 hover:text-gray-600 w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="w-16 h-16 rounded-full border-2 border-amber-400 shadow overflow-hidden bg-pink-100 mx-auto mb-3 flex items-center justify-center">
+                <svg class="w-14 h-14"><use href="#svg-detective-avatar"/></svg>
+            </div>
+            <h3 class="font-extrabold text-lg text-purple-900 mb-2">💡 تلميح المحققة الرقمية</h3>
+            <p id="hint-text" class="text-sm text-gray-700 bg-amber-50 p-4 rounded-2xl border border-amber-200 leading-relaxed font-medium">
+                تلميح الإجابة يظهر هنا...
+            </p>
+            
+            <button onclick="closeHintModal()" class="mt-4 bg-amber-400 hover:bg-amber-500 text-purple-950 font-extrabold px-6 py-2.5 rounded-xl transition-all shadow text-sm">
+                شكراً، فهمت الآن!
+            </button>
+        </div>
+    </div>
+
+    <!-- AUDIO EFFECTS SYNTHESIS SCRIPT & GAME LOGIC -->
+    <script>
+        /* ==================== AUDIO SYSTEM (Web Audio API) ==================== */
+        let audioEnabled = true;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new AudioCtx();
+            }
+        }
+
+        function playSound(type) {
+            if (!audioEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+
+                if (type === 'correct') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.exponentialRampToValueAtTime(880, now + 0.3); // A5
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now); // A3
+                    osc.frequency.exponentialRampToValueAtTime(110, now + 0.3); // A2
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                } else if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(400, now);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+                    osc.start(now);
+                    osc.stop(now + 0.05);
+                } else if (type === 'fanfare') {
+                    confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
+                }
+            } catch (e) {
+                console.log("Audio play error", e);
+            }
+        }
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            const icon = document.getElementById('sound-icon');
+            if (audioEnabled) {
+                icon.className = 'fa-solid fa-volume-high';
+                playSound('click');
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark';
+                if (window.speechSynthesis) window.speechSynthesis.cancel();
+            }
+        }
+
+        /* Speech Synthesis Reading */
+        function readQuestionAudio() {
+            if (!('speechSynthesis' in window)) {
+                alert('المتصفح لا يدعم القراءة الصوتية تلقائياً.');
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const textToRead = document.getElementById('activity-viewport')?.innerText || '';
+            const utterance = new SpeechSynthesisUtterance(textToRead);
+            utterance.lang = 'ar-SA';
+            utterance.rate = 0.9;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        /* ==================== GAME STATE MANAGEMENT ==================== */
+        const gameState = {
+            playerName: "المحققة الرقمية",
+            difficulty: "medium",
+            currentStage: 1,
+            totalPoints: 0,
+            stageProgress: {
+                1: { unlocked: true, stars: 0, completed: false },
+                2: { unlocked: false, stars: 0, completed: false },
+                3: { unlocked: false, stars: 0, completed: false },
+                4: { unlocked: false, stars: 0, completed: false }
+            },
+            badges: {
+                1: { name: "شارة الخوارزميات", icon: "fa-list-check", color: "bg-pink-500", earned: false },
+                2: { name: "شارة عالم سكراتش", icon: "fa-desktop", color: "bg-purple-500", earned: false },
+                3: { name: "شارة مصممة الخلفيات", icon: "fa-image", color: "bg-teal-500", earned: false },
+                4: { name: "شارة خبيرة اللبنات", icon: "fa-cubes", color: "bg-amber-500", earned: false }
+            }
+        };
+
+        function goToScreen(screenId) {
+            playSound('click');
+            document.querySelectorAll('.screen-view').forEach(s => s.classList.add('hidden'));
+            const target = document.getElementById(screenId);
+            if (target) target.classList.remove('hidden');
+
+            const navBtn = document.getElementById('map-nav-btn');
+            const statsBar = document.getElementById('top-stats-bar');
+
+            if (screenId === 'start-screen') {
+                navBtn.classList.add('hidden');
+                statsBar.classList.add('hidden');
+            } else {
+                navBtn.classList.remove('hidden');
+                statsBar.classList.remove('hidden');
+            }
+            updateStatsUI();
+        }
+
+        function setDifficulty(diff) {
+            playSound('click');
+            gameState.difficulty = diff;
+            document.querySelectorAll('.diff-btn').forEach(btn => {
+                btn.className = "diff-btn py-2.5 px-2 rounded-xl border-2 font-bold text-xs md:text-sm transition-all text-center border-gray-200 bg-gray-50 text-gray-600";
+            });
+
+            const activeBtn = document.getElementById(`diff-${diff}`);
+            if (diff === 'easy') {
+                activeBtn.className = "diff-btn py-2.5 px-2 rounded-xl border-2 border-green-500 bg-green-500 text-white font-bold text-xs md:text-sm transition-all text-center shadow-md";
+            } else if (diff === 'medium') {
+                activeBtn.className = "diff-btn py-2.5 px-2 rounded-xl border-2 border-purple-500 bg-purple-600 text-white font-bold text-xs md:text-sm transition-all text-center shadow-md";
+            } else if (diff === 'hard') {
+                activeBtn.className = "diff-btn py-2.5 px-2 rounded-xl border-2 border-amber-500 bg-amber-500 text-white font-bold text-xs md:text-sm transition-all text-center shadow-md";
+            }
+        }
+
+        function handleStartGame(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('student-name').value.trim();
+            if (nameInput) {
+                gameState.playerName = nameInput;
+                document.getElementById('player-display-name').innerText = nameInput;
+            }
+            updateStageMapUI();
+            goToScreen('map-screen');
+        }
+
+        function updateStatsUI() {
+            let totalStars = 0;
+            Object.values(gameState.stageProgress).forEach(s => totalStars += s.stars);
+            document.getElementById('total-stars-count').innerText = totalStars;
+            document.getElementById('total-points-count').innerText = gameState.totalPoints;
+        }
+
+        function updateStageMapUI() {
+            for (let i = 1; i <= 4; i++) {
+                const card = document.getElementById(`stage-card-${i}`);
+                const btn = document.getElementById(`stage-btn-${i}`);
+                const starsContainer = document.getElementById(`stage-${i}-stars`);
+                const prog = gameState.stageProgress[i];
+
+                let starsHTML = '';
+                for (let s = 1; s <= 3; s++) {
+                    if (s <= prog.stars) {
+                        starsHTML += '<i class="fa-solid fa-star text-amber-400"></i>';
+                    } else {
+                        starsHTML += '<i class="fa-regular fa-star text-gray-300"></i>';
+                    }
+                }
+                if (starsContainer) starsContainer.innerHTML = starsHTML;
+
+                if (i > 1 && btn) {
+                    if (prog.unlocked) {
+                        card.className = "stage-card bg-white rounded-3xl p-5 border-4 border-purple-300 card-glow relative flex flex-col justify-between";
+                        btn.disabled = false;
+                        btn.className = "w-full mt-2 bg-purple-600 hover:bg-purple-700 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition-all btn-bounce shadow flex items-center justify-center gap-2";
+                        btn.innerHTML = `<span>ابدأي التحدي</span> <i class="fa-solid fa-play text-xs"></i>`;
+                    } else {
+                        card.className = "stage-card bg-gray-50 rounded-3xl p-5 border-4 border-gray-200 opacity-75 relative flex flex-col justify-between";
+                        btn.disabled = true;
+                        btn.className = "w-full mt-2 bg-gray-300 text-gray-500 font-bold py-2.5 px-4 rounded-xl text-sm transition-all flex items-center justify-center gap-2";
+                        btn.innerHTML = `<i class="fa-solid fa-lock text-xs"></i> <span>مغلقة</span>`;
+                    }
+                }
+            }
+
+            const allCompleted = Object.values(gameState.stageProgress).every(s => s.completed);
+            if (allCompleted) {
+                document.getElementById('certificate-banner').classList.remove('hidden');
+            }
+        }
+
+        /* ==================== STAGES CONTENT & LOGIC ==================== */
+        let currentStageData = null;
+        let currentStepIndex = 0;
+        let stageMistakes = 0;
+
+        function startStage(stageNum) {
+            gameState.currentStage = stageNum;
+            currentStepIndex = 0;
+            stageMistakes = 0;
+
+            const stageTitles = {
+                1: "المرحلة 1: سر الخوارزمية",
+                2: "المرحلة 2: عالم سكراتش التفاعلي",
+                3: "المرحلة 3: مهمة خلفيات سكراتش",
+                4: "المرحلة 4: تحدي اللبنات البرمجية"
+            };
+
+            document.getElementById('current-stage-tag').innerText = `المرحلة ${stageNum}`;
+            document.getElementById('current-stage-title').innerText = stageTitles[stageNum];
+
+            goToScreen('game-screen');
+            loadStageStep(stageNum, 0);
+        }
+
+        function showHintModal() {
+            playSound('click');
+            const hintText = currentStageData?.hint || "ركزي جيداً واقرأي الخيارات المتاحة بتأنٍ!";
+            document.getElementById('hint-text').innerText = hintText;
+            document.getElementById('hint-modal').classList.remove('hidden');
+        }
+
+        function closeHintModal() {
+            playSound('click');
+            document.getElementById('hint-modal').classList.add('hidden');
+        }
+
+        /* Stage Content Setup */
+        function loadStage1() {
+            currentStageData = {
+                hint: "الخوارزمية هي سلسلة من الخطوات المرتبة خطوة بخطوة لإنجاز مهمة معينة. رتبي الخطوات بالتتابع الصحيح من البداية للنهاية!",
+                steps: [
+                    {
+                        type: 'mcq',
+                        question: "ما هي «الخوارزمية» في لغة الحاسب المهارية؟",
+                        options: [
+                            { text: "سلسلة من الخطوات المرتبة والواضحة لحل مشكلة أو إنجاز مهمة", correct: true },
+                            { text: "شاشة الكومبيوتر الملونة فقط", correct: false },
+                            { text: "لعبة إلكترونية تلعب بدون أوامر", correct: false }
+                        ]
+                    },
+                    {
+                        type: 'sort',
+                        title: "رتبي خطوات «تحضير الحقيبة المدرسية» كخوارزمية منتظمة:",
+                        items: [
+                            { id: 'step1', text: "1. فتح الجدول المدرسي لمعرفة المواد", order: 1 },
+                            { id: 'step2', text: "2. تجهيز الكتب والدفاتر المطلوبة", order: 2 },
+                            { id: 'step3', text: "3. وضع الأدوات داخل الحقيبة وإغلاقها", order: 3 },
+                            { id: 'step4', text: "4. حمل الحقيبة والاستعداد للذهاب للمدرسة", order: 4 }
+                        ]
+                    }
+                ]
+            };
+            renderStepContent();
+        }
+
+        function loadStage2() {
+            currentStageData = {
+                hint: "المنصة هي مكان ظهور الكائنات، والعلم الأخضر ينفذ المقاطع البرمجية، وزر الإيقاف الأحمر يوقف البرنامج!",
+                steps: [
+                    {
+                        type: 'mcq',
+                        question: "أي من العناصر التالية يُستخدم لتشغيل المقطع البرمجي في سكراتش؟",
+                        options: [
+                            { text: "العلم الأخضر 🟢", correct: true },
+                            { text: "زر الإيقاف الأحمر 🛑", correct: false },
+                            { text: "سلة المهملات 🗑️", correct: false }
+                        ]
+                    },
+                    {
+                        type: 'scratch-simulator',
+                        title: "تجربة سكراتش التفاعلية: انقري على العلم الأخضر لتجربة التشغيل!"
+                    }
+                ]
+            };
+            renderStepContent();
+        }
+
+        function loadStage3() {
+            currentStageData = {
+                hint: "يمكننا إضافة خلفية من مكتبة سكراتش، أو رسم خلفية جديدة، أو تحميل خلفية من جهاز الحاسب!",
+                steps: [
+                    {
+                        type: 'mcq',
+                        question: "كم طريقة متاحة لإضافة خلفية جديدة للمنصة في سكراتش؟",
+                        options: [
+                            { text: "اختيار من المكتبة، رسم خلفية، تحميل خلفية", correct: true },
+                            { text: "طريقة واحدة فقط وهي الرسم", correct: false },
+                            { text: "لا يمكن تغيير الخلفيات إطلاقاً", correct: false }
+                        ]
+                    },
+                    {
+                        type: 'backdrop-match',
+                        question: "طابقي المشهد بالخلفية المناسبة له في مشروع سكراتش:"
+                    }
+                ]
+            };
+            renderStepContent();
+        }
+
+        function loadStage4() {
+            currentStageData = {
+                hint: "لبنات الأحداث تكون صفراء مثل 'عند النقر على العلم الأخضر'، ولبنات الحركة زرقاء مثل 'تحرك 10 خطوات'!",
+                steps: [
+                    {
+                        type: 'block-classify',
+                        title: "صنّفي اللبنات البرمجية إلى فئاتها الصحيحة:"
+                    },
+                    {
+                        type: 'block-sequence',
+                        title: "رتبي اللبنات التالية لتكوين مقطع برمجي صحيح لجعل الكائن يتحدث ثم يتحرك:"
+                    }
+                ]
+            };
+            renderStepContent();
+        }
+
+        function loadStageStep(stageNum, stepIdx) {
+            if (stageNum === 1) loadStage1();
+            else if (stageNum === 2) loadStage2();
+            else if (stageNum === 3) loadStage3();
+            else if (stageNum === 4) loadStage4();
+        }
+
+        /* Dynamic Render Method */
+        function renderStepContent() {
+            const viewport = document.getElementById('activity-viewport');
+            const step = currentStageData.steps[currentStepIndex];
+
+            if (!step) {
+                finishStageSuccess();
+                return;
+            }
+
+            let html = '';
+
+            if (step.type === 'mcq') {
+                html = `
+                    <div class="space-y-6">
+                        <div class="bg-purple-50 p-4 rounded-2xl border border-purple-100 flex items-center gap-3">
+                            <span class="text-3xl text-pink-500"><i class="fa-solid fa-circle-question"></i></span>
+                            <h3 class="text-lg md:text-xl font-black text-purple-900">${step.question}</h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-3">
+                            ${step.options.map((opt) => `
+                                <button onclick="checkMCQAnswer(${opt.correct}, this)" class="option-btn p-4 rounded-2xl border-2 border-purple-200 hover:border-pink-500 hover:bg-pink-50/50 bg-white font-bold text-right text-purple-900 text-base transition-all btn-bounce flex items-center justify-between">
+                                    <span>${opt.text}</span>
+                                    <i class="fa-solid fa-circle-dot text-purple-300"></i>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (step.type === 'sort') {
+                const shuffled = [...step.items].sort(() => Math.random() - 0.5);
+                html = `
+                    <div class="space-y-4">
+                        <div class="bg-purple-50 p-4 rounded-2xl border border-purple-100">
+                            <h3 class="text-base md:text-lg font-black text-purple-900">${step.title}</h3>
+                            <p class="text-xs text-gray-500 mt-1">انقري على الخطوات بالترتيب الصحيح من 1 إلى 4:</p>
+                        </div>
+
+                        <div id="sort-slots-container" class="space-y-2">
+                            <p class="text-xs font-bold text-pink-600">الترتيب الخوارزمي الحالي:</p>
+                            <div id="sorted-list" class="min-h-[160px] bg-purple-50/50 p-3 rounded-2xl border-2 border-dashed border-purple-300 space-y-2"></div>
+                        </div>
+
+                        <p class="text-xs font-bold text-purple-900 mt-2">الخطوات المتاحة:</p>
+                        <div id="sort-pool" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            ${shuffled.map(item => `
+                                <div onclick="pickSortItem('${item.id}', '${item.text}', ${item.order}, this)" class="sort-pick-item p-3 bg-white border-2 border-purple-200 rounded-xl font-bold text-sm text-purple-900 cursor-pointer hover:border-pink-400 transition-all shadow-sm">
+                                    ${item.text}
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <div class="flex justify-end gap-2 mt-4">
+                            <button onclick="resetSortStep()" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-xl text-xs font-bold text-gray-700">إعادة الترتيب</button>
+                            <button onclick="checkSortStep()" class="px-6 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-xl text-sm font-black shadow btn-bounce">تأكيد الترتيب</button>
+                        </div>
+                    </div>
+                `;
+            } else if (step.type === 'scratch-simulator') {
+                html = `
+                    <div class="space-y-4">
+                        <div class="bg-purple-50 p-3 rounded-2xl border border-purple-100 text-center">
+                            <h3 class="text-base font-black text-purple-900">${step.title}</h3>
+                        </div>
+
+                        <!-- Scratch Canvas Simulation -->
+                        <div class="bg-slate-900 rounded-2xl p-4 border-4 border-slate-700 shadow-xl relative min-h-[250px] flex flex-col justify-between overflow-hidden">
+                            <div class="flex justify-between items-center bg-slate-800 p-2 rounded-xl text-white">
+                                <div class="flex items-center gap-3">
+                                    <button onclick="runScratchDemo()" class="w-8 h-8 rounded-full bg-green-500 hover:bg-green-600 text-white flex items-center justify-center text-sm shadow animate-pulse" title="تشغيل العلم الأخضر">
+                                        <i class="fa-solid fa-flag"></i>
+                                    </button>
+                                    <button onclick="stopScratchDemo()" class="w-8 h-8 rounded-full bg-red-500 hover:bg-red-600 text-white flex items-center justify-center text-sm shadow" title="إيقاف">
+                                        <i class="fa-solid fa-stop"></i>
+                                    </button>
+                                </div>
+                                <span class="text-xs text-slate-300 font-mono">Scratch Stage Simulation</span>
+                            </div>
+
+                            <div id="scratch-stage-area" class="relative my-4 h-40 bg-gradient-to-b from-sky-200 to-sky-100 rounded-xl border-2 border-white/20 overflow-hidden flex items-center justify-center">
+                                <div id="scratch-speech-bubble" class="absolute top-4 right-12 bg-white text-purple-900 font-black text-xs px-3 py-1.5 rounded-2xl shadow border-2 border-purple-300 hidden transition-all">
+                                    مرحبًا بكِ في عالم سكراتش! 🚀
+                                </div>
+
+                                <div id="scratch-sprite" class="transition-all duration-700 transform translate-x-0 w-16 h-16 rounded-full border-2 border-pink-400 shadow-md bg-white flex items-center justify-center">
+                                    <svg class="w-14 h-14"><use href="#svg-detective-avatar"/></svg>
+                                </div>
+                            </div>
+
+                            <p class="text-xs text-slate-400 text-center">اضغطي على العلم الأخضر 🟢 لجعل المحققة تتحدث وتحرك 10 خطوات!</p>
+                        </div>
+
+                        <div class="flex justify-end mt-2">
+                            <button id="sim-next-btn" disabled onclick="advanceStep()" class="opacity-50 cursor-not-allowed bg-pink-500 text-white font-black px-6 py-2.5 rounded-xl text-sm transition-all shadow">
+                                الانتقال للخطوة التالية <i class="fa-solid fa-arrow-left ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (step.type === 'backdrop-match') {
+                html = `
+                    <div class="space-y-4">
+                        <div class="bg-purple-50 p-3 rounded-2xl border border-purple-100">
+                            <h3 class="text-base font-black text-purple-900">${step.question}</h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-white p-4 rounded-2xl border-2 border-purple-200 shadow-sm">
+                                <span class="font-extrabold text-sm text-purple-900 block mb-2">1. مشروع سباق الأسماك 🐠</span>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="matchBackdrop(1, 'undersea', this)" class="p-3 border-2 border-gray-200 rounded-xl hover:border-pink-500 text-xs font-bold text-center">🌊 أعماق البحر</button>
+                                    <button onclick="matchBackdrop(1, 'space', this)" class="p-3 border-2 border-gray-200 rounded-xl hover:border-pink-500 text-xs font-bold text-center">🚀 الفضاء الخارجي</button>
+                                </div>
+                            </div>
+
+                            <div class="bg-white p-4 rounded-2xl border-2 border-purple-200 shadow-sm">
+                                <span class="font-extrabold text-sm text-purple-900 block mb-2">2. مشروع رحلة رائد الفضاء 🧑‍🚀</span>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="matchBackdrop(2, 'space', this)" class="p-3 border-2 border-gray-200 rounded-xl hover:border-pink-500 text-xs font-bold text-center">🚀 الفضاء الخارجي</button>
+                                    <button onclick="matchBackdrop(2, 'school', this)" class="p-3 border-2 border-gray-200 rounded-xl hover:border-pink-500 text-xs font-bold text-center">🏫 ساحة المدرسة</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end mt-4">
+                            <button id="backdrop-next-btn" disabled onclick="advanceStep()" class="opacity-50 cursor-not-allowed bg-pink-500 text-white font-black px-6 py-2.5 rounded-xl text-sm transition-all shadow">
+                                متابعة التحدي <i class="fa-solid fa-arrow-left ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (step.type === 'block-classify') {
+                html = `
+                    <div class="space-y-4">
+                        <div class="bg-purple-50 p-3 rounded-2xl border border-purple-100">
+                            <h3 class="text-base font-black text-purple-900">${step.title}</h3>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border-2 border-purple-200 text-center space-y-4 shadow-sm">
+                            <div class="inline-block px-6 py-3 rounded-2xl text-white font-black text-base shadow-md block-event">
+                                🟡 عند النقر على العلم الأخضر
+                            </div>
+
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-4">
+                                <button onclick="checkBlockCategory('event', this)" class="p-3 rounded-xl border-2 border-amber-300 bg-amber-50 text-amber-900 font-extrabold text-xs hover:bg-amber-100">فئة الأحداث (Events)</button>
+                                <button onclick="checkBlockCategory('motion', this)" class="p-3 rounded-xl border-2 border-blue-300 bg-blue-50 text-blue-900 font-extrabold text-xs hover:bg-blue-100">فئة الحركة (Motion)</button>
+                                <button onclick="checkBlockCategory('looks', this)" class="p-3 rounded-xl border-2 border-purple-300 bg-purple-50 text-purple-900 font-extrabold text-xs hover:bg-purple-100">فئة المظاهر (Looks)</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (step.type === 'block-sequence') {
+                html = `
+                    <div class="space-y-4">
+                        <div class="bg-purple-50 p-3 rounded-2xl border border-purple-100">
+                            <h3 class="text-base font-black text-purple-900">${step.title}</h3>
+                        </div>
+
+                        <div class="space-y-2">
+                            <button onclick="checkBlockSequence(true, this)" class="w-full p-4 bg-white border-2 border-purple-200 hover:border-pink-500 rounded-2xl text-right font-bold transition-all shadow-sm">
+                                <div class="flex flex-col gap-1 items-start">
+                                    <span class="px-3 py-1 rounded-lg text-xs font-bold block-event">1. عند النقر على العلم الأخضر</span>
+                                    <span class="px-3 py-1 rounded-lg text-xs font-bold block-motion">2. تحرك 10 خطوات</span>
+                                    <span class="px-3 py-1 rounded-lg text-xs font-bold block-looks">3. قل مرحبًا لمدة ثانيتين</span>
+                                </div>
+                            </button>
+
+                            <button onclick="checkBlockSequence(false, this)" class="w-full p-4 bg-white border-2 border-purple-200 hover:border-pink-500 rounded-2xl text-right font-bold transition-all shadow-sm">
+                                <div class="flex flex-col gap-1 items-start">
+                                    <span class="px-3 py-1 rounded-lg text-xs font-bold block-motion">1. تحرك 10 خطوات</span>
+                                    <span class="px-3 py-1 rounded-lg text-xs font-bold block-event">2. عند النقر على العلم الأخضر</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            viewport.innerHTML = html;
+        }
+
+        /* Action Handlers */
+        function checkMCQAnswer(isCorrect, btn) {
+            if (isCorrect) {
+                playSound('correct');
+                btn.className = "option-btn p-4 rounded-2xl border-2 border-green-500 bg-green-50 font-bold text-right text-green-900 text-base flex items-center justify-between";
+                btn.innerHTML += `<i class="fa-solid fa-circle-check text-green-500 text-xl"></i>`;
+                gameState.totalPoints += 50;
+                setTimeout(() => advanceStep(), 800);
+            } else {
+                playSound('wrong');
+                stageMistakes++;
+                btn.className = "option-btn p-4 rounded-2xl border-2 border-red-400 bg-red-50 font-bold text-right text-red-900 text-base flex items-center justify-between";
+                btn.innerHTML += `<i class="fa-solid fa-circle-xmark text-red-400 text-xl"></i>`;
+            }
+        }
+
+        let currentSortedUserList = [];
+        function pickSortItem(id, text, order, elem) {
+            playSound('click');
+            if (currentSortedUserList.some(item => item.id === id)) return;
+            currentSortedUserList.push({ id, text, order });
+            elem.classList.add('opacity-40', 'pointer-events-none');
+
+            document.getElementById('sorted-list').innerHTML = currentSortedUserList.map((item, idx) => `
+                <div class="p-2.5 bg-white border border-purple-200 rounded-xl text-xs font-bold text-purple-900 flex items-center justify-between shadow-sm">
+                    <span>${item.text}</span>
+                    <span class="w-6 h-6 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center font-black text-xs">${idx + 1}</span>
+                </div>
+            `).join('');
+        }
+
+        function resetSortStep() {
+            playSound('click');
+            currentSortedUserList = [];
+            document.getElementById('sorted-list').innerHTML = '';
+            document.querySelectorAll('.sort-pick-item').forEach(el => el.classList.remove('opacity-40', 'pointer-events-none'));
+        }
+
+        function checkSortStep() {
+            if (currentSortedUserList.length < 4) {
+                alert('يرجى اختيار جميع الخطوات الأربع أولاً!');
+                return;
+            }
+
+            let isCorrect = true;
+            for (let i = 0; i < currentSortedUserList.length; i++) {
+                if (currentSortedUserList[i].order !== i + 1) {
+                    isCorrect = false;
+                    break;
+                }
+            }
+
+            if (isCorrect) {
+                playSound('correct');
+                gameState.totalPoints += 60;
+                setTimeout(() => advanceStep(), 600);
+            } else {
+                playSound('wrong');
+                stageMistakes++;
+                alert('الترتيب غير دقيق! الخوارزمية تحتاج تسلسلاً صحيحاً، جربي مرة أخرى.');
+                resetSortStep();
+            }
+        }
+
+        function runScratchDemo() {
+            playSound('correct');
+            document.getElementById('scratch-sprite').style.transform = 'translateX(-60px)';
+            document.getElementById('scratch-speech-bubble').classList.remove('hidden');
+            gameState.totalPoints += 40;
+
+            const nextBtn = document.getElementById('sim-next-btn');
+            if (nextBtn) {
+                nextBtn.disabled = false;
+                nextBtn.className = "bg-pink-500 hover:bg-pink-600 text-white font-black px-6 py-2.5 rounded-xl text-sm transition-all shadow btn-bounce";
+            }
+        }
+
+        function stopScratchDemo() {
+            playSound('click');
+            document.getElementById('scratch-sprite').style.transform = 'translateX(0px)';
+            document.getElementById('scratch-speech-bubble').classList.add('hidden');
+        }
+
+        let matchedScenarios = { 1: false, 2: false };
+        function matchBackdrop(scenarioId, backdropType, btn) {
+            playSound('click');
+            if ((scenarioId === 1 && backdropType === 'undersea') || (scenarioId === 2 && backdropType === 'space')) {
+                playSound('correct');
+                matchedScenarios[scenarioId] = true;
+                btn.className = "p-3 border-2 border-green-500 bg-green-50 rounded-xl text-xs font-bold text-green-900 text-center";
+                btn.innerHTML += ' <i class="fa-solid fa-check"></i>';
+
+                if (matchedScenarios[1] && matchedScenarios[2]) {
+                    gameState.totalPoints += 50;
+                    const nextBtn = document.getElementById('backdrop-next-btn');
+                    nextBtn.disabled = false;
+                    nextBtn.className = "bg-pink-500 hover:bg-pink-600 text-white font-black px-6 py-2.5 rounded-xl text-sm transition-all shadow btn-bounce";
+                }
+            } else {
+                playSound('wrong');
+                stageMistakes++;
+                btn.className = "p-3 border-2 border-red-300 bg-red-50 rounded-xl text-xs font-bold text-red-800 text-center";
+            }
+        }
+
+        function checkBlockCategory(category, btn) {
+            if (category === 'event') {
+                playSound('correct');
+                gameState.totalPoints += 50;
+                btn.className = "p-3 rounded-xl border-2 border-green-500 bg-green-50 text-green-900 font-extrabold text-xs";
+                setTimeout(() => advanceStep(), 800);
+            } else {
+                playSound('wrong');
+                stageMistakes++;
+                btn.className = "p-3 rounded-xl border-2 border-red-400 bg-red-50 text-red-900 font-extrabold text-xs";
+            }
+        }
+
+        function checkBlockSequence(isCorrect, btn) {
+            if (isCorrect) {
+                playSound('correct');
+                gameState.totalPoints += 60;
+                btn.className = "w-full p-4 bg-green-50 border-2 border-green-500 rounded-2xl text-right font-bold transition-all shadow-sm";
+                setTimeout(() => advanceStep(), 800);
+            } else {
+                playSound('wrong');
+                stageMistakes++;
+                btn.className = "w-full p-4 bg-red-50 border-2 border-red-400 rounded-2xl text-right font-bold transition-all shadow-sm";
+            }
+        }
+
+        function advanceStep() {
+            currentStepIndex++;
+            renderStepContent();
+        }
+
+        function finishStageSuccess() {
+            playSound('fanfare');
+
+            let earnedStars = 3;
+            if (stageMistakes === 1) earnedStars = 2;
+            else if (stageMistakes >= 2) earnedStars = 1;
+
+            const stg = gameState.currentStage;
+            gameState.stageProgress[stg].completed = true;
+            gameState.stageProgress[stg].stars = Math.max(gameState.stageProgress[stg].stars, earnedStars);
+
+            if (stg < 4) {
+                gameState.stageProgress[stg + 1].unlocked = true;
+            }
+
+            if (gameState.badges[stg]) {
+                gameState.badges[stg].earned = true;
+            }
+
+            updateStatsUI();
+            updateStageMapUI();
+
+            const viewport = document.getElementById('activity-viewport');
+            viewport.innerHTML = `
+                <div class="text-center py-6 space-y-4">
+                    <div class="inline-block p-4 bg-amber-100 rounded-full text-amber-500 text-4xl shadow-inner animate-bounce">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h2 class="text-2xl font-black text-purple-900">أحسنتِ يا محققة المستقبل! 🎉</h2>
+                    <p class="text-sm font-semibold text-gray-600">أكملتِ المرحلة ${stg} بنجاح باهر!</p>
+
+                    <div class="flex justify-center gap-2 text-2xl text-amber-400 py-2">
+                        ${'<i class="fa-solid fa-star"></i>'.repeat(earnedStars)}
+                        ${'<i class="fa-regular fa-star text-gray-300"></i>'.repeat(3 - earnedStars)}
+                    </div>
+
+                    <div class="bg-purple-50 p-4 rounded-2xl max-w-xs mx-auto border border-purple-200 flex items-center justify-center gap-3">
+                        <div class="w-10 h-10 rounded-full ${gameState.badges[stg].color} text-white flex items-center justify-center text-lg">
+                            <i class="fa-solid ${gameState.badges[stg].icon}"></i>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-[10px] text-gray-500 font-bold block">وسام المرحلة:</span>
+                            <span class="font-extrabold text-xs text-purple-900">${gameState.badges[stg].name}</span>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center gap-3 pt-4">
+                        <button onclick="goToScreen('map-screen')" class="bg-purple-600 hover:bg-purple-700 text-white font-extrabold px-6 py-3 rounded-2xl shadow btn-bounce text-sm">
+                            العودة للخريطة <i class="fa-solid fa-map ml-1"></i>
+                        </button>
+                        ${stg < 4 ? `
+                            <button onclick="startStage(${stg + 1})" class="bg-pink-500 hover:bg-pink-600 text-white font-extrabold px-6 py-3 rounded-2xl shadow btn-bounce text-sm">
+                                المرحلة التالية <i class="fa-solid fa-arrow-left ml-1"></i>
+                            </button>
+                        ` : `
+                            <button onclick="showFinalCertificate()" class="bg-amber-400 hover:bg-amber-500 text-purple-950 font-extrabold px-6 py-3 rounded-2xl shadow btn-bounce text-sm">
+                                عرض الشهادة 🎓
+                            </button>
+                        `}
+                    </div>
+                </div>
+            `;
+        }
+
+        function showFinalCertificate() {
+            playSound('fanfare');
+            document.getElementById('cert-student-name').innerText = gameState.playerName;
+            document.getElementById('cert-total-points').innerText = gameState.totalPoints;
+
+            let totalStars = 0;
+            Object.values(gameState.stageProgress).forEach(s => totalStars += s.stars);
+            document.getElementById('cert-total-stars').innerText = totalStars;
+
+            const diffNames = { easy: "🌱 مبتدئة", medium: "⭐ متوسطة", hard: "🚀 متقدمة" };
+            document.getElementById('cert-difficulty').innerText = diffNames[gameState.difficulty] || "متوسطة";
+
+            const today = new Date();
+            document.getElementById('cert-date').innerText = today.toISOString().split('T')[0];
+
+            const badgesContainer = document.getElementById('cert-badges-container');
+            badgesContainer.innerHTML = Object.values(gameState.badges).map(b => `
+                <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full ${b.earned ? b.color + ' text-white' : 'bg-gray-200 text-gray-500'} text-xs font-bold shadow-sm">
+                    <i class="fa-solid ${b.icon}"></i>
+                    <span>${b.name}</span>
+                </div>
+            `).join('');
+
+            goToScreen('certificate-screen');
+        }
+
+        function resetWholeGame() {
+            if (confirm('هل ترغبين في إعادة اللعبة من البداية؟')) {
+                gameState.totalPoints = 0;
+                for (let i = 1; i <= 4; i++) {
+                    gameState.stageProgress[i] = { unlocked: i === 1, stars: 0, completed: false };
+                    if (gameState.badges[i]) gameState.badges[i].earned = false;
+                }
+                document.getElementById('certificate-banner').classList.add('hidden');
+                updateStageMapUI();
+                goToScreen('start-screen');
+            }
+        }
+
+        window.onload = function() {
+            updateStatsUI();
+            updateStageMapUI();
+        };
+    </script>
+</body>
+</html>
