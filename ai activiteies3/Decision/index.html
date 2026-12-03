@@ -1,0 +1,3137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القرارات المركبة في سكراتش | مهندسات المنطق الرقمي</title>
+    <style>
+        /* ==========================================================================
+           1. الهوية البصرية ومتغيرات التصميم (مختبر المنطق الرقمي المستقبلي)
+           ========================================================================== */
+        :root {
+            --bg-deep: #090617;
+            --bg-panel: rgba(22, 16, 48, 0.78);
+            --bg-card: rgba(34, 24, 72, 0.65);
+            --border-glow: rgba(56, 189, 248, 0.35);
+            --purple-main: #8b5cf6;
+            --purple-dark: #4c1d95;
+            --cyan-main: #06b6d4;
+            --cyan-light: #38bdf8;
+            --emerald-main: #10b981;
+            --emerald-light: #34d399;
+            --amber-main: #f59e0b;
+            --rose-main: #f43f5e;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+
+            /* ألوان لبنات سكراتش الأصلية */
+            --scratch-operators: #59C059;
+            --scratch-operators-border: #389438;
+            --scratch-control: #FFAB19;
+            --scratch-control-border: #CF8B17;
+            --scratch-events: #FFBF00;
+            --scratch-events-border: #CC9900;
+            --scratch-sensing: #5CB1D6;
+            --scratch-sensing-border: #2E8EB8;
+            --scratch-motion: #4C97FF;
+            --scratch-motion-border: #3373CC;
+            --scratch-looks: #9966FF;
+            --scratch-looks-border: #774DCB;
+
+            --font-arabic: 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            font-family: var(--font-arabic);
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(139, 92, 246, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.18) 0%, transparent 45%),
+                linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        /* ==========================================================================
+           2. البطاقات الزجاجية والأزرار التفاعلية
+           ========================================================================== */
+        .glass-panel {
+            background: var(--bg-panel);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-glow);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        .glass-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            border-radius: var(--radius-md);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .glass-card:hover {
+            border-color: var(--cyan-light);
+            box-shadow: 0 8px 25px rgba(6, 182, 212, 0.2);
+        }
+
+        .btn {
+            font-family: var(--font-arabic);
+            font-weight: 700;
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: 10px 20px;
+            font-size: 1.05rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-primary { background: linear-gradient(135deg, var(--purple-main), #6366f1); }
+        .btn-cyan { background: linear-gradient(135deg, var(--cyan-main), #0284c7); }
+        .btn-emerald { background: linear-gradient(135deg, var(--emerald-main), #059669); }
+        .btn-amber { background: linear-gradient(135deg, var(--amber-main), #d97706); color: #111; }
+        .btn-rose { background: linear-gradient(135deg, var(--rose-main), #e11d48); }
+        .btn-ghost { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); }
+
+        /* ==========================================================================
+           3. لبنات سكراتش المطابقة للكتاب (أشكال وألوان واتجاه RTL)
+           ========================================================================== */
+        .sb-hex {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--scratch-operators);
+            border: 2px solid var(--scratch-operators-border);
+            color: #fff;
+            font-weight: 800;
+            padding: 6px 20px;
+            clip-path: polygon(14px 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0% 50%);
+            font-size: 1rem;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+            min-height: 38px;
+        }
+
+        .sb-hex.sensing {
+            background: var(--scratch-sensing);
+            border-color: var(--scratch-sensing-border);
+        }
+
+        .sb-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: var(--scratch-operators);
+            border: 2px solid var(--scratch-operators-border);
+            color: #fff;
+            font-weight: 800;
+            padding: 5px 16px;
+            border-radius: 999px;
+            font-size: 1rem;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+        }
+
+        .sb-slot-oval {
+            background: #fff;
+            color: #1e293b;
+            border-radius: 999px;
+            padding: 2px 12px;
+            min-width: 34px;
+            text-align: center;
+            font-weight: 800;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.25);
+        }
+
+        .sb-slot-hex {
+            background: rgba(0, 0, 0, 0.22);
+            clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0% 50%);
+            min-width: 44px;
+            height: 26px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 12px;
+        }
+
+        /* مقطع سكراتش متكامل */
+        .scratch-stack {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: flex-start;
+            font-weight: 700;
+            font-size: 0.98rem;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .sb-hat {
+            background: var(--scratch-events);
+            border: 2px solid var(--scratch-events-border);
+            border-radius: 18px 18px 6px 6px;
+            padding: 10px 18px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .sb-c-block {
+            background: var(--scratch-control);
+            border: 2px solid var(--scratch-control-border);
+            border-radius: 6px;
+            color: #fff;
+            width: 100%;
+            margin-top: -2px;
+        }
+
+        .sb-c-header {
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .sb-c-body {
+            padding: 8px 18px 8px 8px;
+            margin-right: 16px;
+            background: rgba(15, 23, 42, 0.35);
+            border-right: 14px solid var(--scratch-control);
+            border-radius: 0 8px 8px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .sb-c-mid {
+            padding: 6px 14px;
+            font-weight: 800;
+        }
+
+        .sb-c-footer {
+            height: 14px;
+            background: var(--scratch-control);
+            border-radius: 0 0 6px 6px;
+        }
+
+        .sb-cmd {
+            padding: 8px 14px;
+            border-radius: 6px;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .sb-cmd.motion { background: var(--scratch-motion); border: 2px solid var(--scratch-motion-border); }
+        .sb-cmd.looks { background: var(--scratch-looks); border: 2px solid var(--scratch-looks-border); }
+        .sb-cmd.control { background: var(--scratch-control); border: 2px solid var(--scratch-control-border); }
+
+        /* ==========================================================================
+           4. نافذة إعدادات المعلمة قبل بدء الحصة (مستقلة عن الشرائح الـ 15)
+           ========================================================================== */
+        #setup-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: radial-gradient(circle at center, #18103a 0%, #070512 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .setup-container {
+            width: 100%;
+            max-width: 960px;
+            padding: 28px;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 820px) {
+            .setup-container { grid-template-columns: 1fr; }
+        }
+
+        .input-dark {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            border-radius: var(--radius-sm);
+            padding: 10px 14px;
+            color: #fff;
+            font-family: var(--font-arabic);
+            font-size: 1rem;
+        }
+
+        .input-dark:focus {
+            outline: none;
+            border-color: var(--emerald-light);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+        }
+
+        .student-list-box {
+            max-height: 230px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 8px;
+            background: rgba(9, 6, 23, 0.6);
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .student-item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(30, 41, 59, 0.7);
+            padding: 6px 12px;
+            border-radius: 8px;
+            gap: 8px;
+        }
+
+        /* ==========================================================================
+           5. التخطيط العام للشرائح وشريط الأدوات الثابت
+           ========================================================================== */
+        #app-shell {
+            display: none;
+            flex-direction: column;
+            min-height: 100vh;
+            padding-bottom: 84px;
+        }
+
+        /* الشريط العلوي للمعلومات والتلعيب */
+        .top-hud {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 24px;
+            background: rgba(13, 10, 32, 0.9);
+            border-bottom: 1px solid var(--border-glow);
+            flex-wrap: wrap;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        .hud-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid rgba(139, 92, 246, 0.45);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--purple-main), var(--cyan-light), var(--emerald-light));
+            width: 6.66%;
+            transition: width 0.4s ease;
+        }
+
+        /* منطقة عرض الشريحة */
+        .slide-stage {
+            flex: 1;
+            max-width: 1280px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .slide-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+            padding-bottom: 12px;
+        }
+
+        .slide-title {
+            font-size: 1.85rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #fff, var(--cyan-light), var(--emerald-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .time-pill {
+            background: rgba(6, 182, 212, 0.18);
+            border: 1px solid var(--cyan-main);
+            color: var(--cyan-light);
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        /* مرشدة التحديات: المحققة الرقمية */
+        .detective-box {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.15), rgba(6, 182, 212, 0.12));
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            border-radius: var(--radius-md);
+            padding: 12px 18px;
+        }
+
+        .detective-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--cyan-main), var(--purple-main));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.45);
+        }
+
+        /* شريط الأدوات السفلي الثابت */
+        .bottom-toolbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(11, 8, 28, 0.95);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border-glow);
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            z-index: 50;
+        }
+
+        .toolbar-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* الزر الجانبي الثابت لعجلة الأسماء */
+        .floating-wheel-btn {
+            position: fixed;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 45;
+            background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            border: 2px solid #fff;
+            border-radius: 50%;
+            width: 64px;
+            height: 64px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.78rem;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(236, 72, 153, 0.6);
+            transition: transform 0.25s ease;
+        }
+
+        .floating-wheel-btn:hover {
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        /* ==========================================================================
+           6. النوافذ المنبثقة (العجلة، قائمة الشرائح، لوحة النتائج، التغذية الراجعة)
+           ========================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 3, 14, 0.82);
+            backdrop-filter: blur(8px);
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-backdrop.active {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 680px;
+            padding: 24px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* البوابة الإلكترونية التفاعلية */
+        .logic-gate-visual {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 20px;
+            border-radius: var(--radius-md);
+            background: rgba(9, 6, 23, 0.75);
+            border: 2px solid var(--purple-main);
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .portal-door {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px dashed var(--rose-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: 800;
+            transition: all 0.4s ease;
+            background: radial-gradient(circle, rgba(244, 63, 94, 0.2), transparent);
+        }
+
+        .portal-door.open {
+            border: 4px solid var(--emerald-light);
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.45), rgba(6, 182, 212, 0.2));
+            box-shadow: 0 0 35px rgba(16, 185, 129, 0.65);
+            transform: scale(1.06);
+        }
+
+        /* مسرح كائن القطة في سكراتش */
+        .scratch-stage-box {
+            background: #ffffff;
+            border: 4px solid #cbd5e1;
+            border-radius: var(--radius-md);
+            height: 240px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cat-sprite-wrapper {
+            transition: transform 0.2s linear, filter 0.2s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* صندوق التغذية الراجعة التفسيرية */
+        .feedback-banner {
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 1.05rem;
+            display: none;
+            margin-top: 12px;
+            line-height: 1.6;
+        }
+
+        .feedback-banner.success {
+            display: block;
+            background: rgba(16, 185, 129, 0.2);
+            border: 2px solid var(--emerald-light);
+            color: #a7f3d0;
+        }
+
+        .feedback-banner.error {
+            display: block;
+            background: rgba(245, 158, 11, 0.2);
+            border: 2px solid var(--amber-main);
+            color: #fde68a;
+        }
+
+        /* السحب والإفلات */
+        .drag-chip {
+            cursor: grab;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+        .drag-chip:active { cursor: grabbing; }
+        .drag-chip.selected-chip {
+            outline: 3px solid var(--amber-main);
+            transform: scale(1.05);
+        }
+
+        .drop-zone {
+            min-height: 150px;
+            border: 2px dashed rgba(56, 189, 248, 0.5);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            background: rgba(15, 23, 42, 0.55);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .drop-zone.over {
+            background: rgba(6, 182, 212, 0.2);
+            border-color: var(--emerald-light);
+        }
+
+        /* جدول الحقيقة */
+        .truth-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            font-size: 1.05rem;
+        }
+        .truth-table th, .truth-table td {
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            padding: 10px;
+        }
+        .truth-table th {
+            background: rgba(139, 92, 246, 0.3);
+        }
+
+        .tt-toggle-btn {
+            min-width: 95px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: 800;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(30, 41, 59, 0.85);
+            color: #fff;
+            cursor: pointer;
+            font-family: var(--font-arabic);
+        }
+        .tt-toggle-btn.val-true { background: var(--emerald-main); color: #fff; }
+        .tt-toggle-btn.val-false { background: var(--rose-main); color: #fff; }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 12px rgba(56, 189, 248, 0.4); }
+            50% { box-shadow: 0 0 26px rgba(16, 185, 129, 0.75); }
+        }
+        .glow-animate { animation: pulseGlow 2.5s infinite; }
+    </style>
+</head>
+<body>
+
+<!-- ==========================================================================
+     أولًا: نافذة إعدادات المعلمة قبل بدء الدرس (مستقلة عن الشرائح الـ 15)
+     ========================================================================== -->
+<div id="setup-screen">
+    <div class="glass-panel setup-container">
+        <div>
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+                <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+                    <rect width="48" height="48" rx="14" fill="#8b5cf6"/>
+                    <path d="M16 24L22 30L34 18" stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div>
+                    <span style="color:var(--cyan-light); font-weight:700; font-size:0.95rem;">المهارات الرقمية • الصف السادس الابتدائي</span>
+                    <h1 style="font-size:1.6rem; color:#fff;">لوحة تهيئة الحصة التفاعلية</h1>
+                </div>
+            </div>
+            <p style="color:var(--text-muted); margin-bottom:18px; line-height:1.6;">
+                أهلًا بكِ أستاذة <strong>مها الراشد</strong> في مختبر المنطق الرقمي. قومي بضبط قائمة أسماء الطالبات وإعدادات التلعيب قبل الانطلاق في رحلة <strong>«القرارات المركبة في سكراتش»</strong>.
+            </p>
+
+            <div class="glass-card" style="padding:16px; margin-bottom:16px;">
+                <label style="display:block; font-weight:700; margin-bottom:8px;">1. تحديد عدد الطالبات وإضافة الأسماء:</label>
+                <div style="display:flex; gap:10px; margin-bottom:12px;">
+                    <input type="number" id="student-count-input" class="input-dark" style="width:110px;" min="1" max="50" value="6" title="عدد الطالبات">
+                    <input type="text" id="single-student-input" class="input-dark" placeholder="اكتبي اسم الطالبة ثم اضغطي إضافة...">
+                    <button class="btn btn-cyan" onclick="addSingleStudent()">إضافة</button>
+                </div>
+
+                <label style="display:block; font-weight:700; margin-bottom:6px; font-size:0.95rem;">أو الصقي قائمة الأسماء دفعة واحدة (اسم في كل سطر):</label>
+                <textarea id="bulk-students-input" class="input-dark" rows="3" placeholder="سارة أحمد&#10;نورة خالد&#10;لمى عبدالله&#10;ريما سعد"></textarea>
+                <div style="display:flex; gap:10px; margin-top:8px;">
+                    <button class="btn btn-primary" style="font-size:0.9rem; padding:7px 14px;" onclick="importBulkStudents()">استيراد الأسماء</button>
+                    <button class="btn btn-ghost" style="font-size:0.9rem; padding:7px 14px;" onclick="loadDefaultStudents()">أسماء تجريبية سريعة</button>
+                </div>
+            </div>
+
+            <div class="glass-card" style="padding:14px; display:flex; flex-direction:column; gap:10px;">
+                <label style="display:flex; align-items:center; justify-content:space-between; cursor:pointer;">
+                    <span style="font-weight:700;">🔊 المؤثرات الصوتية التفاعلية</span>
+                    <input type="checkbox" id="toggle-sound-setup" checked style="width:20px; height:20px;" onchange="syncSettingsFromSetup()">
+                </label>
+                <label style="display:flex; align-items:center; justify-content:space-between; cursor:pointer;">
+                    <span style="font-weight:700;">⏱️ تفعيل مؤقت الحصة (30 دقيقة)</span>
+                    <input type="checkbox" id="toggle-timer-setup" checked style="width:20px; height:20px;" onchange="syncSettingsFromSetup()">
+                </label>
+            </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <h3 style="color:var(--emerald-light);">قائمة مهندسات المنطق (<span id="setup-count-badge">0</span>)</h3>
+                    <button class="btn btn-rose" style="padding:5px 12px; font-size:0.85rem;" onclick="resetAllClassData()">إعادة ضبط الحصة</button>
+                </div>
+                <div id="setup-students-list" class="student-list-box"></div>
+            </div>
+
+            <div style="margin-top:20px; display:flex; flex-direction:column; gap:10px;">
+                <button class="btn btn-emerald glow-animate" style="width:100%; padding:14px; font-size:1.2rem;" onclick="startLesson()">
+                    🚀 بدء الدرس التفاعلي (15 شريحة)
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================================================================
+     ثانيًا: واجهة العرض التفاعلي (15 شريحة بالضبط)
+     ========================================================================== -->
+<div id="app-shell">
+    <!-- الشريط العلوي -->
+    <header class="top-hud">
+        <div style="display:flex; align-items:center; gap:12px;">
+            <span class="hud-badge" style="border-color:var(--cyan-light); color:var(--cyan-light);">
+                🔬 مختبر المنطق الرقمي
+            </span>
+            <span style="font-weight:700; color:var(--text-muted); font-size:0.95rem;">
+                إعداد وتنفيذ: المعلمة مها الراشد
+            </span>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <div class="hud-badge" id="active-student-badge" style="background:rgba(236,72,153,0.22); border-color:#f472b6;">
+                👩‍💻 المهندسة المختارة: <span id="current-selected-student">لم تُختر بعد</span>
+            </div>
+            <div class="hud-badge" style="background:rgba(16,185,129,0.2); border-color:var(--emerald-light);">
+                🔑 مفاتيح المنطق: <span id="logic-keys-count">0</span> | ⭐ النقاط: <span id="class-points-count">0</span>
+            </div>
+            <div class="hud-badge" id="timer-hud-box" style="background:rgba(245,158,11,0.2); border-color:var(--amber-main); color:#fde68a;">
+                ⏱️ <span id="lesson-timer-display">30:00</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- شريط تقدم الحصة -->
+    <div class="progress-track">
+        <div class="progress-fill" id="lesson-progress-bar"></div>
+    </div>
+
+    <!-- الزر الجانبي الثابت لعجلة الأسماء -->
+    <button class="floating-wheel-btn" onclick="openModal('wheel-modal')" title="عجلة اختيار الطالبات">
+        <span style="font-size:1.4rem;">🎡</span>
+        <span>العجلة</span>
+    </button>
+
+    <!-- حاوية الشريحة النشطة -->
+    <main class="slide-stage" id="slide-container"></main>
+
+    <!-- شريط الأدوات السفلي الثابت -->
+    <footer class="bottom-toolbar">
+        <div class="toolbar-group">
+            <button class="btn btn-primary" id="btn-prev-slide" onclick="prevSlide()">➡️ الشريحة السابقة</button>
+            <span style="font-weight:800; padding:0 10px; font-size:1.05rem; color:var(--cyan-light);">
+                الشريحة <span id="slide-num-display">1</span> من 15
+            </span>
+            <button class="btn btn-emerald" id="btn-next-slide" onclick="nextSlide()">الشريحة التالية ⬅️</button>
+        </div>
+
+        <div class="toolbar-group">
+            <button class="btn btn-cyan" onclick="openModal('wheel-modal')">🎡 عجلة الأسماء</button>
+            <button class="btn btn-ghost" onclick="openModal('slides-menu-modal')">📑 قائمة الشرائح</button>
+            <button class="btn btn-ghost" onclick="toggleTimerPause()" id="btn-timer-control">⏱️ إيقاف/تشغيل المؤقت</button>
+            <button class="btn btn-ghost" onclick="openScoreboardModal()">🏆 لوحة النتائج</button>
+            <button class="btn btn-ghost" onclick="resetCurrentSlideActivity()">🔄 إعادة النشاط</button>
+            <button class="btn btn-ghost" onclick="toggleFullScreen()">🖥️ تكبير الشاشة</button>
+            <button class="btn btn-ghost" onclick="toggleSound()" id="btn-sound-toggle">🔊 الصوت</button>
+            <button class="btn btn-amber" onclick="returnToSetup()">⚙️ بداية الدرس</button>
+        </div>
+    </footer>
+</div>
+
+<!-- ==========================================================================
+     ثالثًا: النوافذ المنبثقة التفاعلية
+     ========================================================================== -->
+
+<!-- 1. نافذة عجلة الأسماء العشوائية -->
+<div class="modal-backdrop" id="wheel-modal">
+    <div class="glass-panel modal-box" style="max-width:740px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <h2 style="color:var(--cyan-light);">🎡 عجلة اختيار مهندسات المنطق</h2>
+            <button class="btn btn-rose" style="padding:6px 14px;" onclick="closeModal('wheel-modal')">✖ إغلاق</button>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:center;">
+            <div style="position:relative; display:flex; flex-direction:column; align-items:center;">
+                <!-- مؤشر العجلة -->
+                <div style="width:0; height:0; border-left:14px solid transparent; border-right:14px solid transparent; border-top:24px solid #f43f5e; margin-bottom:-6px; z-index:5;"></div>
+                <canvas id="wheel-canvas" width="300" height="300" style="max-width:100%; border-radius:50%; box-shadow:0 0 25px rgba(139,92,246,0.5);"></canvas>
+                <button class="btn btn-emerald" id="spin-wheel-btn" style="margin-top:16px; width:100%; font-size:1.15rem;" onclick="spinWheel()">
+                    🎯 تدوير العجلة
+                </button>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:12px;">
+                <div class="glass-card" style="padding:16px; text-align:center;">
+                    <div style="font-size:0.9rem; color:var(--text-muted);">الطالبة المختارة للمهمة:</div>
+                    <div id="wheel-winner-display" style="font-size:1.7rem; font-weight:800; color:var(--emerald-light); margin:8px 0;">
+                        اضغطي تدوير العجلة
+                    </div>
+                    <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                        <button class="btn btn-cyan" style="font-size:0.9rem; padding:6px 12px;" onclick="awardPointToWinner(10)">⭐ +10 نقاط</button>
+                        <button class="btn btn-amber" style="font-size:0.9rem; padding:6px 12px;" onclick="excludeWinnerTemp()">🚫 استبعاد مؤقت</button>
+                    </div>
+                </div>
+
+                <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:700;">
+                    <input type="checkbox" id="auto-exclude-checkbox" checked style="width:18px; height:18px;">
+                    <span>استبعاد الاسم تلقائيًا بعد الاختيار لضمان تكافؤ الفرص</span>
+                </label>
+
+                <div class="glass-card" style="padding:12px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <span style="font-weight:700; font-size:0.95rem;">المستبعدات مؤقتًا (<span id="excluded-count">0</span>)</span>
+                        <button class="btn btn-ghost" style="font-size:0.85rem; padding:4px 10px;" onclick="restoreAllExcluded()">إعادة إدراج الجميع</button>
+                    </div>
+                    <div id="excluded-list-tags" style="display:flex; flex-wrap:wrap; gap:6px; font-size:0.85rem;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 2. نافذة قائمة الشرائح الـ 15 -->
+<div class="modal-backdrop" id="slides-menu-modal">
+    <div class="glass-panel modal-box" style="max-width:760px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <h2 style="color:var(--cyan-light);">📑 خريطة شرائح الدرس (15 شريحة)</h2>
+            <button class="btn btn-rose" style="padding:6px 14px;" onclick="closeModal('slides-menu-modal')">✖ إغلاق</button>
+        </div>
+        <div id="slides-grid-menu" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:10px;"></div>
+    </div>
+</div>
+
+<!-- 3. نافذة لوحة النتائج والشارات -->
+<div class="modal-backdrop" id="scoreboard-modal">
+    <div class="glass-panel modal-box" style="max-width:760px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <h2 style="color:var(--emerald-light);">🏆 لوحة الإنجازات وشارات مهندسات المنطق</h2>
+            <button class="btn btn-rose" style="padding:6px 14px;" onclick="closeModal('scoreboard-modal')">✖ إغلاق</button>
+        </div>
+        <div id="scoreboard-content"></div>
+        <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+            <button class="btn btn-cyan" onclick="downloadLessonReport()">📥 تنزيل تقرير نتائج الحصة</button>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ==========================================================================
+   4. إدارة الحالة العامة للدرس ونظام الصوت المؤلف محليًا (Web Audio API)
+   ========================================================================== */
+const LESSON_DATA = {
+    title: "القرارات المركبة في سكراتش",
+    creativeTitle: "مهندسات المنطق الرقمي – من الشرط إلى القرار",
+    teacher: "مها الراشد",
+    subject: "المهارات الرقمية",
+    grade: "السادس الابتدائي",
+    slidesMeta: [
+        { num: 1, title: "استدعاء الذاكرة البرمجية", time: "دقيقتان" },
+        { num: 2, title: "تحدي استعادة الخبرات السابقة", time: "دقيقتان" },
+        { num: 3, title: "المشاهدة والاكتشاف", time: "دقيقتان" },
+        { num: 4, title: "أهداف الرحلة التعليمية", time: "دقيقة واحدة" },
+        { num: 5, title: "عائلات المعاملات", time: "دقيقتان" },
+        { num: 6, title: "المعامل المنطقي «و» (AND)", time: "دقيقتان" },
+        { num: 7, title: "المعامل المنطقي «أو» (OR)", time: "دقيقتان" },
+        { num: 8, title: "المعامل المنطقي «ليس» (NOT)", time: "دقيقتان" },
+        { num: 9, title: "مختبر جدول الحقيقة", time: "دقيقتان" },
+        { num: 10, title: "مختبر سكراتش التفاعلي", time: "3 دقائق" },
+        { num: 11, title: "لبنة انتظر () ثانية", time: "دقيقتان" },
+        { num: 12, title: "لبنة انتظر حتى ()", time: "دقيقتان" },
+        { num: 13, title: "تحديات مهندسات المنطق", time: "دقيقتان" },
+        { num: 14, title: "لعبة خزنة القرارات", time: "دقيقتان" },
+        { num: 15, title: "حصاد الرحلة وبطاقة الخروج", time: "دقيقتان" }
+    ],
+    badgesList: [
+        { id: "b1", name: "مستكشفة الشروط", icon: "🔍", desc: "التمييز بين المعاملات الحسابية والشرطية والمنطقية" },
+        { id: "b2", name: "محللة المنطق", icon: "🧩", desc: "إتقان بوابات و / أو / ليس وجدول الحقيقة" },
+        { id: "b3", name: "خبيرة التنبؤ", icon: "🔮", desc: "التنبؤ الدقيق بسلوك الكائن في مختبر سكراتش" },
+        { id: "b4", name: "مكتشفة الأخطاء", icon: "🛠️", desc: "اكتشاف وتصحيح الأخطاء المنطقية والزمنية" },
+        { id: "b5", name: "مهندسة القرارات", icon: "👑", desc: "فتح خزنة القرارات الرقمية بنجاح" }
+    ]
+};
+
+let appState = {
+    students: [
+        { id: 1, name: "سارة أحمد", points: 0, excluded: false, participated: false },
+        { id: 2, name: "نورة خالد", points: 0, excluded: false, participated: false },
+        { id: 3, name: "لمى عبدالله", points: 0, excluded: false, participated: false },
+        { id: 4, name: "ريما سعد", points: 0, excluded: false, participated: false },
+        { id: 5, name: "جود محمد", points: 0, excluded: false, participated: false },
+        { id: 6, name: "دانة فهد", points: 0, excluded: false, participated: false }
+    ],
+    currentSlide: 0, // 0 إلى 14 (15 شريحة)
+    selectedStudentId: null,
+    soundEnabled: true,
+    timerEnabled: true,
+    timerRunning: false,
+    remainingSeconds: 30 * 60,
+    logicKeys: 0,
+    totalPoints: 0,
+    correctAnswers: 0,
+    supportNeededCount: 0,
+    unlockedBadges: [],
+    completedObjectives: [false, false, false, false, false, false],
+    videoObjectUrl: null,
+    // حالات الشرائح التفاعلية
+    s1Revealed: [false, false, false],
+    s2Placements: {},
+    s6CondA: false,
+    s6CondB: false,
+    s7CondA: false,
+    s7CondB: false,
+    s8CondA: false,
+    s9Table: [
+        [null, null, null],
+        [null, null, null],
+        [null, null, null],
+        [null, null, null]
+    ],
+    s10Op: 'AND',
+    s10KeyUp: false,
+    s10KeySpace: false,
+    s10Running: false,
+    s10Rotation: 0,
+    s10ColorHue: 0,
+    s11WaitSec: 3,
+    s11Running: false,
+    s12MouseTouched: false,
+    s13Track: 'explorer',
+    s14VaultLocks: [false, false, false, false, false],
+    s14ActiveLock: 0,
+    s15ExitPoll: { q1: null, q2: null, q3: null }
+};
+
+let timerInterval = null;
+let s10LoopInterval = null;
+
+/* نظام المؤثرات الصوتية المدمج دون روابط خارجية */
+const AudioFX = {
+    ctx: null,
+    init() {
+        if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+        }
+    },
+    playTone(freq, type = 'sine', duration = 0.18, delay = 0) {
+        if (!appState.soundEnabled) return;
+        try {
+            this.init();
+            if (!this.ctx) return;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+            gain.gain.setValueAtTime(0.14, this.ctx.currentTime + delay);
+            gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(this.ctx.currentTime + delay);
+            osc.stop(this.ctx.currentTime + delay + duration);
+        } catch (e) {}
+    },
+    success() {
+        this.playTone(523.25, 'triangle', 0.15, 0);
+        this.playTone(659.25, 'triangle', 0.15, 0.12);
+        this.playTone(783.99, 'triangle', 0.25, 0.24);
+    },
+    error() {
+        this.playTone(300, 'sawtooth', 0.2, 0);
+        this.playTone(240, 'sawtooth', 0.25, 0.16);
+    },
+    click() {
+        this.playTone(440, 'sine', 0.07, 0);
+    },
+    tick() {
+        this.playTone(720, 'sine', 0.04, 0);
+    }
+};
+
+/* ==========================================================================
+   5. وظائف شاشة إعدادات المعلمة قبل بدء الحصة
+   ========================================================================== */
+function renderSetupStudents() {
+    const listEl = document.getElementById('setup-students-list');
+    document.getElementById('setup-count-badge').textContent = appState.students.length;
+    document.getElementById('student-count-input').value = appState.students.length;
+
+    if (appState.students.length === 0) {
+        listEl.innerHTML = `<div style="color:var(--text-muted); text-align:center; padding:20px;">لا توجد أسماء مضافة حاليًا. أضيفي أسماء الطالبات أعلاه.</div>`;
+        return;
+    }
+
+    listEl.innerHTML = appState.students.map((st, idx) => `
+        <div class="student-item-row">
+            <span style="color:var(--cyan-light); font-weight:800; width:26px;">${idx + 1}.</span>
+            <input type="text" class="input-dark" style="padding:5px 10px; font-size:0.95rem;" value="${st.name}"
+                   onchange="editStudentName(${st.id}, this.value)">
+            <button class="btn btn-rose" style="padding:4px 10px; font-size:0.85rem;" onclick="removeStudent(${st.id})">حذف</button>
+        </div>
+    `).join('');
+}
+
+function addSingleStudent() {
+    const inp = document.getElementById('single-student-input');
+    const name = inp.value.trim();
+    if (!name) return;
+    appState.students.push({
+        id: Date.now() + Math.random(),
+        name,
+        points: 0,
+        excluded: false,
+        participated: false
+    });
+    inp.value = '';
+    AudioFX.click();
+    renderSetupStudents();
+}
+
+function importBulkStudents() {
+    const txt = document.getElementById('bulk-students-input').value;
+    const lines = txt.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    if (!lines.length) return;
+    lines.forEach((name, i) => {
+        appState.students.push({
+            id: Date.now() + i + Math.random(),
+            name,
+            points: 0,
+            excluded: false,
+            participated: false
+        });
+    });
+    document.getElementById('bulk-students-input').value = '';
+    AudioFX.success();
+    renderSetupStudents();
+}
+
+function loadDefaultStudents() {
+    const defaults = ["سارة أحمد", "نورة خالد", "لمى عبدالله", "ريما سعد", "جود محمد", "دانة فهد", "غلا عبدالرحمن", "ميار تركي"];
+    appState.students = defaults.map((name, i) => ({
+        id: i + 1,
+        name,
+        points: 0,
+        excluded: false,
+        participated: false
+    }));
+    AudioFX.click();
+    renderSetupStudents();
+}
+
+function editStudentName(id, newName) {
+    const st = appState.students.find(s => s.id === id);
+    if (st && newName.trim()) st.name = newName.trim();
+}
+
+function removeStudent(id) {
+    appState.students = appState.students.filter(s => s.id !== id);
+    AudioFX.click();
+    renderSetupStudents();
+}
+
+function syncSettingsFromSetup() {
+    appState.soundEnabled = document.getElementById('toggle-sound-setup').checked;
+    appState.timerEnabled = document.getElementById('toggle-timer-setup').checked;
+}
+
+function resetAllClassData() {
+    appState.students.forEach(s => { s.points = 0; s.excluded = false; s.participated = false; });
+    appState.currentSlide = 0;
+    appState.selectedStudentId = null;
+    appState.remainingSeconds = 30 * 60;
+    appState.logicKeys = 0;
+    appState.totalPoints = 0;
+    appState.correctAnswers = 0;
+    appState.supportNeededCount = 0;
+    appState.unlockedBadges = [];
+    appState.completedObjectives = [false, false, false, false, false, false];
+    appState.s1Revealed = [false, false, false];
+    appState.s2Placements = {};
+    appState.s9Table = [[null,null,null],[null,null,null],[null,null,null],[null,null,null]];
+    appState.s14VaultLocks = [false, false, false, false, false];
+    appState.s14ActiveLock = 0;
+    AudioFX.click();
+    renderSetupStudents();
+    updateHud();
+}
+
+function startLesson() {
+    syncSettingsFromSetup();
+    if (appState.students.length === 0) {
+        loadDefaultStudents();
+    }
+    document.getElementById('setup-screen').style.display = 'none';
+    document.getElementById('app-shell').style.display = 'flex';
+    document.getElementById('timer-hud-box').style.display = appState.timerEnabled ? 'inline-flex' : 'none';
+
+    if (appState.timerEnabled && !timerInterval) {
+        appState.timerRunning = true;
+        timerInterval = setInterval(() => {
+            if (appState.timerRunning && appState.remainingSeconds > 0) {
+                appState.remainingSeconds--;
+                updateTimerDisplay();
+            }
+        }, 1000);
+    }
+    AudioFX.success();
+    renderSlide();
+    updateHud();
+}
+
+function returnToSetup() {
+    stopS10Simulation();
+    document.getElementById('app-shell').style.display = 'none';
+    document.getElementById('setup-screen').style.display = 'flex';
+    renderSetupStudents();
+}
+
+/* ==========================================================================
+   6. عجلة الأسماء العشوائية الفعّالة (Canvas + دوران سلس)
+   ========================================================================== */
+let wheelRotation = 0;
+let isSpinning = false;
+const WHEEL_COLORS = ['#8b5cf6', '#06b6d4', '#10b981', '#ec4899', '#f59e0b', '#6366f1', '#14b8a6', '#f43f5e'];
+
+function drawWheel() {
+    const canvas = document.getElementById('wheel-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const available = appState.students.filter(s => !s.excluded);
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+    const radius = cx - 8;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (available.length === 0) {
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 16px Tahoma';
+        ctx.textAlign = 'center';
+        ctx.fillText('تم اختيار جميع الطالبات!', cx, cy);
+        return;
+    }
+
+    const arc = (Math.PI * 2) / available.length;
+
+    available.forEach((st, i) => {
+        const angle = wheelRotation + i * arc;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, angle, angle + arc);
+        ctx.closePath();
+        ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#090617';
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angle + arc / 2);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 15px Tahoma';
+        ctx.fillText(st.name, radius - 18, 5);
+        ctx.restore();
+    });
+
+    // مركز العجلة
+    ctx.beginPath();
+    ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+    ctx.fillStyle = '#090617';
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#38bdf8';
+    ctx.stroke();
+}
+
+function spinWheel() {
+    const available = appState.students.filter(s => !s.excluded);
+    if (isSpinning || available.length === 0) return;
+
+    isSpinning = true;
+    document.getElementById('spin-wheel-btn').disabled = true;
+    const extraSpins = 5 + Math.random() * 4;
+    const targetRotation = wheelRotation + extraSpins * Math.PI * 2;
+    const duration = 3200;
+    const startTime = performance.now();
+    const startRot = wheelRotation;
+    let lastTickIndex = -1;
+
+    function animateSpin(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        wheelRotation = startRot + (targetRotation - startRot) * easeOut;
+
+        const arc = (Math.PI * 2) / available.length;
+        const currentSlice = Math.floor(((wheelRotation % (Math.PI * 2)) + Math.PI * 2) / arc);
+        if (currentSlice !== lastTickIndex) {
+            AudioFX.tick();
+            lastTickIndex = currentSlice;
+        }
+
+        drawWheel();
+
+        if (progress < 1) {
+            requestAnimationFrame(animateSpin);
+        } else {
+            isSpinning = false;
+            document.getElementById('spin-wheel-btn').disabled = false;
+            // المؤشر في الأعلى (-PI/2)
+            const normalized = (( -Math.PI / 2 - wheelRotation ) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+            const winnerIndex = Math.floor(normalized / arc) % available.length;
+            const winner = available[winnerIndex];
+
+            appState.selectedStudentId = winner.id;
+            winner.participated = true;
+            document.getElementById('wheel-winner-display').textContent = winner.name;
+            AudioFX.success();
+
+            if (document.getElementById('auto-exclude-checkbox').checked) {
+                winner.excluded = true;
+            }
+            updateWheelExcludedUI();
+            drawWheel();
+            updateHud();
+        }
+    }
+    requestAnimationFrame(animateSpin);
+}
+
+function excludeWinnerTemp() {
+    if (!appState.selectedStudentId) return;
+    const st = appState.students.find(s => s.id === appState.selectedStudentId);
+    if (st) {
+        st.excluded = true;
+        updateWheelExcludedUI();
+        drawWheel();
+    }
+}
+
+function restoreAllExcluded() {
+    appState.students.forEach(s => s.excluded = false);
+    AudioFX.click();
+    updateWheelExcludedUI();
+    drawWheel();
+}
+
+function updateWheelExcludedUI() {
+    const excluded = appState.students.filter(s => s.excluded);
+    document.getElementById('excluded-count').textContent = excluded.length;
+    document.getElementById('excluded-list-tags').innerHTML = excluded.map(s => `
+        <span style="background:rgba(244,63,94,0.25); border:1px solid #f43f5e; padding:2px 8px; border-radius:6px;">${s.name}</span>
+    `).join('');
+}
+
+function awardPointToWinner(pts) {
+    appState.totalPoints += pts;
+    if (appState.selectedStudentId) {
+        const st = appState.students.find(s => s.id === appState.selectedStudentId);
+        if (st) st.points += pts;
+    }
+    AudioFX.success();
+    updateHud();
+}
+
+/* ==========================================================================
+   7. إدارة التنقل بين الشرائح الـ 15 وأدوات التحكم
+   ========================================================================== */
+function openModal(id) {
+    document.getElementById(id).classList.add('active');
+    if (id === 'wheel-modal') {
+        updateWheelExcludedUI();
+        drawWheel();
+    } else if (id === 'slides-menu-modal') {
+        renderSlidesMenu();
+    }
+}
+
+function closeModal(id) {
+    document.getElementById(id).classList.remove('active');
+}
+
+function renderSlidesMenu() {
+    const grid = document.getElementById('slides-grid-menu');
+    grid.innerHTML = LESSON_DATA.slidesMeta.map((s, idx) => `
+        <button class="glass-card" style="padding:12px; text-align:right; cursor:pointer; color:#fff; border-color:${idx === appState.currentSlide ? 'var(--emerald-light)' : 'rgba(139,92,246,0.35)'};"
+                onclick="goToSlide(${idx}); closeModal('slides-menu-modal');">
+            <div style="color:var(--cyan-light); font-weight:800; font-size:0.9rem;">الشريحة ${s.num} (${s.time})</div>
+            <div style="font-weight:700; margin-top:4px;">${s.title}</div>
+        </button>
+    `).join('');
+}
+
+function goToSlide(index) {
+    if (index < 0 || index >= 15) return;
+    stopS10Simulation();
+    appState.currentSlide = index;
+    AudioFX.click();
+    renderSlide();
+    updateHud();
+}
+
+function nextSlide() {
+    if (appState.currentSlide < 14) goToSlide(appState.currentSlide + 1);
+}
+
+function prevSlide() {
+    if (appState.currentSlide > 0) goToSlide(appState.currentSlide - 1);
+}
+
+function updateHud() {
+    const num = appState.currentSlide + 1;
+    document.getElementById('slide-num-display').textContent = num;
+    document.getElementById('lesson-progress-bar').style.width = `${(num / 15) * 100}%`;
+    document.getElementById('btn-prev-slide').disabled = appState.currentSlide === 0;
+    document.getElementById('btn-next-slide').disabled = appState.currentSlide === 14;
+    document.getElementById('logic-keys-count').textContent = appState.logicKeys;
+    document.getElementById('class-points-count').textContent = appState.totalPoints;
+
+    const st = appState.students.find(s => s.id === appState.selectedStudentId);
+    document.getElementById('current-selected-student').textContent = st ? st.name : "لم تُختر بعد";
+}
+
+function updateTimerDisplay() {
+    const mins = Math.floor(appState.remainingSeconds / 60);
+    const secs = appState.remainingSeconds % 60;
+    document.getElementById('lesson-timer-display').textContent =
+        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+function toggleTimerPause() {
+    appState.timerRunning = !appState.timerRunning;
+    AudioFX.click();
+}
+
+function toggleSound() {
+    appState.soundEnabled = !appState.soundEnabled;
+    document.getElementById('btn-sound-toggle').textContent = appState.soundEnabled ? "🔊 الصوت" : "🔇 صامت";
+}
+
+function toggleFullScreen() {
+    if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+        document.exitFullscreen().catch(() => {});
+    }
+}
+
+function recordSuccess(pts = 10, keyEarned = false, badgeId = null, objIndex = null) {
+    appState.correctAnswers++;
+    appState.totalPoints += pts;
+    if (appState.selectedStudentId) {
+        const st = appState.students.find(s => s.id === appState.selectedStudentId);
+        if (st) st.points += pts;
+    }
+    if (keyEarned) appState.logicKeys++;
+    if (badgeId && !appState.unlockedBadges.includes(badgeId)) {
+        appState.unlockedBadges.push(badgeId);
+    }
+    if (objIndex !== null) {
+        appState.completedObjectives[objIndex] = true;
+    }
+    AudioFX.success();
+    updateHud();
+}
+
+function recordSupport() {
+    appState.supportNeededCount++;
+    AudioFX.error();
+}
+
+/* ==========================================================================
+   8. بناء الرسوم المتجهة (SVG) لشخصية المحققة الرقمية وكائن القطة
+   ========================================================================== */
+function getDetectiveSVG() {
+    return `
+    <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+        <circle cx="16" cy="16" r="10" stroke="#ffffff" stroke-width="3"/>
+        <line x1="23.5" y1="23.5" x2="31" y2="31" stroke="#34d399" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="16" cy="16" r="4" fill="#38bdf8"/>
+    </svg>`;
+}
+
+function getScratchCatSVG(costume = 1) {
+    // رسم متجه مستوحى من كائن القطة مع مظهرين (costume1 و costume2)
+    const legAngle = costume === 2 ? 'transform="rotate(18 45 75)"' : '';
+    const armAngle = costume === 2 ? 'transform="rotate(-25 45 55)"' : '';
+    return `
+    <svg width="110" height="110" viewBox="0 0 110 110">
+        <!-- الذيل -->
+        <path d="M25 75 Q8 65 15 48 Q20 42 25 52 Q22 62 32 68" fill="#FF9F1C" stroke="#222" stroke-width="2.5"/>
+        <!-- الجسم -->
+        <ellipse cx="52" cy="70" rx="18" ry="20" fill="#FF9F1C" stroke="#222" stroke-width="2.5"/>
+        <ellipse cx="55" cy="72" rx="10" ry="13" fill="#FFF3E0"/>
+        <!-- الأرجل -->
+        <g ${legAngle}>
+            <rect x="40" y="84" width="9" height="16" rx="4" fill="#FF9F1C" stroke="#222" stroke-width="2.5"/>
+            <rect x="55" y="84" width="9" height="16" rx="4" fill="#FF9F1C" stroke="#222" stroke-width="2.5"/>
+        </g>
+        <!-- الأذرع -->
+        <g ${armAngle}>
+            <rect x="64" y="60" width="16" height="8" rx="4" fill="#FF9F1C" stroke="#222" stroke-width="2.5"/>
+        </g>
+        <!-- الرأس والأذنان -->
+        <polygon points="34,32 38,12 50,25" fill="#FF9F1C" stroke="#222" stroke-width="2.5"/>
+        <polygon points="74,32 70,12 58,25" fill="#FF9F1C" stroke="#222" stroke-width="2.5"/>
+        <ellipse cx="54" cy="38" rx="24" ry="19" fill="#FF9F1C" stroke="#222" stroke-width="2.5"/>
+        <!-- الوجه والعيون -->
+        <ellipse cx="62" cy="36" rx="6" ry="8" fill="#FFF" stroke="#222" stroke-width="2"/>
+        <circle cx="64" cy="36" r="3" fill="#111"/>
+        <ellipse cx="48" cy="36" rx="6" ry="8" fill="#FFF" stroke="#222" stroke-width="2"/>
+        <circle cx="50" cy="36" r="3" fill="#111"/>
+        <ellipse cx="57" cy="43" rx="3.5" ry="2.5" fill="#222"/>
+        <path d="M48 48 Q57 55 66 47" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- الشوارب -->
+        <line x1="24" y1="38" x2="36" y2="40" stroke="#222" stroke-width="2"/>
+        <line x1="24" y1="45" x2="36" y2="44" stroke="#222" stroke-width="2"/>
+        <line x1="74" y1="40" x2="86" y2="38" stroke="#222" stroke-width="2"/>
+        <line x1="74" y1="44" x2="86" y2="45" stroke="#222" stroke-width="2"/>
+    </svg>`;
+}
+
+/* ==========================================================================
+   9. توليد محتوى الشرائح الخمس عشرة (1 إلى 15) بدقة كاملة
+   ========================================================================== */
+function renderSlide() {
+    const container = document.getElementById('slide-container');
+    const meta = LESSON_DATA.slidesMeta[appState.currentSlide];
+
+    const headerHtml = `
+        <div class="slide-header">
+            <div>
+                <div style="font-size:0.95rem; color:var(--purple-main); font-weight:800;">
+                    مهندسات المنطق الرقمي – من الشرط إلى القرار
+                </div>
+                <h2 class="slide-title">${meta.title}</h2>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <span class="time-pill">⏱️ الزمن: ${meta.time}</span>
+            </div>
+        </div>
+    `;
+
+    let bodyHtml = "";
+
+    switch (appState.currentSlide) {
+        /* ------------------------------------------------------------------
+           الشريحة 1: استدعاء الذاكرة البرمجية
+           ------------------------------------------------------------------ */
+        case 0: {
+            const cards = [
+                {
+                    q: "1. ماذا نستخدم لإجراء عمليات الجمع والطرح والضرب والقسمة؟",
+                    a: "المعاملات الحسابية",
+                    desc: "تُستخدم اللبنات والمعاملات الحسابية لإجراء العمليات الحسابية مثل الجمع، والطرح، والضرب، والقسمة."
+                },
+                {
+                    q: "2. ما نتيجة المقارنة: هل العدد 8 أكبر من العدد 5؟",
+                    a: "صحيح (True)",
+                    desc: "لأن العدد 8 أكبر من 5، فتكون نتيجة التحقق الشرطي صحيحة."
+                },
+                {
+                    q: "3. ما نوع المعاملات التي نستخدمها للمقارنة بين القيم؟",
+                    a: "المعاملات الشرطية",
+                    desc: "تُستخدم معاملات المقارنة (الشرطية) في مقارنة القيم والتصرف بناءً على النتيجة."
+                }
+            ];
+
+            bodyHtml = `
+                <div class="detective-box">
+                    <div class="detective-avatar">${getDetectiveSVG()}</div>
+                    <div>
+                        <strong style="color:var(--emerald-light);">المحققة الرقمية:</strong>
+                        <span>أهلًا بكنّ يا مهندسات المستقبل! لنستعد خبراتنا السابقة أولًا. ستختار المعلمة طالبة بالعجلة، ثم تختار الطالبة إحدى البطاقات المخفية!</span>
+                    </div>
+                </div>
+
+                <h3 style="text-align:center; font-size:1.45rem; color:var(--cyan-light);">ماذا تتذكرين من رحلتك البرمجية؟</h3>
+
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:18px;">
+                    ${cards.map((c, idx) => `
+                        <div class="glass-card" style="padding:22px; display:flex; flex-direction:column; justify-content:space-between; min-height:240px;">
+                            <div>
+                                <span style="background:var(--purple-main); padding:4px 12px; border-radius:999px; font-size:0.9rem; font-weight:700;">بطاقة رقم ${idx + 1}</span>
+                                <h4 style="font-size:1.2rem; margin-top:14px; line-height:1.6;">${c.q}</h4>
+                            </div>
+
+                            ${appState.s1Revealed[idx] ? `
+                                <div style="background:rgba(16,185,129,0.2); border:1px solid var(--emerald-light); border-radius:12px; padding:12px; margin-top:14px;">
+                                    <div style="color:var(--emerald-light); font-weight:800; font-size:1.15rem;">✅ الإجابة: ${c.a}</div>
+                                    <p style="font-size:0.95rem; margin-top:4px; color:#e2e8f0;">${c.desc}</p>
+                                </div>
+                            ` : `
+                                <button class="btn btn-cyan" style="margin-top:16px; width:100%;" onclick="revealS1Card(${idx})">
+                                    🔓 كشف الإجابة بعد مشاركة الطالبة
+                                </button>
+                            `}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            break;
+        }
+
+        /* ------------------------------------------------------------------
+           الشريحة 2: تحدي استعادة الخبرات السابقة
+           ------------------------------------------------------------------ */
+        case 1: {
+            const items = [
+                { id: 'op_plus', label: '() + ()', cat: 'arith', shape: 'pill' },
+                { id: 'op_gt', label: '() > 50', cat: 'cond', shape: 'hex' },
+                { id: 'op_mul', label: '() * ()', cat: 'arith', shape: 'pill' },
+                { id: 'op_lt', label: '() < 50', cat: 'cond', shape: 'hex' },
+                { id: 'op_minus', label: '() - ()', cat: 'arith', shape: 'pill' },
+                { id: 'op_eq', label: '() = 50', cat: 'cond', shape: 'hex' },
+                { id: 'op_div', label: '() / ()', cat: 'arith', shape: 'pill' }
+            ];
+
+            const unplaced = items.filter(it => !appState.s2Placements[it.id]);
+            const arithPlaced = items.filter(it => appState.s2Placements[it.id] === 'arith');
+            const condPlaced = items.filter(it => appState.s2Placements[it.id] === 'cond');
+
+            bodyHtml = `
+                <div class="detective-box">
+                    <div class="detective-avatar">${getDetectiveSVG()}</div>
+                    <div>
+                        <strong style="color:var(--emerald-light);">تحدي استعادة الخبرات:</strong>
+                        <span>اسحبي كل لبنة إلى مجموعتها الصحيحة (أو انقري على اللبنة ثم انقري على المجموعة المناسبة).</span>
+                    </div>
+                </div>
+
+                <div class="glass-panel" style="padding:18px;">
+                    <h3 style="text-align:center; color:var(--cyan-light); margin-bottom:12px;">اكتشفي وظيفة اللبنة</h3>
+                    <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; min-height:54px; margin-bottom:18px;">
+                        ${unplaced.map(it => `
+                            <div draggable="true" ondragstart="onDragStartS2(event, '${it.id}')"
+                                 onclick="selectChipS2('${it.id}')"
+                                 id="chip-${it.id}"
+                                 class="drag-chip ${it.shape === 'pill' ? 'sb-pill' : 'sb-hex'}">
+                                ${it.label}
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px;">
+                        <div class="drop-zone" ondragover="event.preventDefault(); this.classList.add('over')"
+                             ondragleave="this.classList.remove('over')"
+                             ondrop="onDropS2(event, 'arith')"
+                             onclick="placeSelectedChipS2('arith')">
+                            <h4 style="color:var(--emerald-light); font-size:1.15rem;">➕ المعاملات الحسابية</h4>
+                            <p style="font-size:0.9rem; color:var(--text-muted);">لإجراء العمليات الحسابية (الجمع، الطرح، الضرب، القسمة)</p>
+                            <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+                                ${arithPlaced.map(it => `<span class="sb-pill">${it.label}</span>`).join('')}
+                            </div>
+                        </div>
+
+                        <div class="drop-zone" ondragover="event.preventDefault(); this.classList.add('over')"
+                             ondragleave="this.classList.remove('over')"
+                             ondrop="onDropS2(event, 'cond')"
+                             onclick="placeSelectedChipS2('cond')">
+                            <h4 style="color:var(--cyan-light); font-size:1.15rem;">⚖️ المعاملات الشرطية (المقارنة)</h4>
+                            <p style="font-size:0.9rem; color:var(--text-muted);">لمقارنة القيم (أكبر من، أصغر من، يساوي)</p>
+                            <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+                                ${condPlaced.map(it => `<span class="sb-hex">${it.label}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    <div id="s2-feedback" class="feedback-banner"></div>
+                </div>
+
+                <div class="glass-card" style="padding:16px; border-color:var(--amber-main); background:rgba(245,158,11,0.12);">
+                    <strong style="color:var(--amber-main); font-size:1.1rem;">🤔 سؤال انتقالي للتفكير والتوقع (اختاري طالبة بالعجلة):</strong>
+                    <p style="font-size:1.2rem; font-weight:700; margin-top:6px;">
+                        «تعلمنا سابقًا كيفية التحقق من شرط، ولكن ماذا لو أردنا التحقق من شرطين لاتخاذ قرار واحد؟»
+                    </p>
+                </div>
+            `;
+            break;
+        }
+
+        /* ------------------------------------------------------------------
+           الشريحة 3: المشاهدة والاكتشاف (مشغل فيديو محلي + كشف عنوان الدرس)
+           ------------------------------------------------------------------ */
+        case 2: {
+            bodyHtml = `
+                <div class="detective-box">
+                    <div class="detective-avatar">${getDetectiveSVG()}</div>
+                    <div>
+                        <strong style="color:var(--emerald-light);">شاهدي… فكّري… استنتجي:</strong>
+                        <span>شاهدي المقطع المرئي بتركيز، ثم تأملي كيف يتم التحقق من أكثر من شرط لاتخاذ قرار واحد.</span>
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1.35fr 1fr; gap:18px; align-items:start;">
+                    <div class="glass-panel" style="padding:16px;">
+                        <div style="background:#000; border-radius:12px; overflow:hidden; position:relative; aspect-ratio:16/9; display:flex; align-items:center; justify-content:center;">
+                            <video id="lesson-video-player" style="width:100%; height:100%; object-fit:contain; display:${appState.videoObjectUrl ? 'block' : 'none'};"
+                                   src="${appState.videoObjectUrl || ''}" controls></video>
+
+                            <div id="video-placeholder-box" style="display:${appState.videoObjectUrl ? 'none' : 'flex'}; flex-direction:column; align-items:center; gap:12px; padding:20px; text-align:center;">
+                                <span style="font-size:3rem;">🎬</span>
+                                <p style="color:var(--text-muted);">ارفعي مقطع الفيديو التعليمي (بصيغة MP4) من جهازكِ لعرضه للطالبات</p>
+                                <label class="btn btn-cyan" style="cursor:pointer;">
+                                    📂 اختيار ملف فيديو MP4 محلي
+                                    <input type="file" accept="video/mp4,video/*" style="display:none;" onchange="handleLocalVideoUpload(event)">
+                                </label>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; justify-content:center;">
+                            <button class="btn btn-emerald" style="padding:7px 14px;" onclick="controlVideo('play')">▶️ تشغيل</button>
+                            <button class="btn btn-amber" style="padding:7px 14px;" onclick="controlVideo('pause')">⏸️ إيقاف مؤقت</button>
+                            <button class="btn btn-cyan" style="padding:7px 14px;" onclick="controlVideo('replay')">🔄 إعادة المشاهدة</button>
+                            <button class="btn btn-ghost" style="padding:7px 14px;" onclick="controlVideo('mute')">🔊 كتم/تشغيل الصوت</button>
+                            <button class="btn btn-ghost" style="padding:7px 14px;" onclick="controlVideo('fullscreen')">🖥️ ملء الشاشة</button>
+                            <label class="btn btn-primary" style="padding:7px 14px; cursor:pointer;">
+                                📁 تغيير الفيديو
+                                <input type="file" accept="video/mp4,video/*" style="display:none;" onchange="handleLocalVideoUpload(event)">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; flex-direction:column; gap:14px;">
+                        <div class="glass-card" style="padding:16px;">
+                            <h4 style="color:var(--cyan-light); margin-bottom:8px;">💭 أسئلة تأملية بعد المشاهدة:</h4>
+                            <ul style="padding-right:20px; line-height:1.8; color:#e2e8f0;">
+                                <li>ما الشروط التي لاحظتِها في الموقف المعروض؟</li>
+                                <li>كيف ارتبط تحقق الشروط باتخاذ القرار النهائي؟</li>
+                                <li>هل يكفي شرط واحد دائمًا، أم نحتاج أحيانًا لربط شرطين معًا؟</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-panel" style="padding:18px; text-align:center;">
+                            <button class="btn btn-primary glow-animate" style="width:100%; font-size:1.1rem;" onclick="revealLessonMainTitle()">
+                                ✨ اكشفي عنوان درسنا اليوم
+                            </button>
+                            <div id="revealed-lesson-title-box" style="display:none; margin-top:14px; padding:14px; border-radius:12px; background:linear-gradient(135deg, rgba(139,92,246,0.35), rgba(16,185,129,0.35)); border:2px solid var(--emerald-light);">
+                                <div style="font-size:0.9rem; color:var(--cyan-light);">الدرس الخامس:</div>
+                                <div style="font-size:1.65rem; font-weight:800; color:#fff; margin-top:4px;">القرارات المركبة في سكراتش</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            break;
+        }
+
+        /* ------------------------------------------------------------------
+           الشريحة 4: أهداف الرحلة التعليمية (خريطة مهام رقمية)
+           ------------------------------------------------------------------ */
+        case 3: {
+            const objectives = [
+                "تميّز الطالبة بين أنواع المعاملات في سكراتش.",
+                "تفسّر وظيفة المعاملات المنطقية «و»، و«أو»، و«ليس».",
+                "تستنتج نتائج المعاملات المنطقية باستخدام جدول الحقيقة.",
+                "تحلل المقاطع البرمجية التي تتضمن قرارات مركبة.",
+                "تقارن بين لبنة انتظر () ثانية ولبنة انتظر حتى ().",
+                "توظف المعاملات المنطقية في حل المشكلات البرمجية."
+            ];
+
+            bodyHtml = `
+                <div class="detective-box">
+                    <div class="detective-avatar">${getDetectiveSVG()}</div>
+                    <div>
+                        <strong style="color:var(--emerald-light);">خريطة المهام الرقمية:</strong>
+                        <span>هذه هي محطاتنا الست اليوم؛ كل مهمة ننجزها خلال الدرس تتحول إلى إنجاز مضيء في رصيدنا!</span>
+                    </div>
+                </div>
+
+                <h3 style="text-align:center; color:var(--cyan-light); font-size:1.4rem;">ماذا سننجز اليوم؟</h3>
+
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(310px, 1fr)); gap:16px;">
+                    ${objectives.map((obj, idx) => {
+                        const done = appState.completedObjectives[idx];
+                        return `
+                        <div class="glass-card" onclick="toggleObjectiveDemo(${idx})"
+                             style="padding:18px; cursor:pointer; display:flex; align-items:center; gap:14px;
+                                    border-color:${done ? 'var(--emerald-light)' : 'rgba(139,92,246,0.4)'};
+                                    background:${done ? 'rgba(16,185,129,0.2)' : 'var(--bg-card)'};">
+                            <div style="width:44px; height:44px; border-radius:12px; background:${done ? 'var(--emerald-main)' : 'var(--purple-dark)'};
+                                        display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.2rem; flex-shrink:0;">
+                                ${done ? '🌟' : (idx + 1)}
+                            </div>
+                            <div style="font-size:1.08rem; font-weight:700; line-height:1.5;">${obj}</div>
+                        </div>`;
+                    }).join('')}
+                </div>
+            `;
+            break;
+        }
+
+        /* ------------------------------------------------------------------
+           الشريحة 5: عائلات المعاملات (بطاقات تفاعلية مطابقة لصفحة 172)
+           ------------------------------------------------------------------ */
+        case 4: {
+            bodyHtml = `
+                <div class="detective-box">
+                    <div class="detective-avatar">${getDetectiveSVG()}</div>
+                    <div>
+                        <strong style="color:var(--emerald-light);">دليل المعاملات في سكراتش:</strong>
+                        <span>اضغطي على كل بطاقة لاستكشاف عائلات المعاملات الثلاث كما وردت في كتاب المهارات الرقمية (صفحة 172).</span>
+                    </div>
+                </div>
+
+                <h3 style="text-align:center; color:var(--cyan-light);">ثلاث عائلات… وظائف مختلفة</h3>
+
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:18px;">
+                    <!-- البطاقة 1 -->
+                    <div class="glass-card" style="padding:20px; cursor:pointer;" onclick="toggleFamilyCard(1)">
+                        <h4 style="color:var(--emerald-light); font-size:1.25rem; margin-bottom:10px;">1️⃣ المعاملات الحسابية</h4>
+                        <div id="fam-body-1" style="display:flex; flex-direction:column; gap:10px;">
+                            <p style="line-height:1.6;">تُستخدم اللبنات والمعاملات الحسابية لإجراء العمليات الحسابية مثل الجمع، والطرح، والضرب، والقسمة.</p>
+                            <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:8px;">
+                                <span class="sb-pill"><span class="sb-slot-oval"></span> + <span class="sb-slot-oval"></span></span>
+                                <span class="sb-pill"><span class="sb-slot-oval"></span> - <span class="sb-slot-oval"></span></span>
+                                <span class="sb-pill"><span class="sb-slot-oval"></span> * <span class="sb-slot-oval"></span></span>
+                                <span class="sb-pill"><span class="sb-slot-oval"></span> / <span class="sb-slot-oval"></span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- البطاقة 2 -->
+                    <div class="glass-card" style="padding:20px; cursor:pointer;" onclick="toggleFamilyCard(2)">
+                        <h4 style="color:var(--cyan-light); font-size:1.25rem; margin-bottom:10px;">2️⃣ المعاملات الشرطية</h4>
+                        <div id="fam-body-2" style="display:flex; flex-direction:column; gap:10px;">
+                            <p style="line-height:1.6;">تُستخدم معاملات المقارنة في مقارنة القيم والتصرف بناءً على النتيجة. يمكن أن تكون نتيجة التحقق الشرطي صحيحة أو خطأ.</p>
+                            <div style="display:flex; flex-direction:column; align-items:center; gap:8px; margin-top:8px;">
+                                <span class="sb-hex"><span class="sb-slot-oval"></span> &lt; <span class="sb-slot-oval">50</span></span>
+                                <span class="sb-hex"><span class="sb-slot-oval"></span> &gt; <span class="sb-slot-oval">50</span></span>
+                                <span class="sb-hex"><span class="sb-slot-oval"></span> = <span class="sb-slot-oval">50</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- البطاقة 3 -->
+                    <div class="glass-card glow-animate" style="padding:20px; cursor:pointer; border-color:var(--emerald-light);" onclick="toggleFamilyCard(3)">
+                        <h4 style="color:#f472b6; font-size:1.25rem; margin-bottom:10px;">3️⃣ المعاملات المنطقية (جديدنا اليوم)</h4>
+                        <div id="fam-body-3" style="display:flex; flex-direction:column; gap:10px;">
+                            <p style="line-height:1.6;">تسمح لبنات المعاملات المنطقية بإجراءات مختلفة عن طريق التحكم في تغيير التدفق وذلك اعتمادًا على الشرط إذا كان صحيحًا أو خطأ.</p>
+                            <div style="display:flex; flex-direction:column; align-items:center; gap:8px; margin-top:8px;">
+                                <span class="sb-hex"><span class="sb-slot-hex"></span> و <span class="sb-slot-hex"></span></span>
+                                <span class="sb-hex"><span class="sb-slot-hex"></span> أو <span class="sb-slot-hex"></span></span>
+                                <span class="sb-hex">ليس <span class="sb-slot-hex"></span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- سؤال تكويني -->
+                <div class="glass-panel" style="padding:16px;">
+                    <h4 style="color:var(--amber-main); margin-bottom:10px;">❓ سؤال تكويني: أي نوع من المعاملات يساعدنا على التحقق من الشروط لإنشاء القرارات المركبة؟</h4>
+                    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                        <button class="btn btn-ghost" onclick="answerS5('arith')">المعاملات الحسابية</button>
+                        <button class="btn btn-ghost" onclick="answerS5('cond')">المعاملات الشرطية</button>
+                        <button class="btn btn-ghost" onclick="answerS5('logic')">المعاملات المنطقية</button>
+                    </div>
+                    <div id="s5-feedback" class="feedback-banner"></div>
+                </div>
+            `;
+            break;
+        }
+
+        /* ------------------------------------------------------------------
+           الشريحة 6: المعامل المنطقي «و» (AND) - صفحة 173
+           ------------------------------------------------------------------ */
+        case 5: {
+            const bothTrue = appState.s6CondA && appState.s6CondB;
+            bodyHtml = `
+                <div class="detective-box">
+                    <div class="detective-avatar">${getDetectiveSVG()}</div>
+                    <div>
+                        <strong style="color:var(--emerald-light);">البوابة المزدوجة – تحقق الشرطين:</strong>
+                        <span>جرّبي تغيير حالة مفتاح السهم العلوي (A) ومفتاح المسافة (B)، ولاحظي متى تفتح البوابة وتستدير القطة!</span>
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:center;">
+                    <!-- بوابة AND التفاعلية -->
+                    <div class="glass-panel" style="padding:18px; display:flex; flex-direction:column; gap:14px;">
+                        <div style="text-align:center;">
+                            <span class="sb-hex" style="font-size:1.15rem;">
+                                <span class="sb-slot-hex">${appState.s6CondA ? 'صحيح' : 'خطأ'}</span>
+                                و
+                                <span class="sb-slot-hex">${appState.s6CondB ? 'صحيح' : 'خطأ'}</span>
+                            </span>
+                        </div>
+
+                        <div class="logic-gate-visual">
+                            <div style="display:flex; flex-direction:column; gap:12px;">
+                                <button class="btn ${appState.s6CondA ? 'btn-emerald' : 'btn-rose'}" onclick="toggleS6('A')">
+                                    الشرط A (مفتاح السهم العلوي): ${appState.s6CondA ? 'صحيح ✅' : 'خطأ ❌'}
+                                </button>
+                                <button class="btn ${appState.s6CondB ? 'btn-emerald' : 'btn-rose'}" onclick="toggleS6('B')">
+                                    الشرط B (مفتاح المسافة): ${appState.s6CondB ? 'صحيح ✅' : 'خطأ ❌'}
+                                </button>
+                            </div>
+
+                            <div class="portal-door ${bothTrue ? 'open' : ''}">
+                                <span style="font-size:2.2rem;">${bothTrue ? '🔓' : '🔒'}</span>
+                                <span>${bothTrue ? 'البوابة مفتوحة!' : 'البوابة مغلقة'}</span>
+                            </div>
+                        </div>
+
+                        <div style="background:rgba(16,185,129,0.16); border:1px solid var(--emerald-light); border-radius:10px; padding:12px;">
+                            <strong style="color:var(--emerald-light);">📌 القاعدة المستنتجة:</strong>
+                            <p style="margin-top:4px;">ترجع لبنة <strong>«و»</strong> نتيجة صحيحة عندما يكون <strong>كلا الشرطين صحيحين</strong>، فإذا كان هناك شرط خطأ فإن اللبنة ترجع خطأ.</p>
+                        </div>
+                    </div>
+
+                    <!-- محاكاة المقطع البرمجي الوارد في الكتاب -->
+                    <div class="glass-panel" style="padding:18px; display:flex; flex-direction:column; gap:12px;">
+                        <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap; justify-content:center;">
+                            <div class="scratch-stack">
+                                <div class="sb-hat">عند نقر 🚩</div>
+                                <div class="sb-c-block">
+                                    <div class="sb-c-header">كرر باستمرار</div>
+                                    <div class="sb-c-body">
+                                        <div class="sb-c-block">
+                                            <div class="sb-c-header">
+                                                إذا
+                                                <span class="sb-hex" style="font-size:0.82rem; padding:4px 12px;">
+                                                    <span class="sb-hex sensing" style="font-size:0.78rem; padding:3px 10px;">مفتاح السهم العلوي مضغوط؟</span>
+                                                    و
+                                                    <span class="sb-hex sensing" style="font-size:0.78rem; padding:3px 10px;">مفتاح المسافة مضغوط؟</span>
+                                                </span>
+                                            </div>
+                                            <div class="sb-c-body">
+                                                <div class="sb-cmd motion">استدر ↻ 20 درجة</div>
+                                            </div>
+                                            <div class="sb-c-mid">وإلا</div>
+                                            <div class="sb-c-body">
+                                                <div class="sb-cmd looks">غيّر مؤثر اللون بمقدار 25</div>
+                                            </div>
+                                            <div class="sb-c-footer"></div>
+                                        </div>
+                                    </div>
+                                    <div class="sb-c-footer"></div>
+                                </div>
+                            </div>
+
+                            <div class="scratch-stage-box" style="width:180px; height:180px;">
+                                <div style="transform:rotate(${bothTrue ? 45 : 0}deg); filter:hue-rotate(${bothTrue ? 0 : 140}deg); transition:all 0.4s;">
+                                    ${getScratchCatSVG(1)}
+                                </div>
+                                <div style="position:absolute; bottom:6px; right:8px; left:8px; background:rgba(15,23,42,0.85); color:#fff; font-size:0.8rem; padding:4px; border-radius:6px; text-align:center;">
+                                    ${bothTrue ? 'القطة تستدير 20 درجة!' : 'يتغير تأثير لون القطة'}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            break;
+        }
+
+        /* ------------------------------------------------------------------
+           الشريحة 7: المعامل المنطقي «أو» (OR) - صفحة 174
+           ------------------------------------------------------------------ */
+        case 6: {
+            const atLeastOne = appState.s7CondA || appState.s7CondB;
+            bodyHtml = `
+                <div class="detective-box">
+                    <div class="detective-avatar">${getDetectiveSVG()}</div>
+                    <div>
+                        <strong style="color:var(--emerald-light);">بوابة المسارات البديلة:</strong>
+                        <span>جرّبي الحالات المختلفة لشرطي مفتاح السهم العلوي ومفتاح المسافة، ولاحظي متى تفتح البوابة!</span>
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:center;">
+                    <div class="glass-panel" style="padding:18px; display:flex; flex-direction:column; gap:14px;">
+                        <div style="text-align:center;">
+                            <span class="sb-hex" style="font-size:1.15rem;">
+                                <span class="sb-slot-hex">${appState.s7CondA ? 'صحيح' : 'خطأ'}</span>
+                                أو
+                                <span class="sb-slot-hex">${appState.s7CondB ? 'صحيح' : 'خطأ'}</span>
+                            </span>
+                        </div>
+
+                        <div class="logic-gate-visual">
+                            <div style="display:flex; flex-direction:column; gap:12px;">
+                                <button class="btn ${appState.s7CondA ? 'btn-emerald' : 'btn-rose'}" onclick="toggleS7('A')">
+                                    الشرط A (السهم العلوي): ${appState.s7CondA ? 'صحيح ✅' : 'خطأ ❌'}
+                                </button>
+                                <button class="btn ${appState.s7CondB ? 'btn-emerald' : 'btn-rose'}" onclick="toggleS7('B')">
+                                    الشرط B (المسافة): ${appState.s7CondB ? 'صحيح ✅' : 'خطأ ❌'}
+                                </button>
+                            </div>
+
+                            <div class="portal-door ${atLeastOne ? 'open' : ''}">
+                                <span style="font-size:2.2rem;">${atLeastOne ? '🔓' : '🔒'}</span>
+                                <span>${atLeastOne ? 'البوابة مفتوحة!' : 'البوابة مغلقة'}</span>
+                            </div>
+                        </div>
+
+                        <div class="glass-card" style="padding:12px; border-color:var(--amber-main);">
+                            <strong style="color:var(--amber-main);">❓ سؤال للتفكير:</strong>
+                            <p style="margin:4px 0 8px;">«إذا ضغطنا على مفتاح المسافة فقط، فهل تستدير القطة؟ ولماذا؟»</p>
+                            <button class="btn btn-cyan" style="font-size:0.9rem; padding:6px 12px;" onclick="document.getElementById('s7-ans').style.display='block'; recordSuccess(10, false, null, 1);">
+                                إظهار التفسير العلمي
+                            </button>
+                            <div id="s7-ans" style="display:none; margin-top:8px; color:var(--emerald-light); font-weight:700;">
+                                ✅ نعم تستدير القطة؛ لأن لبنة «أو» ترجع نتيجة صحيحة إذا كان شرط واحد على الأقل صحيحًا.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel" style="padding:18px; display:flex; flex-direction:column; gap:12px;">
+                        <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap; justify-content:center;">
+                            <div class="scratch-stack">
+                                <div class="sb-hat">عند نقر 🚩</div>
+                                <div class="sb-c-block">
+                                    <div class="sb-c-header">كرر باستمرار</div>
+                                    <div class="sb-c-body">
+                                        <div class="sb-c-block">
+                                            <div class="sb-c-header">
+                                                إذا
+                                                <span class="sb-hex" style="font-size:0.82rem; padding:4px 12px;">
+                                                    <span class="sb-hex sensing" style="font-size:0.78rem; padding:3px 10px;">مفتاح السهم العلوي مضغوط؟</span>
+                                                    أو
+                                                    <span class="sb-hex sensing" style="font-size:0.78rem; padding:3px 10px;">مفتاح المسافة مضغوط؟</span>
+                                                </span>
+                                            </div>
+                                            <div class="sb-c-body">
+                                                <div class="sb-cmd motion">استدر ↻ 20 درجة</div>
+                                            </div>
+                                            <div class="sb-c-mid">وإلا</div>
+                                            <div class="sb-c-body">
+                                                <div class="sb-cmd looks">غيّر مؤثر اللون بمقدار 25</div>
+                                            </div>
+                                            <div class="sb-c-footer"></div>
+                                        </div>
+                                    </div>
+                                    <div class="sb-c-footer"></div>
+                                </div>
+                            </div>
+
+                            <div class="scratch-stage-box" style="width:180px; height:180px;">
+                                <div style="transform:rotate(${atLeastOne ? 45 : 0}deg); filter:hue-rotate(${atLeastOne ? 0 : 140}deg); transition:all 0.4s;">
+                                    ${getScratchCatSVG(1)}
+                                </div>
+                                <div style="position:absolute; bottom:6px; right:8px; left:8px; background:rgba(15,23,42,0.85); color:#fff; font-size:0.8rem; padding:4px; border-radius:6px; text-align:center;">
+                                    ${atLeastOne ? 'تستدير القطة (تحقق أحد الشرطين)' : 'يتغير اللون (كلاهما خطأ)'}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            break;
+        }
+
+        /* ------------------------------------------------------------------
+           الشريحة 8: المعامل المنطقي «ليس» (NOT) - صفحة 175
+           ------------------------------------------------------------------ */
+        case 7: {
+            const notResult = !appState.s8CondA;
+            bodyHtml = `
+                <div class="detective-box">
+                    <div class="detective-avatar">${getDetectiveSVG()}</div>
+                    <div>
+                        <strong style="color:var(--emerald-light);">آلة عكس الحقيقة:</strong>
+                        <span>تتحقق لبنة <strong>«ليس»</strong> من الشرط بداخلها؛ فإذا كان خطأً فإنها ترجع صحيحًا، وإذا كان صحيحًا فإنها ترجع خطأً.</span>
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:center;">
+                    <div class="glass-panel" style="padding:18px; display:flex; flex-direction:column; gap:14px;">
+                        <div style="text-align:center;">
+                            <span class="sb-hex" style="font-size:1.15rem;">
+                                ليس
+                                <span class="sb-slot-hex">${appState.s8CondA ? 'صحيح' : 'خطأ'}</span>
+                            </span>
+                        </div>
+
+                        <div class="logic-gate-visual">
+                            <button class="btn ${appState.s8CondA ? 'btn-emerald' : 'btn-rose'}" onclick="toggleS8()">
+                                حالة مفتاح السهم العلوي: ${appState.s8CondA ? 'مضغوط (صحيح) ✅' : 'غير مضغوط (خطأ) ❌'}
+                            </button>
+
+                            <div style="font-size:1.8rem;">⬅️</div>
+
+                            <div class="portal-door ${notResult ? 'open' : ''}">
+                                <span style="font-size:1.8rem;">🔄</span>
+                                <span>النتيجة بعد العكس:<br><strong>${notResult ? 'صحيح (True)' : 'خطأ (False)'}</strong></span>
+                            </div>
+                        </div>
+
+                        <div class="glass-card" style="padding:12px; border-color:var(--amber-main);">
+                            <strong style="color:var(--amber-main);">❓ سؤال للتفسير:</strong>
+                            <p style="margin:4px 0 8px;">«لماذا يتوقف دوران القطة عند الضغط على مفتاح السهم العلوي؟»</p>
+                            <button class="btn btn-cyan" style="font-size:0.9rem; padding:6px 12px;" onclick="document.getElementById('s8-ans').style.display='block'; recordSuccess(10, true, null, 1);">
+                                إظهار الإجابة التفسيرية
+                            </button>
+                            <div id="s8-ans" style="display:none; margin-top:8px; color:var(--emerald-light); font-weight:700;">
+                                ✅ لأن الضغط على المفتاح يجعل الشرط (صحيحًا)، فتقوم لبنة «ليس» بعكسه إلى (خطأ)، فينتقل التنفيذ إلى قسم «وإلا» لتغيير اللون بدل الدوران.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel" style="padding:18px; display:flex; flex-direction:column; gap:12px;">
+                        <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap; justify-content:center;">
+                            <div class="scratch-stack">
+                                <div class="sb-hat">عند نقر 🚩</div>
+                                <div class="sb-c-block">
+                                    <div class="sb-c-header">كرر باستمرار</div>
+                                    <div class="sb-c-body">
+                                        <div class="sb-c-block">
+                                            <div class="sb-c-header">
+                                                إذا
+                                                <span class="sb-hex" style="font-size:0.85rem; padding:4px 12px;">
+                                                    ليس
+                                                    <span class="sb-hex sensing" style="font-size:0.8rem; padding:3px 10px;">مفتاح السهم العلوي مضغوط؟</span>
+                                                </span>
+                                            </div>
+                                            <div class="sb-c-body">
+                                                <div class="sb-cmd motion">استدر ↻ 20 درجة</div>
+                                            </div>
+                                            <div class="sb-c-mid">وإلا</div>
+                                            <div class="sb-c-body">
+                                                <div class="sb-cmd looks">غيّر مؤثر اللون بمقدار 25</div>
+                                            </div>
+                                            <div class="sb-c-footer"></div>
+                                        </div>
+                                    </div>
+                                    <div class="sb-c-footer"></div>
+                                </div>
+                            </div>
+
+                            <div class="scratch-stage-box" style="width:180px; height:180px;">
+                                <div style="transform:rotate(${notResult ? 45 : 0}deg); filter:hue-rotate(${notResult ? 0 : 140}deg); transition:all 0.4s;">
+                                    ${getScratchCatSVG(1)}
+                                </div>
+                                <div style="position:absolute; bottom:6px; right:8px; left:8px; background:rgba(15,23,42,0.85); color:#fff; font-size:0.8rem; padding:4px; border-radius:6px; text-align:center;">
+                                    ${notResult ? 'تستدير القطة (المفتاح غير مضغوط)' : 'يتغير اللون (المفتاح مضغوط)'}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            break;
+        }
+
+        /* ------------------------------------------------------------------
+           الشريحة 9: مختبر جدول الحقيقة - صفحة 173
+           ------------------------------------------------------------------ */
+        case 8: {
+            const rows = [
+                { a: false, b: false },
+                { a: false, b: true },
+                { a: true, b: false },
+                { a: true, b: true }
+            ];
+
+            bodyHtml = `
+                <div class="detective-box">
+                    <div class="detective-avatar">${getDetectiveSVG()}</div>
+                    <div>
+                        <strong style="color:var(--emerald-light);">اكتشفي شفرة المنطق:</strong>
+                        <span>انقري على خلايا الجدول الفارغة لتحديد النتيجة (صحيح أو خطأ) لكل صف، ثم تحققي من إجاباتكِ!</span>
+                    </div>
+                </div>
+
+                <div class="glass-panel" style="padding:16px; overflow-x:auto;">
+                    <table class="truth-table">
+                        <thead>
+                            <tr>
+                                <th>الشرط A</th>
+                                <th>الشرط B</th>
+                                <th><span class="sb-hex" style="font-size:0.9rem;">A و B</span></th>
+                                <th><span class="sb-hex" style="font-size:0.9rem;">A أو B</span></th>
+                                <th><span class="sb-hex" style="font-size:0.9rem;">ليس A</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${rows.map((r, rIdx) => `
+                                <tr>
+                                    <td style="font-weight:800; color:${r.a ? 'var(--emerald-light)' : '#fda4af'};">${r.a ? 'صحيح' : 'خطأ'}</td>
+                                    <td style="font-weight:800; color:${r.b ? 'var(--emerald-light)' : '#fda4af'};">${r.b ? 'صحيح' : 'خطأ'}</td>
+                                    ${[0, 1, 2].map(cIdx => {
+                                        const val = appState.s9Table[rIdx][cIdx];
+                                        const cls = val === true ? 'val-true' : (val === false ? 'val-false' : '');
+                                        const label = val === true ? 'صحيح' : (val === false ? 'خطأ' : 'اختر...');
+                                        return `<td><button class="tt-toggle-btn ${cls}" onclick="cycleTruthCell(${rIdx}, ${cIdx})">${label}</button></td>`;
+                                    }).join('')}
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+
+                    <div style="display:flex; gap:12px; margin-top:14px; flex-wrap:wrap; justify-content:center;">
+                        <button class="btn btn-emerald" onclick="checkTruthTable()">✔️ التحقق من الإجابات</button>
+                        <button class="btn btn-amber" onclick="solveTruthTableTeacher()">👩‍🏫 إظهار الحل الكامل (للمعلمة)</button>
+                    </div>
+                    <div id="s9-feedback" class="feedback-banner"></div>
+                </div>
+
+                <div class="glass-card" style="padding:14px; border-color:var(--cyan-light);">
+                    <strong style="color:var(--cyan-light);">🧠 سؤال استنتاجي:</strong>
+                    <span>«في أي الحالات تتشابه نتائج المعاملين (و) و(أو)؟»</span>
+                    <button class="btn btn-ghost" style="padding:4px 12px; font-size:0.9rem; margin-right:10px;" onclick="document.getElementById('s9-deduct').style.display='inline'">كشف الإجابة</button>
+                    <span id="s9-deduct" style="display:none; color:var(--emerald-light); font-weight:800;">
+                        عندما يكون الشرطان صحيحين معًا (صحيح) أو خطأ معًا (خطأ).
+                    </span>
+                </div>
+            `;
+            break;
+        }
+
+        /* ------------------------------------------------------------------
+           الشريحة 10: مختبر سكراتش التفاعلي (تنبئي… اختبري… فسّري)
+           ------------------------------------------------------------------ */
+        case 9: {
+            bodyHtml = `
+                <div class="detective-box">
+                    <div class="detective-avatar">${getDetectiveSVG()}</div>
+                    <div>
+                        <strong style="color:var(--emerald-light);">تنبئي… اختبري… فسّري:</strong>
+                        <span>اختاري المعامل المنطقي، ثم شغّلي العلم الأخضر وجرّبي الضغط على مفاتيح السهم العلوي والمسافة (من الشاشة أو لوحة المفاتيح)!</span>
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1.2fr 1fr; gap:18px;">
+                    <!-- منطقة البرمجة -->
+                    <div class="glass-panel" style="padding:16px; display:flex; flex-direction:column; gap:12px;">
+                        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                            <span style="font-weight:700;">اختاري المعامل المنطقي:</span>
+                            <button class="btn ${appState.s10Op === 'AND' ? 'btn-emerald' : 'btn-ghost'}" style="padding:6px 14px;" onclick="setS10Op('AND')">و (AND)</button>
+                            <button class="btn ${appState.s10Op === 'OR' ? 'btn-emerald' : 'btn-ghost'}" style="padding:6px 14px;" onclick="setS10Op('OR')">أو (OR)</button>
+                            <button class="btn ${appState.s10Op === 'NOT' ? 'btn-emerald' : 'btn-ghost'}" style="padding:6px 14px;" onclick="setS10Op('NOT')">ليس (NOT)</button>
+                        </div>
+
+                        <div class="scratch-stack">
+                            <div class="sb-hat">عند نقر 🚩</div>
+                            <div class="sb-c-block">
+                                <div class="sb-c-header">كرر باستمرار</div>
+                                <div class="sb-c-body">
+                                    <div class="sb-c-block">
+                                        <div class="sb-c-header">
+                                            إذا
+                                            ${appState.s10Op === 'NOT' ? `
+                                                <span class="sb-hex" style="font-size:0.85rem;">
+                                                    ليس <span class="sb-hex sensing" style="font-size:0.8rem;">مفتاح السهم العلوي مضغوط؟</span>
+                                                </span>
+                                            ` : `
+                                                <span class="sb-hex" style="font-size:0.82rem;">
+                                                    <span class="sb-hex sensing" style="font-size:0.78rem;">مفتاح السهم العلوي مضغوط؟</span>
+                                                    ${appState.s10Op === 'AND' ? 'و' : 'أو'}
+                                                    <span class="sb-hex sensing" style="font-size:0.78rem;">مفتاح المسافة مضغوط؟</span>
+                                                </span>
+                                            `}
+                                        </div>
+                                        <div class="sb-c-body">
+                                            <div class="sb-cmd motion">استدر ↻ 20 درجة</div>
+                                        </div>
+                                        <div class="sb-c-mid">وإلا</div>
+                                        <div class="sb-c-body">
+                                            <div class="sb-cmd looks">غيّر مؤثر اللون بمقدار 25</div>
+                                        </div>
+                                        <div class="sb-c-footer"></div>
+                                    </div>
+                                </div>
+                                <div class="sb-c-footer"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- منصة سكراتش وأزرار التحكم -->
+                    <div class="glass-panel" style="padding:16px; display:flex; flex-direction:column; gap:12px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <div style="display:flex; gap:8px;">
+                                <button class="btn btn-emerald" style="padding:6px 14px;" onclick="startS10Simulation()">🚩 تشغيل</button>
+                                <button class="btn btn-rose" style="padding:6px 14px;" onclick="stopS10Simulation()">🛑 إيقاف</button>
+                            </div>
+                            <span style="font-weight:700; color:${appState.s10Running ? 'var(--emerald-light)' : 'var(--text-muted)'};">
+                                ${appState.s10Running ? '● قيد التشغيل' : '○ متوقف'}
+                            </span>
+                        </div>
+
+                        <div class="scratch-stage-box">
+                            <div id="s10-cat-sprite" class="cat-sprite-wrapper"
+                                 style="transform:rotate(${appState.s10Rotation}deg); filter:hue-rotate(${appState.s10ColorHue}deg);">
+                                ${getScratchCatSVG(1)}
+                            </div>
+                        </div>
+
+                        <!-- مفاتيح افتراضية -->
+                        <div style="display:flex; gap:10px; justify-content:center;">
+                            <button class="btn ${appState.s10KeyUp ? 'btn-cyan' : 'btn-ghost'}"
+                                    onmousedown="setS10Key('up', true)" onmouseup="setS10Key('up', false)"
+                                    ontouchstart="setS10Key('up', true)" ontouchend="setS10Key('up', false)"
+                                    onclick="toggleS10KeyClick('up')">
+                                ⬆️ السهم العلوي (${appState.s10KeyUp ? 'مضغوط' : 'اضغطي'})
+                            </button>
+                            <button class="btn ${appState.s10KeySpace ? 'btn-cyan' : 'btn-ghost'}"
+                                    onmousedown="setS10Key('space', true)" onmouseup="setS10Key('space', false)"
+                                    ontouchstart="setS10Key('space', true)" ontouchend="setS10Key('space', false)"
+                                    onclick="toggleS10KeyClick('space')">
+                                ␣ مفتاح المسافة (${appState.s10KeySpace ? 'مضغوط' : 'اضغطي'})
+                            </button>
+                        </div>
+
+                        <div class="glass-card" style="padding:10px; font-size:0.92rem;">
+                            <strong style="color:var(--amber-main);">أسئلة التفكير الناقد:</strong>
+                            <div>• ماذا سيحدث إذا استبدلنا المعامل «و» بالمعامل «أو»؟</div>
+                            <div>• هل ستختلف النتيجة عند الضغط على مفتاح واحد فقط؟</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            break;
+        }
+
+        /* ------------------------------------------------------------------
+           الشريحة 11: لبنة انتظر () ثانية - صفحة 175
+           ------------------------------------------------------------------ */
+        case 10: {
+            bodyHtml = `
+                <div class="detective-box">
+                    <div class="detective-avatar">${getDetectiveSVG()}</div>
+                    <div>
+                        <strong style="color:var(--emerald-light);">الانتظار المرتبط بالزمن:</strong>
+                        <span>في لبنة <strong>انتظر () ثانية</strong>، تنتظر اللبنة عددًا محددًا من الثواني ثم تستمر إلى اللبنة التالية.</span>
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:center;">
+                    <div class="glass-panel" style="padding:18px; display:flex; flex-direction:column; gap:14px;">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <label style="font-weight:700;">حددي مدة الانتظار (بالثواني):</label>
+                            <input type="number" id="s11-sec-input" class="input-dark" style="width:90px;" min="1" max="10"
+                                   value="${appState.s11WaitSec}" onchange="appState.s11WaitSec = Math.max(1, Number(this.value)); renderSlide();">
+                        </div>
+
+                        <div class="scratch-stack">
+                            <div class="sb-hat">عند نقر 🚩</div>
+                            <div class="sb-cmd control" style="margin-top:-2px;">
+                                انتظر <span class="sb-slot-oval">${appState.s11WaitSec}</span> ثانية
+                            </div>
+                            <div class="sb-cmd motion" style="margin-top:-2px;">
+                                تحرك <span class="sb-slot-oval">30</span> خطوة
+                            </div>
+                        </div>
+
+                        <button class="btn btn-emerald" id="s11-run-btn" onclick="runS11WaitDemo()">
+                            ▶️ تجربة المقطع البرمجي
+                        </button>
+                    </div>
+
+                    <div class="glass-panel" style="padding:18px; display:flex; flex-direction:column; gap:12px;">
+                        <div style="text-align:center; font-size:1.3rem; font-weight:800; color:var(--amber-main);" id="s11-countdown-label">
+                            جاهز للتشغيل
+                        </div>
+                        <div class="scratch-stage-box" style="height:170px;">
+                            <div id="s11-cat" style="transition:transform 0.5s ease;">
+                                ${getScratchCatSVG(1)}
+                            </div>
+                        </div>
+                        <div class="glass-card" style="padding:12px;">
+                            <strong style="color:var(--cyan-light);">❓ سؤال:</strong>
+                            <span>«إذا أردنا تأخير تنفيذ التعليمة التالية لمدة ثلاث ثوانٍ، فما اللبنة المناسبة؟»</span>
+                            <div style="color:var(--emerald-light); font-weight:700; margin-top:4px;">
+                                الإجابة: لبنة انتظر (3) ثانية.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            break;
+        }
+
+        /* ------------------------------------------------------------------
+           الشريحة 12: لبنة انتظر حتى () - صفحة 176
+           ------------------------------------------------------------------ */
+        case 11: {
+            bodyHtml = `
+                <div class="detective-box">
+                    <div class="detective-avatar">${getDetectiveSVG()}</div>
+                    <div>
+                        <strong style="color:var(--emerald-light);">الانتظار المرتبط بتحقق الشرط (مثال صفحة 176):</strong>
+                        <span>حركي مؤشر الفأرة فوق القطة في المنصة لتلامسها، ولاحظي كيف يتغير مظهرها وتتحرك 30 خطوة!</span>
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start;">
+                    <div class="glass-panel" style="padding:16px; display:flex; flex-direction:column; gap:12px;">
+                        <div class="scratch-stack">
+                            <div class="sb-hat">عند نقر 🚩</div>
+                            <div class="sb-c-block">
+                                <div class="sb-c-header">كرر باستمرار</div>
+                                <div class="sb-c-body">
+                                    <div class="sb-cmd control">
+                                        انتظر حتى
+                                        <span class="sb-hex sensing" style="font-size:0.82rem;">ملامس لـ مؤشر الفأرة؟</span>
+                                    </div>
+                                    <div class="sb-cmd looks">
+                                        غيّر المظهر إلى <span class="sb-slot-oval">costume2</span>
+                                    </div>
+                                    <div class="sb-cmd motion">
+                                        تحرك <span class="sb-slot-oval">30</span> خطوة
+                                    </div>
+                                </div>
+                                <div class="sb-c-footer"></div>
+                            </div>
+                        </div>
+
+                        <div class="scratch-stage-box" style="height:160px;">
+                            <div id="s12-cat" onmouseenter="triggerS12Touch()" onclick="triggerS12Touch()"
+                                 style="cursor:pointer; transition:transform 0.4s ease; transform:translateX(${appState.s12MouseTouched ? '-45px' : '25px'});">
+                                ${getScratchCatSVG(appState.s12MouseTouched ? 2 : 1)}
+                            </div>
+                            <div style="position:absolute; bottom:6px; right:8px; left:8px; background:rgba(15,23,42,0.85); color:#fff; font-size:0.85rem; padding:4px; border-radius:6px; text-align:center;">
+                                ${appState.s12MouseTouched ? '✅ لامس مؤشر الفأرة القطة: تغير المظهر إلى costume2 وتحركت 30 خطوة!' : '🖱️ مرري مؤشر الفأرة (أو انقري) على القطة لتحقيق الشرط'}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; flex-direction:column; gap:12px;">
+                        <div class="glass-panel" style="padding:16px;">
+                            <h4 style="color:var(--cyan-light); margin-bottom:10px;">⚖️ مقارنة بين لبنتي الانتظار (صفحة 176):</h4>
+                            <table class="truth-table" style="font-size:0.95rem;">
+                                <tr>
+                                    <th>وجه المقارنة</th>
+                                    <th>انتظر () ثانية</th>
+                                    <th>انتظر حتى ()</th>
+                                </tr>
+                                <tr>
+                                    <td><strong>الاعتماد</strong></td>
+                                    <td>يعتمد على قيمة زمنية محددة</td>
+                                    <td>يعتمد على تحقق شرط محدد</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>شكل المدخل</strong></td>
+                                    <td>بيضاوي (لأن المدخل عبارة عن قيم)</td>
+                                    <td>مضلع سداسي (لأن المدخل يكون شرطًا فقط)</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="glass-card" style="padding:14px; border-color:var(--amber-main);">
+                            <strong style="color:var(--amber-main);">🤔 سؤال للتفكير:</strong>
+                            <p style="margin:6px 0;">«إذا مر وقت طويل دون أن يلامس مؤشر الفأرة القطة، فهل تتحرك؟ ولماذا؟»</p>
+                            <button class="btn btn-cyan" style="padding:5px 12px; font-size:0.9rem;" onclick="document.getElementById('s12-ans').style.display='block'; recordSuccess(10, true, null, 4);">
+                                كشف الإجابة
+                            </button>
+                            <div id="s12-ans" style="display:none; margin-top:6px; color:var(--emerald-light); font-weight:700;">
+                                ✅ لا تتحرك؛ لأن لبنة «انتظر حتى ()» توقف المقطع البرمجي مؤقتًا ولا تنتقل للتعليمات التالية إلا عند تحقق الشرط.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            break;
+        }
+
+        /* ------------------------------------------------------------------
+           الشريحة 13: تحديات مهندسات المنطق (التعلم المتمايز - 3 مسارات)
+           ------------------------------------------------------------------ */
+        case 12: {
+            bodyHtml = `
+                <div class="detective-box">
+                    <div class="detective-avatar">${getDetectiveSVG()}</div>
+                    <div>
+                        <strong style="color:var(--emerald-light);">ثلاثة مسارات نحو الإتقان:</strong>
+                        <span>تختار المعلمة المسار المناسب للمهمة، ولكل مسار تحدٍّ برمجي وتلميحات ذكية!</span>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+                    <button class="btn ${appState.s13Track === 'explorer' ? 'btn-cyan' : 'btn-ghost'}" onclick="appState.s13Track='explorer'; renderSlide();">
+                        🧭 مسار المستكشفة
+                    </button>
+                    <button class="btn ${appState.s13Track === 'analyst' ? 'btn-purple btn-primary' : 'btn-ghost'}" onclick="appState.s13Track='analyst'; renderSlide();">
+                        🔍 مسار المحللة
+                    </button>
+                    <button class="btn ${appState.s13Track === 'engineer' ? 'btn-emerald' : 'btn-ghost'}" onclick="appState.s13Track='engineer'; renderSlide();">
+                        ⚙️ مسار المهندسة
+                    </button>
+                </div>
+
+                <div class="glass-panel" style="padding:20px;">
+                    ${appState.s13Track === 'explorer' ? `
+                        <h3 style="color:var(--cyan-light); margin-bottom:12px;">🧭 تحدي المستكشفة: طابقي كل معامل منطقي بوظيفته</h3>
+                        <div style="display:grid; grid-template-columns:1fr; gap:12px;">
+                            <div class="glass-card" style="padding:12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                                <span>1. ترجع نتيجة صحيحة عندما يكون كلا الشرطين صحيحين:</span>
+                                <select id="exp-q1" class="input-dark" style="width:200px;">
+                                    <option value="">-- اختاري اللبنة --</option>
+                                    <option value="AND">لبنة و (AND)</option>
+                                    <option value="OR">لبنة أو (OR)</option>
+                                    <option value="NOT">لبنة ليس (NOT)</option>
+                                </select>
+                            </div>
+                            <div class="glass-card" style="padding:12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                                <span>2. ترجع نتيجة صحيحة إذا كان شرط واحد على الأقل صحيحًا:</span>
+                                <select id="exp-q2" class="input-dark" style="width:200px;">
+                                    <option value="">-- اختاري اللبنة --</option>
+                                    <option value="AND">لبنة و (AND)</option>
+                                    <option value="OR">لبنة أو (OR)</option>
+                                    <option value="NOT">لبنة ليس (NOT)</option>
+                                </select>
+                            </div>
+                            <div class="glass-card" style="padding:12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                                <span>3. تعكس قيمة الشرط (الصحيح يصبح خطأً، والخطأ يصبح صحيحًا):</span>
+                                <select id="exp-q3" class="input-dark" style="width:200px;">
+                                    <option value="">-- اختاري اللبنة --</option>
+                                    <option value="AND">لبنة و (AND)</option>
+                                    <option value="OR">لبنة أو (OR)</option>
+                                    <option value="NOT">لبنة ليس (NOT)</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-emerald" onclick="checkS13Explorer()">تحققي من المطابقة</button>
+                        </div>
+                    ` : ''}
+
+                    ${appState.s13Track === 'analyst' ? `
+                        <h3 style="color:#c084fc; margin-bottom:12px;">🔍 تحدي المحللة: تحليل الشروط واختيار المعامل</h3>
+                        <p style="font-size:1.15rem; margin-bottom:14px;">
+                            <strong>الموقف البرمجي:</strong> نريد أن تستدير القطة 20 درجة عند الضغط على <strong>مفتاح واحد على الأقل</strong> (مفتاح السهم العلوي أو مفتاح المسافة). ما المعامل المناسب؟
+                        </p>
+                        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                            <button class="btn btn-ghost" onclick="checkS13Analyst('AND')">المعامل «و»</button>
+                            <button class="btn btn-ghost" onclick="checkS13Analyst('OR')">المعامل «أو»</button>
+                            <button class="btn btn-ghost" onclick="checkS13Analyst('NOT')">المعامل «ليس»</button>
+                            <button class="btn btn-amber" onclick="document.getElementById('s13-hint').style.display='block'">💡 تلميح</button>
+                        </div>
+                        <div id="s13-hint" style="display:none; margin-top:10px; color:#fde68a;">
+                            تلميح: لاحظي عبارة «مفتاح واحد على الأقل»؛ أي يكفي تحقق أحد الشرطين!
+                        </div>
+                    ` : ''}
+
+                    ${appState.s13Track === 'engineer' ? `
+                        <h3 style="color:var(--emerald-light); margin-bottom:12px;">⚙️ تحدي المهندسة: اكتشفي الخطأ المنطقي وصححيه</h3>
+                        <p style="margin-bottom:12px;">
+                            <strong>المطلوب:</strong> نريد أن تستدير القطة 20 درجة <strong>فقط عند الضغط على المفتاحين معًا</strong> (السهم العلوي والمسافة)، لكن المبرمجة كتبت المقطع الآتي:
+                        </p>
+                        <div style="display:flex; gap:20px; align-items:center; flex-wrap:wrap;">
+                            <div class="scratch-stack">
+                                <div class="sb-c-block">
+                                    <div class="sb-c-header">
+                                        إذا
+                                        <span class="sb-hex" style="font-size:0.85rem;">
+                                            <span class="sb-hex sensing">السهم العلوي</span>
+                                            <span id="eng-op-badge" style="background:#f43f5e; padding:2px 8px; border-radius:6px;">أو</span>
+                                            <span class="sb-hex sensing">المسافة</span>
+                                        </span>
+                                    </div>
+                                    <div class="sb-c-body"><div class="sb-cmd motion">استدر ↻ 20 درجة</div></div>
+                                    <div class="sb-c-footer"></div>
+                                </div>
+                            </div>
+
+                            <div style="display:flex; flex-direction:column; gap:10px;">
+                                <label style="font-weight:700;">اختاري اللبنة البديلة الصحيحة:</label>
+                                <div style="display:flex; gap:10px;">
+                                    <button class="btn btn-emerald" onclick="checkS13Engineer('AND')">استبدالها بـ «و»</button>
+                                    <button class="btn btn-ghost" onclick="checkS13Engineer('NOT')">استبدالها بـ «ليس»</button>
+                                </div>
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <div id="s13-feedback" class="feedback-banner"></div>
+                </div>
+            `;
+            break;
+        }
+
+        /* ------------------------------------------------------------------
+           الشريحة 14: لعبة خزنة القرارات (5 أقفال رقمية)
+           ------------------------------------------------------------------ */
+        case 13: {
+            const vaultQuestions = [
+                {
+                    q: "1. إذا كان الشرط الأول صحيحًا والثاني خطأ، فما نتيجة المعامل «و»؟",
+                    options: ["صحيح", "خطأ"],
+                    ans: "خطأ",
+                    explain: "لأن لبنة «و» تتطلب أن يكون كلا الشرطين صحيحين معًا لكي ترجع صحيحًا."
+                },
+                {
+                    q: "2. إذا كان أحد الشرطين صحيحًا، فما نتيجة المعامل «أو»؟",
+                    options: ["صحيح", "خطأ"],
+                    ans: "صحيح",
+                    explain: "لأن لبنة «أو» ترجع نتيجة صحيحة إذا كان هناك شرط واحد على الأقل صحيحًا."
+                },
+                {
+                    q: "3. ما نتيجة تطبيق المعامل «ليس» على شرط صحيح؟",
+                    options: ["صحيح", "خطأ"],
+                    ans: "خطأ",
+                    explain: "لأن لبنة «ليس» تعكس قيمة الشرط؛ فإذا كان صحيحًا ترجع خطأً."
+                },
+                {
+                    q: "4. ما اللبنة المناسبة لإيقاف تنفيذ المقطع البرمجي حتى يتحقق شرط محدد؟",
+                    options: ["انتظر () ثانية", "انتظر حتى ()"],
+                    ans: "انتظر حتى ()",
+                    explain: "لبنة «انتظر حتى ()» توقف المقطع البرمجي مؤقتًا حتى يتحقق الشرط المحدد بداخلها."
+                },
+                {
+                    q: "5. ما المعامل المناسب لتنفيذ أمر عند تحقق شرطين معًا؟",
+                    options: ["المعامل «و»", "المعامل «أو»", "المعامل «ليس»"],
+                    ans: "المعامل «و»",
+                    explain: "المعامل المنطقي «و» يربط شرطين ولا يرجع صحيحًا إلا بتحققهما معًا."
+                }
+            ];
+
+            const activeQ = vaultQuestions[appState.s14ActiveLock];
+            const unlockedCount = appState.s14VaultLocks.filter(Boolean).length;
+
+            bodyHtml = `
+                <div class="detective-box">
+                    <div class="detective-avatar">${getDetectiveSVG()}</div>
+                    <div>
+                        <strong style="color:var(--emerald-light);">التحدي الختامي – افتحي خزنة القرارات:</strong>
+                        <span>اختاري طالبة بالعجلة لفتح كل قفل رقمي. كل إجابة صحيحة تفتح بوابة وتضيء جزءًا من الخزنة!</span>
+                    </div>
+                </div>
+
+                <!-- الأقفال الخمسة -->
+                <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+                    ${appState.s14VaultLocks.map((isOpen, idx) => `
+                        <button onclick="appState.s14ActiveLock = ${idx}; renderSlide();"
+                                class="glass-card"
+                                style="padding:14px 20px; cursor:pointer; text-align:center;
+                                       border-color:${idx === appState.s14ActiveLock ? 'var(--cyan-light)' : (isOpen ? 'var(--emerald-light)' : 'rgba(255,255,255,0.2)')};
+                                       background:${isOpen ? 'rgba(16,185,129,0.25)' : 'var(--bg-card)'};">
+                            <div style="font-size:1.8rem;">${isOpen ? '🔓' : '🔒'}</div>
+                            <div style="font-weight:800; color:#fff; margin-top:4px;">القفل ${idx + 1}</div>
+                        </button>
+                    `).join('')}
+                </div>
+
+                <div class="glass-panel" style="padding:22px; text-align:center;">
+                    <div style="color:var(--cyan-light); font-weight:700; margin-bottom:8px;">
+                        حالة الخزنة: تم فتح ${unlockedCount} من 5 أقفال
+                    </div>
+                    <h3 style="font-size:1.35rem; margin-bottom:18px;">${activeQ.q}</h3>
+
+                    <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+                        ${activeQ.options.map(opt => `
+                            <button class="btn btn-primary" style="min-width:170px; font-size:1.1rem;"
+                                    onclick="answerVaultLock(${appState.s14ActiveLock}, '${opt}', '${activeQ.ans}', '${activeQ.explain}')">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div id="s14-feedback" class="feedback-banner"></div>
+                </div>
+            `;
+            break;
+        }
+
+        /* ------------------------------------------------------------------
+           الشريحة 15: حصاد الرحلة وبطاقة الخروج
+           ------------------------------------------------------------------ */
+        case 14: {
+            const participatedCount = appState.students.filter(s => s.participated).length;
+            const totalAttempts = appState.correctAnswers + appState.supportNeededCount;
+            const accuracy = totalAttempts > 0 ? Math.round((appState.correctAnswers / totalAttempts) * 100) : 100;
+
+            bodyHtml = `
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px;">
+                    <!-- لوحة النتائج -->
+                    <div class="glass-panel" style="padding:18px;">
+                        <h3 style="color:var(--emerald-light); margin-bottom:12px;">📊 حصاد رحلة اليوم</h3>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
+                            <div class="glass-card" style="padding:12px; text-align:center;">
+                                <div style="font-size:1.5rem; font-weight:800; color:var(--cyan-light);">${participatedCount} / ${appState.students.length}</div>
+                                <div style="font-size:0.9rem;">الطالبات المشاركات</div>
+                            </div>
+                            <div class="glass-card" style="padding:12px; text-align:center;">
+                                <div style="font-size:1.5rem; font-weight:800; color:var(--emerald-light);">${appState.correctAnswers}</div>
+                                <div style="font-size:0.9rem;">الإجابات الصحيحة</div>
+                            </div>
+                            <div class="glass-card" style="padding:12px; text-align:center;">
+                                <div style="font-size:1.5rem; font-weight:800; color:var(--amber-main);">${appState.supportNeededCount}</div>
+                                <div style="font-size:0.9rem;">احتاجت إلى دعم</div>
+                            </div>
+                            <div class="glass-card" style="padding:12px; text-align:center;">
+                                <div style="font-size:1.5rem; font-weight:800; color:#f472b6;">${accuracy}%</div>
+                                <div style="font-size:0.9rem;">نسبة الإتقان</div>
+                            </div>
+                        </div>
+
+                        <div style="font-size:0.95rem; color:var(--text-muted); margin-bottom:12px;">
+                            <strong>المفاهيم المغطاة:</strong> المعاملات الحسابية والشرطية والمنطقية (و / أو / ليس)، جدول الحقيقة، لبنتا انتظر () ثانية وانتظر حتى ().
+                        </div>
+
+                        <button class="btn btn-cyan" style="width:100%;" onclick="downloadLessonReport()">
+                            📥 تنزيل تقرير نتائج الحصة
+                        </button>
+                    </div>
+
+                    <!-- بطاقة الخروج التفاعلية -->
+                    <div class="glass-panel" style="padding:18px; display:flex; flex-direction:column; gap:10px;">
+                        <h3 style="color:var(--cyan-light);">🎫 بطاقة الخروج للتقويم الذاتي</h3>
+
+                        ${[
+                            { key: 'q1', text: 'أستطيع التمييز بين المعاملات المنطقية (و، أو، ليس).' },
+                            { key: 'q2', text: 'أستطيع التنبؤ بنتائج الشروط في المقاطع البرمجية.' },
+                            { key: 'q3', text: 'أستطيع اختيار لبنة الانتظار المناسبة.' }
+                        ].map(item => `
+                            <div class="glass-card" style="padding:10px;">
+                                <div style="font-weight:700; margin-bottom:6px; font-size:0.95rem;">${item.text}</div>
+                                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                    ${['أتقنت 🌟', 'أحتاج إلى تدريب إضافي 💪', 'أحتاج إلى مساعدة 🤝'].map(lvl => `
+                                        <button class="btn ${appState.s15ExitPoll[item.key] === lvl ? 'btn-emerald' : 'btn-ghost'}"
+                                                style="padding:4px 10px; font-size:0.85rem;"
+                                                onclick="appState.s15ExitPoll['${item.key}']='${lvl}'; AudioFX.click(); renderSlide();">
+                                            ${lvl}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+
+                        <div class="glass-card" style="padding:12px; border-color:var(--purple-main);">
+                            <strong style="color:var(--amber-main);">💭 سؤال ختامي مفتوح:</strong>
+                            <p style="font-size:0.95rem; margin-top:4px;">«كيف تساعدنا المعاملات المنطقية على جعل البرامج تتخذ قرارات أكثر دقة؟»</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الرسالة التحفيزية الختامية -->
+                <div class="glass-panel glow-animate" style="padding:16px; text-align:center; border-color:var(--emerald-light); background:linear-gradient(90deg, rgba(139,92,246,0.25), rgba(16,185,129,0.25));">
+                    <p style="font-size:1.2rem; font-weight:800; color:#fff;">
+                        «المبرمجة المبدعة لا تكتب التعليمات فقط، بل تفكر في الشروط وتتوقع النتائج وتتخذ القرارات.»
+                    </p>
+                    <div style="color:var(--cyan-light); font-weight:700; margin-top:6px;">
+                        معلمتكِ: مها الراشد
+                    </div>
+                </div>
+            `;
+            break;
+        }
+    }
+
+    container.innerHTML = headerHtml + bodyHtml;
+}
+
+/* ==========================================================================
+   10. دوال التفاعل الخاصة بكل شريحة
+   ========================================================================== */
+
+/* الشريحة 1 */
+function revealS1Card(idx) {
+    appState.s1Revealed[idx] = true;
+    recordSuccess(10, idx === 2, 'b1', 0);
+    renderSlide();
+}
+
+/* الشريحة 2: السحب والإفلات */
+let draggedChipIdS2 = null;
+let selectedChipIdS2 = null;
+
+function onDragStartS2(ev, id) {
+    draggedChipIdS2 = id;
+}
+
+function selectChipS2(id) {
+    selectedChipIdS2 = id;
+    document.querySelectorAll('.drag-chip').forEach(el => el.classList.remove('selected-chip'));
+    const el = document.getElementById('chip-' + id);
+    if (el) el.classList.add('selected-chip');
+    AudioFX.click();
+}
+
+function placeSelectedChipS2(targetCat) {
+    if (selectedChipIdS2) {
+        evaluateS2Drop(selectedChipIdS2, targetCat);
+        selectedChipIdS2 = null;
+    }
+}
+
+function onDropS2(ev, targetCat) {
+    ev.preventDefault();
+    ev.currentTarget.classList.remove('over');
+    if (draggedChipIdS2) {
+        evaluateS2Drop(draggedChipIdS2, targetCat);
+        draggedChipIdS2 = null;
+    }
+}
+
+function evaluateS2Drop(itemId, targetCat) {
+    const arithIds = ['op_plus', 'op_mul', 'op_minus', 'op_div'];
+    const actualCat = arithIds.includes(itemId) ? 'arith' : 'cond';
+
+    if (actualCat === targetCat) {
+        appState.s2Placements[itemId] = targetCat;
+        recordSuccess(5, false, null, null);
+        renderSlide();
+        const fb = document.getElementById('s2-feedback');
+        if (fb) {
+            fb.className = 'feedback-banner success';
+            fb.textContent = 'أحسنتِ! لقد حللتِ الشروط بطريقة صحيحة وصنّفتِ اللبنة في عائلتها المناسبة.';
+        }
+    } else {
+        recordSupport();
+        const fb = document.getElementById('s2-feedback');
+        if (fb) {
+            fb.className = 'feedback-banner error';
+            fb.textContent = 'اقتربتِ من الحل، تحققي من وظيفة اللبنة: هل تقوم بعملية حسابية أم تقارن بين قيمتين؟ ثم حاولي مرة أخرى.';
+        }
+    }
+}
+
+/* الشريحة 3: مشغل الفيديو المحلي وكشف عنوان الدرس */
+function handleLocalVideoUpload(ev) {
+    const file = ev.target.files[0];
+    if (!file) return;
+    if (appState.videoObjectUrl) URL.revokeObjectURL(appState.videoObjectUrl);
+    appState.videoObjectUrl = URL.createObjectURL(file);
+    AudioFX.success();
+    renderSlide();
+}
+
+function controlVideo(action) {
+    const vid = document.getElementById('lesson-video-player');
+    if (!vid || !appState.videoObjectUrl) return;
+    if (action === 'play') vid.play();
+    else if (action === 'pause') vid.pause();
+    else if (action === 'replay') { vid.currentTime = 0; vid.play(); }
+    else if (action === 'mute') vid.muted = !vid.muted;
+    else if (action === 'fullscreen') {
+        if (vid.requestFullscreen) vid.requestFullscreen();
+    }
+}
+
+function revealLessonMainTitle() {
+    const box = document.getElementById('revealed-lesson-title-box');
+    if (box) {
+        box.style.display = 'block';
+        recordSuccess(10, true, null, null);
+    }
+}
+
+/* الشريحة 4 */
+function toggleObjectiveDemo(idx) {
+    appState.completedObjectives[idx] = !appState.completedObjectives[idx];
+    AudioFX.click();
+    renderSlide();
+}
+
+/* الشريحة 5 */
+function toggleFamilyCard(num) {
+    AudioFX.click();
+}
+
+function answerS5(choice) {
+    const fb = document.getElementById('s5-feedback');
+    if (choice === 'logic') {
+        fb.className = 'feedback-banner success';
+        fb.textContent = 'أحسنتِ! لقد حللتِ الشروط بطريقة صحيحة؛ فالمعاملات المنطقية هي التي تربط الشروط لإنشاء القرارات المركبة.';
+        recordSuccess(10, true, 'b1', 0);
+    } else {
+        fb.className = 'feedback-banner error';
+        fb.textContent = 'اقتربتِ من الحل، المعاملات الحسابية للعمليات الرياضية والشرطية للمقارنة بين قيمتين، أما ربط الشروط فيحتاج إلى المعاملات المنطقية. حاولي مرة أخرى!';
+        recordSupport();
+    }
+}
+
+/* الشرائح 6 و 7 و 8 */
+function toggleS6(which) {
+    if (which === 'A') appState.s6CondA = !appState.s6CondA;
+    if (which === 'B') appState.s6CondB = !appState.s6CondB;
+    AudioFX.click();
+    renderSlide();
+}
+
+function toggleS7(which) {
+    if (which === 'A') appState.s7CondA = !appState.s7CondA;
+    if (which === 'B') appState.s7CondB = !appState.s7CondB;
+    AudioFX.click();
+    renderSlide();
+}
+
+function toggleS8() {
+    appState.s8CondA = !appState.s8CondA;
+    AudioFX.click();
+    renderSlide();
+}
+
+/* الشريحة 9: جدول الحقيقة */
+function cycleTruthCell(rIdx, cIdx) {
+    const cur = appState.s9Table[rIdx][cIdx];
+    appState.s9Table[rIdx][cIdx] = cur === null ? true : (cur === true ? false : null);
+    AudioFX.click();
+    renderSlide();
+}
+
+const TRUTH_EXPECTED = [
+    [false, false, true],
+    [false, true, true],
+    [false, true, false],
+    [true, true, false]
+];
+
+function checkTruthTable() {
+    let allFilled = true;
+    let allCorrect = true;
+    for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 3; c++) {
+            if (appState.s9Table[r][c] === null) allFilled = false;
+            if (appState.s9Table[r][c] !== TRUTH_EXPECTED[r][c]) allCorrect = false;
+        }
+    }
+    const fb = document.getElementById('s9-feedback');
+    if (!allFilled) {
+        fb.className = 'feedback-banner error';
+        fb.textContent = 'اقتربتِ من الحل، أكملي اختيار جميع الخلايا الفارغة في الجدول أولًا ثم تحققي.';
+        return;
+    }
+    if (allCorrect) {
+        fb.className = 'feedback-banner success';
+        fb.textContent = 'أحسنتِ! لقد حللتِ الشروط بطريقة صحيحة وأكملتِ جدول الحقيقة بدقة كاملة.';
+        recordSuccess(20, true, 'b2', 2);
+    } else {
+        fb.className = 'feedback-banner error';
+        fb.textContent = 'اقتربتِ من الحل، تحققي من حالة كل شرط في الصفوف (تذكري: «و» تتطلب صحيحين معًا، و«أو» يكفيها صحيح واحد، و«ليس» تعكس الشرط A) ثم حاولي مرة أخرى.';
+        recordSupport();
+    }
+}
+
+function solveTruthTableTeacher() {
+    appState.s9Table = TRUTH_EXPECTED.map(row => [...row]);
+    AudioFX.click();
+    renderSlide();
+}
+
+/* الشريحة 10: مختبر سكراتش التفاعلي */
+function setS10Op(op) {
+    appState.s10Op = op;
+    AudioFX.click();
+    renderSlide();
+}
+
+function setS10Key(key, state) {
+    if (key === 'up') appState.s10KeyUp = state;
+    if (key === 'space') appState.s10KeySpace = state;
+    renderSlide();
+}
+
+function toggleS10KeyClick(key) {
+    if (key === 'up') appState.s10KeyUp = !appState.s10KeyUp;
+    if (key === 'space') appState.s10KeySpace = !appState.s10KeySpace;
+    AudioFX.click();
+    renderSlide();
+}
+
+function startS10Simulation() {
+    if (appState.s10Running) return;
+    appState.s10Running = true;
+    recordSuccess(10, false, 'b3', 3);
+    renderSlide();
+    s10LoopInterval = setInterval(() => {
+        if (!appState.s10Running) return;
+        let condResult = false;
+        if (appState.s10Op === 'AND') condResult = appState.s10KeyUp && appState.s10KeySpace;
+        else if (appState.s10Op === 'OR') condResult = appState.s10KeyUp || appState.s10KeySpace;
+        else if (appState.s10Op === 'NOT') condResult = !appState.s10KeyUp;
+
+        if (condResult) {
+            appState.s10Rotation = (appState.s10Rotation + 20) % 360;
+        } else {
+            appState.s10ColorHue = (appState.s10ColorHue + 25) % 360;
+        }
+        const sprite = document.getElementById('s10-cat-sprite');
+        if (sprite) {
+            sprite.style.transform = `rotate(${appState.s10Rotation}deg)`;
+            sprite.style.filter = `hue-rotate(${appState.s10ColorHue}deg)`;
+        }
+    }, 250);
+}
+
+function stopS10Simulation() {
+    appState.s10Running = false;
+    if (s10LoopInterval) {
+        clearInterval(s10LoopInterval);
+        s10LoopInterval = null;
+    }
+    if (appState.currentSlide === 9) renderSlide();
+}
+
+/* دعم مفاتيح لوحة المفاتيح الحقيقية في الشريحة 10 */
+window.addEventListener('keydown', (e) => {
+    if (appState.currentSlide !== 9) return;
+    if (e.code === 'ArrowUp') {
+        e.preventDefault();
+        if (!appState.s10KeyUp) { appState.s10KeyUp = true; renderSlide(); }
+    } else if (e.code === 'Space') {
+        e.preventDefault();
+        if (!appState.s10KeySpace) { appState.s10KeySpace = true; renderSlide(); }
+    }
+});
+
+window.addEventListener('keyup', (e) => {
+    if (appState.currentSlide !== 9) return;
+    if (e.code === 'ArrowUp') { appState.s10KeyUp = false; renderSlide(); }
+    else if (e.code === 'Space') { appState.s10KeySpace = false; renderSlide(); }
+});
+
+/* الشريحة 11: محاكاة انتظر () ثانية */
+function runS11WaitDemo() {
+    const btn = document.getElementById('s11-run-btn');
+    const lbl = document.getElementById('s11-countdown-label');
+    const cat = document.getElementById('s11-cat');
+    if (!btn || !lbl || !cat) return;
+
+    btn.disabled = true;
+    cat.style.transform = 'translateX(0px)';
+    let sec = appState.s11WaitSec;
+    lbl.textContent = `⏳ جاري الانتظار: ${sec} ثوانٍ...`;
+    AudioFX.tick();
+
+    const iv = setInterval(() => {
+        sec--;
+        if (sec > 0) {
+            lbl.textContent = `⏳ جاري الانتظار: ${sec} ثوانٍ...`;
+            AudioFX.tick();
+        } else {
+            clearInterval(iv);
+            lbl.textContent = `✅ انتهى الزمن! تحركت القطة 30 خطوة.`;
+            cat.style.transform = 'translateX(-60px)';
+            btn.disabled = false;
+            recordSuccess(10, false, null, 4);
+        }
+    }, 1000);
+}
+
+/* الشريحة 12: ملامسة مؤشر الفأرة */
+function triggerS12Touch() {
+    if (!appState.s12MouseTouched) {
+        appState.s12MouseTouched = true;
+        AudioFX.success();
+        renderSlide();
+    }
+}
+
+/* الشريحة 13: التعلم المتمايز */
+function checkS13Explorer() {
+    const q1 = document.getElementById('exp-q1').value;
+    const q2 = document.getElementById('exp-q2').value;
+    const q3 = document.getElementById('exp-q3').value;
+    const fb = document.getElementById('s13-feedback');
+    if (q1 === 'AND' && q2 === 'OR' && q3 === 'NOT') {
+        fb.className = 'feedback-banner success';
+        fb.textContent = 'أحسنتِ! لقد حللتِ الشروط بطريقة صحيحة وطابقتِ جميع المعاملات المنطقية بوظائفها.';
+        recordSuccess(15, true, 'b2', 5);
+    } else {
+        fb.className = 'feedback-banner error';
+        fb.textContent = 'اقتربتِ من الحل، تحققي من وظيفة كل معامل منطقي ثم حاولي مرة أخرى.';
+        recordSupport();
+    }
+}
+
+function checkS13Analyst(choice) {
+    const fb = document.getElementById('s13-feedback');
+    if (choice === 'OR') {
+        fb.className = 'feedback-banner success';
+        fb.textContent = 'أحسنتِ! لقد حللتِ الشروط بطريقة صحيحة؛ المعامل «أو» يكفيه تحقق مفتاح واحد على الأقل لتستدير القطة.';
+        recordSuccess(15, true, 'b3', 5);
+    } else {
+        fb.className = 'feedback-banner error';
+        fb.textContent = 'اقتربتِ من الحل، تحققي من حالة كل شرط: نريد تنفيذ الأمر عند الضغط على مفتاح واحد على الأقل، فما المعامل الذي يكتفي بشرط واحد صحيح؟';
+        recordSupport();
+    }
+}
+
+function checkS13Engineer(choice) {
+    const fb = document.getElementById('s13-feedback');
+    if (choice === 'AND') {
+        document.getElementById('eng-op-badge').textContent = 'و';
+        document.getElementById('eng-op-badge').style.background = '#10b981';
+        fb.className = 'feedback-banner success';
+        fb.textContent = 'أحسنتِ! لقد اكتشفتِ الخطأ المنطقي وصححتِه؛ استبدال «أو» بـ «و» يضمن ألا تستدير القطة إلا عند الضغط على المفتاحين معًا.';
+        recordSuccess(20, true, 'b4', 5);
+    } else {
+        fb.className = 'feedback-banner error';
+        fb.textContent = 'اقتربتِ من الحل، لبنة «ليس» تستقبل شرطًا واحدًا وتعكسه، بينما المطلوب تحقق شرطين معًا. حاولي مرة أخرى!';
+        recordSupport();
+    }
+}
+
+/* الشريحة 14: لعبة خزنة القرارات */
+function answerVaultLock(lockIdx, chosen, correct, explain) {
+    const fb = document.getElementById('s14-feedback');
+    if (chosen === correct) {
+        appState.s14VaultLocks[lockIdx] = true;
+        const allOpened = appState.s14VaultLocks.every(Boolean);
+        recordSuccess(15, true, allOpened ? 'b5' : null, 5);
+        renderSlide();
+        const fbAfter = document.getElementById('s14-feedback');
+        fbAfter.className = 'feedback-banner success';
+        fbAfter.textContent = `أحسنتِ! لقد حللتِ الشروط بطريقة صحيحة. ${explain}`;
+    } else {
+        fb.className = 'feedback-banner error';
+        fb.textContent = `اقتربتِ من الحل، تحققي من حالة كل شرط ثم حاولي مرة أخرى. تلميح: ${explain}`;
+        recordSupport();
+    }
+}
+
+/* إعادة نشاط الشريحة الحالية */
+function resetCurrentSlideActivity() {
+    const s = appState.currentSlide;
+    if (s === 0) appState.s1Revealed = [false, false, false];
+    else if (s === 1) appState.s2Placements = {};
+    else if (s === 5) { appState.s6CondA = false; appState.s6CondB = false; }
+    else if (s === 6) { appState.s7CondA = false; appState.s7CondB = false; }
+    else if (s === 7) appState.s8CondA = false;
+    else if (s === 8) appState.s9Table = [[null,null,null],[null,null,null],[null,null,null],[null,null,null]];
+    else if (s === 9) { stopS10Simulation(); appState.s10Rotation = 0; appState.s10ColorHue = 0; appState.s10KeyUp = false; appState.s10KeySpace = false; }
+    else if (s === 11) appState.s12MouseTouched = false;
+    else if (s === 13) { appState.s14VaultLocks = [false,false,false,false,false]; appState.s14ActiveLock = 0; }
+    AudioFX.click();
+    renderSlide();
+}
+
+/* ==========================================================================
+   11. لوحة النتائج وتنزيل تقرير الحصة
+   ========================================================================== */
+function openScoreboardModal() {
+    const content = document.getElementById('scoreboard-content');
+    content.innerHTML = `
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:18px;">
+            ${LESSON_DATA.badgesList.map(b => {
+                const unlocked = appState.unlockedBadges.includes(b.id);
+                return `
+                <div class="glass-card" style="padding:12px; opacity:${unlocked ? 1 : 0.45}; border-color:${unlocked ? 'var(--emerald-light)' : 'rgba(255,255,255,0.2)'};">
+                    <div style="font-size:1.8rem;">${b.icon}</div>
+                    <div style="font-weight:800; color:${unlocked ? 'var(--emerald-light)' : '#fff'};">${b.name}</div>
+                    <div style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">${b.desc}</div>
+                </div>`;
+            }).join('')}
+        </div>
+
+        <h4 style="color:var(--cyan-light); margin-bottom:10px;">سجل مشاركات الطالبات (دون ترتيب تنافسي محرج):</h4>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:8px;">
+            ${appState.students.map(s => `
+                <div class="glass-card" style="padding:10px; display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-weight:700;">${s.participated ? '🌟' : '👩‍💻'} ${s.name}</span>
+                    <span style="color:var(--emerald-light); font-weight:800;">${s.points} نقطة</span>
+                </div>
+            `).join('')}
+        </div>
+    `;
+    openModal('scoreboard-modal');
+}
+
+function downloadLessonReport() {
+    const participatedCount = appState.students.filter(s => s.participated).length;
+    const totalAttempts = appState.correctAnswers + appState.supportNeededCount;
+    const accuracy = totalAttempts > 0 ? Math.round((appState.correctAnswers / totalAttempts) * 100) : 100;
+
+    let report = `تقرير الحصة التفاعلية - المهارات الرقمية (الصف السادس الابتدائي)\n`;
+    report += `============================================================\n`;
+    report += `عنوان الدرس: ${LESSON_DATA.title} (${LESSON_DATA.creativeTitle})\n`;
+    report += `إعداد وتنفيذ المعلمة: ${LESSON_DATA.teacher}\n`;
+    report += `التاريخ: ${new Date().toLocaleDateString('ar-SA')}\n\n`;
+    report += `ملخص المؤشرات التعليمية:\n`;
+    report += `- عدد الطالبات الكلي: ${appState.students.length}\n`;
+    report += `- عدد الطالبات المشاركات: ${participatedCount}\n`;
+    report += `- عدد الإجابات الصحيحة: ${appState.correctAnswers}\n`;
+    report += `- عدد المحاولات التي احتاجت إلى دعم وتوجيه: ${appState.supportNeededCount}\n`;
+    report += `- نسبة الإتقان المسجلة: ${accuracy}%\n`;
+    report += `- مفاتيح المنطق المكتسبة: ${appState.logicKeys}\n\n`;
+    report += `سجل الطالبات والنقاط:\n`;
+    appState.students.forEach((s, i) => {
+        report += `${i + 1}. ${s.name} — النقاط: ${s.points} — حالة المشاركة: ${s.participated ? 'شاركت' : 'لم تشارك بعد'}\n`;
+    });
+    report += `\nنتائج بطاقة الخروج للتقويم الذاتي:\n`;
+    report += `- التمييز بين المعاملات المنطقية: ${appState.s15ExitPoll.q1 || 'لم يُحدد'}\n`;
+    report += `- التنبؤ بنتائج الشروط: ${appState.s15ExitPoll.q2 || 'لم يُحدد'}\n`;
+    report += `- اختيار لبنة الانتظار المناسبة: ${appState.s15ExitPoll.q3 || 'لم يُحدد'}\n`;
+
+    const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `تقرير_درس_القرارات_المركبة_مها_الراشد.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    AudioFX.success();
+}
+
+/* التهيئة الأولية عند تحميل الصفحة */
+window.onload = function () {
+    renderSetupStudents();
+};
+</script>
+</body>
+</html>
