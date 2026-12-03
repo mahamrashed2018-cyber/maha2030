@@ -583,6 +583,12 @@ body.evaluator .top-actions .btn.edit-control{display:none!important}
 @media(max-width:670px){.showcase-hero{grid-template-columns:1fr;min-height:0}.showcase-hero-art{display:none}.showcase-toolbar .search{width:100%}}
 @media(prefers-reduced-motion:reduce){.showcase-card,.showcase-cover span{transition:none}.showcase-card:hover,.showcase-card:hover .showcase-cover span{transform:none}}
 @media print{.showcase-hero{background:#fff;color:#000;border:1px solid #ccc;min-height:0}.showcase-hero h1,.showcase-hero p{color:#000}.showcase-hero-art,.showcase-toolbar input,.showcase-management,.showcase-actions{display:none}.showcase-card{break-inside:avoid}}
+.showcase-cover{height:clamp(110px,14vw,158px)}
+.showcase-play{width:100%;justify-content:space-between;gap:12px;border:0;cursor:pointer;font:inherit;text-align:start}
+.showcase-play b{padding:7px 11px;border-radius:7px;background:#fff;font-size:13px}
+.showcase-play:hover b{color:#fff;background:var(--section-base)}
+.showcase-preview-layer .modal{width:min(1100px,96vw);max-width:none}
+.showcase-preview iframe{display:block;width:100%;height:min(65vh,630px);border:1px solid #dce5ea;border-radius:10px;background:#f5f8fa}
 </style></head><body>
 <div id="overlay" class="overlay" onclick="closeSidebar()"></div>
 <div class="app"><aside class="sidebar" id="sidebar"><div class="identity"><div class="identity-row"><div class="monogram">م</div><div><div class="brand-eyebrow">MAHA / PORTFOLIO</div><strong>ملف الإنجاز المهني</strong></div></div><div class="identity-caption"><b id="identityRole">مساحة الإدارة المهنية</b><br>تنظيم الأدلة والممارسات والإنجازات<br><span id="side-authority"></span></div></div><nav class="nav" id="nav"></nav><div class="sidebar-bottom"><span id="side-school"></span><span id="side-year"></span></div></aside>
@@ -648,7 +654,13 @@ function detail(c){return intro(c.id.startsWith('c')?'عنصر التقييم ر
 function evidenceList(list){if(!list.length)return `<div class="empty"><div class="empty-icon">▤</div><b>لا توجد شواهد مضافة حتى الآن</b><p>أضيفي رابط الملف أو المجلد من Google Drive، وسيتاح فتحه مباشرة للمراجعة وفق صلاحيات مشاركته.</p><button class="btn small edit-control" onclick="openEvidenceModal('${cat(current)?current:''}')">＋ إضافة أول شاهد</button></div>`;return `<div>${list.map(e=>`<div class="evidence"><div style="min-width:0;flex:1"><div class="evtitle">▣ ${esc(e.title)}</div><div class="evmeta">${esc(cat(e.category)?.name||'قسم غير معروف')} ${e.date?' · '+esc(e.date):''} ${e.tag?' · '+esc(e.tag):''}</div>${e.desc?`<div class="evdesc">${esc(e.desc)}</div>`:''}</div><div class="evactions"><a class="btn small" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">↗ فتح الشاهد</a><button class="btn outline small" onclick="openEvidenceModal(null,'${esc(e.id)}')">تعديل</button><button class="btn danger small" onclick="deleteEvidence('${esc(e.id)}')">حذف</button></div></div>`).join('')}</div>`}
 function allEvidence(){let list=state.evidence.filter(e=>(!query||[e.title,e.desc,e.tag,cat(e.category)?.name].some(v=>String(v||'').includes(query))));return intro('أرشيف الشواهد','جميع الأدلة والشواهد','استعراض مركزي للروابط المضافة إلى عناصر التقييم والأقسام المهنية.')+`<div class="page-tools"><input class="search" style="max-width:380px" placeholder="ابحثي باسم الشاهد أو العنصر..." value="${esc(query)}" oninput="query=this.value;document.getElementById('evidenceArea').innerHTML=evidenceList(state.evidence.filter(e=>[e.title,e.desc,e.tag,cat(e.category)?.name].some(v=>String(v||'').includes(query))))"><button class="btn" onclick="openEvidenceModal()">＋ إضافة شاهد</button></div><div id="evidenceArea">${evidenceList(list)}</div>`}
 function settings(){return intro('إدارة الملف','الإعدادات والنسخ الاحتياطي','إدارة بيانات المعلمة والنسخ الاحتياطية وروابط الأدلة. لا تتطلب تشغيل خادم.')+`<div class="grid two-cols"><div class="card card-pad"><h3>البيانات المهنية</h3><p>تعديل اسم المعلمة، المدرسة، العام الدراسي والبيانات المرتبطة بالسيرة الذاتية.</p><button class="btn outline" onclick="openProfileModal('cv')">✎ تعديل البيانات الأساسية</button></div><div class="card card-pad"><h3>النسخة الاحتياطية</h3><p>احفظي نسخة من البيانات والشواهد بصيغة JSON، أو استوردي نسخة سابقة على جهاز آخر.</p><div class="quick"><button class="btn" onclick="exportData()">↓ تصدير البيانات</button><button class="btn outline" onclick="document.getElementById('importFile').click()">↑ استيراد البيانات</button></div></div></div><div class="note"><b>تنبيه مهم:</b> روابط الشواهد والملاحظات محفوظة في تخزين المتصفح على هذا الجهاز فقط. لا توجد مزامنة تلقائية مع Google Drive أو الأجهزة الأخرى. استخدام التصفح الخاص أو حذف بيانات المتصفح قد يؤدي لفقدانها. احفظي نسخًا احتياطية بانتظام.</div><div class="card card-pad"><h3>كيفية ربط شاهد من Google Drive</h3><div class="numbered-list"><div><span class="num-dot">1</span>افتحي الملف أو المجلد المطلوب في Google Drive.</div><div><span class="num-dot">2</span>انسخي رابط المشاركة، وتحققي من أن المقيّمة لديها الإذن المناسب لعرضه.</div><div><span class="num-dot">3</span>اضغطي «إضافة شاهد»، وحددي العنصر، والصقي الرابط، واكتبي اسمًا واضحًا للشاهد.</div><div><span class="num-dot">4</span>احفظي الشاهد واختبري فتحه من حساب المقيّمة عند الإمكان.</div></div></div><div class="page-tools"><button class="btn danger" onclick="resetData()">إعادة ضبط البيانات المحلية</button></div>`}
-function openModal(title,html){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=html;document.getElementById('modalLayer').classList.add('show');document.body.style.overflow='hidden'}function closeModal(){document.getElementById('modalLayer').classList.remove('show');document.body.style.overflow=''}
+function openModal(title,html){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=html;document.getElementById('modalLayer').classList.add('show');document.body.style.overflow='hidden'}function closeModal(){
+ const layer=document.getElementById('modalLayer');
+ const wasPreview=layer.classList.contains('showcase-preview-layer');
+ layer.classList.remove('show','showcase-preview-layer');
+ if(wasPreview)document.getElementById('modalBody').textContent='';
+ document.body.style.overflow='';
+}
 function openEvidenceModal(category,editing){let e=editing?state.evidence.find(x=>x.id===editing):null;editId=e?.id||null;let selected=e?.category||category||'c1';openModal(e?'تعديل الشاهد':'إضافة شاهد جديد',`<form id="evForm" onsubmit="submitEvidence(event)"><div class="form-grid"><div class="field full"><label for="evtitle">عنوان الشاهد *</label><input required id="evtitle" maxlength="180" value="${esc(e?.title||'')}" placeholder="مثال: تقرير تطبيق استراتيجية التعلم باللعب"></div><div class="field"><label for="evcat">عنصر التقييم / القسم *</label><select required id="evcat">${ALL.map(c=>`<option value="${c.id}" ${selected===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div><div class="field"><label for="evdate">تاريخ الشاهد</label><input id="evdate" type="date" value="${esc(e?.date||'')}"></div><div class="field full"><label for="evurl">رابط Google Drive أو رابط الشاهد *</label><input type="url" required id="evurl" dir="ltr" style="text-align:left" value="${esc(e?.url||'')}" placeholder="https://drive.google.com/..."></div><div class="field full"><label for="evdesc">وصف مختصر</label><textarea id="evdesc" placeholder="ما الذي يوثقه هذا الشاهد؟">${esc(e?.desc||'')}</textarea></div><div class="field full"><label for="evtag">وسم أو تصنيف (اختياري)</label><input id="evtag" maxlength="90" value="${esc(e?.tag||'')}" placeholder="مثال: تغذية راجعة / ورشة / تقرير"></div></div><p class="hint">إضافة الرابط لا تغيّر صلاحيات Google Drive. تأكدي من توفر حق العرض للمقيّمة.</p><div class="modal-footer"><button type="submit" class="btn">حفظ الشاهد</button><button type="button" class="btn outline" onclick="closeModal()">إلغاء</button></div></form>`)}
 function submitEvidence(ev){ev.preventDefault();let title=document.getElementById('evtitle').value.trim(),url=document.getElementById('evurl').value.trim(),category=document.getElementById('evcat').value;if(!title||!isValidUrl(url)||!cat(category)){toast('تحققي من عنوان الشاهد والرابط والعنصر.');return}let obj={id:editId||('ev_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)),title,url,category,date:document.getElementById('evdate').value,desc:document.getElementById('evdesc').value.trim(),tag:document.getElementById('evtag').value.trim()};let idx=state.evidence.findIndex(x=>x.id===editId);if(idx>=0)state.evidence[idx]=obj;else state.evidence.unshift(obj);save();closeModal();render();toast('تم حفظ الشاهد بنجاح')}
 function deleteEvidence(id){if(!confirm('هل تريدين حذف رابط هذا الشاهد من ملف الإنجاز؟ (لن يُحذف الملف من Google Drive)'))return;state.evidence=state.evidence.filter(e=>e.id!==id);save();render();toast('تم حذف الرابط من الملف')}
@@ -668,8 +680,8 @@ function saveProfile(ev){
  closeModal();render();toast('تم حفظ البيانات وخيارات الظهور');
 }
 function exportData(){let blob=new Blob([JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2)],{type:'application/json;charset=utf-8'});let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='نسخة_احتياطية_ملف_الإنجاز.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('تم إنشاء ملف النسخة الاحتياطية')}
-async function importData(ev){let file=ev.target.files?.[0];if(!file)return;try{let data=JSON.parse(await file.text());if(!data||!data.profile||!Array.isArray(data.evidence))throw Error('format');if(!confirm('استيراد النسخة سيستبدل بيانات الملف الحالية. هل تريدين المتابعة؟'))return;let safeEvidence=data.evidence.filter(e=>e&&typeof e.title==='string'&&typeof e.url==='string'&&isValidUrl(e.url)&&cat(e.category)).map(e=>({id:String(e.id||'ev_'+Math.random()),title:e.title,url:e.url,category:e.category,date:String(e.date||''),desc:String(e.desc||''),tag:String(e.tag||'')}));state={profile:{...BASE.profile,...Object.fromEntries(Object.keys(BASE.profile).map(k=>[k,k==='job'?cleanJob(data.profile[k]):String(data.profile[k]??BASE.profile[k])]))},profileVisibility:Object.fromEntries(PROFILE_FIELDS.map(([key])=>[key,data.profileVisibility?.[key]!==false])),vision:typeof data.vision==='string'?data.vision:BASE.vision,mission:typeof data.mission==='string'?data.mission:BASE.mission,goals:Array.isArray(data.goals)?data.goals.filter(g=>typeof g==='string'):BASE.goals,evidence:safeEvidence,initiatives:(Array.isArray(data.initiatives)?data.initiatives:[]).filter(x=>x&&typeof x.title==='string'&&x.title.trim()).map(x=>({id:String(x.id||'initiative_'+Math.random().toString(36).slice(2)),title:String(x.title).slice(0,180),type:String(x.type||'مبادرة تعليمية').slice(0,80),date:String(x.date||''),description:String(x.description||''),goals:String(x.goals||''),impact:String(x.impact||''),url:typeof x.url==='string'&&isValidUrl(x.url)?x.url:'',preview:typeof x.preview==='string'&&isValidUrl(x.preview)?x.preview:''})),notes:(data.notes&&typeof data.notes==='object'&&!Array.isArray(data.notes))?data.notes:{},folders:(data.folders&&typeof data.folders==='object'&&!Array.isArray(data.folders))?Object.fromEntries(Object.entries(data.folders).filter(([k,v])=>cat(k)&&typeof v==='string'&&isValidUrl(v))):{},extraVisibility:(data.extraVisibility&&typeof data.extraVisibility==='object'&&!Array.isArray(data.extraVisibility))?Object.fromEntries(EXTRAS.map(x=>[x.id,data.extraVisibility[x.id]!==false])):{},cvMode:['text','image','both'].includes(data.cvMode)?data.cvMode:'text',cvImage:typeof data.cvImage==='string'&&/^data:image\/(?:jpeg|png|webp);base64,[a-zA-Z0-9+/=]+$/.test(data.cvImage)?data.cvImage:''};save();navigate('home');toast('تم استيراد النسخة الاحتياطية بنجاح')}catch(e){toast('ملف النسخة الاحتياطية غير صالح')}finally{ev.target.value=''}}
-function resetData(){if(confirm('هل تريدين إزالة جميع الشواهد والتعديلات المحلية؟ هذا الإجراء لا يمكن التراجع عنه دون نسخة احتياطية.')){state=structuredClone(BASE);save();navigate('home');toast('أُعيد ضبط البيانات المحلية')}}
+async function importData(ev){let file=ev.target.files?.[0];if(!file)return;try{let data=JSON.parse(await file.text());if(!data||!data.profile||!Array.isArray(data.evidence))throw Error('format');if(!confirm('استيراد النسخة سيستبدل بيانات الملف الحالية. هل تريدين المتابعة؟'))return;let safeEvidence=data.evidence.filter(e=>e&&typeof e.title==='string'&&typeof e.url==='string'&&isValidUrl(e.url)&&cat(e.category)).map(e=>({id:String(e.id||'ev_'+Math.random()),title:e.title,url:e.url,category:e.category,date:String(e.date||''),desc:String(e.desc||''),tag:String(e.tag||'')}));state={galleryActivitiesInitialized:GALLERY_ACTIVITY_VERSION,profile:{...BASE.profile,...Object.fromEntries(Object.keys(BASE.profile).map(k=>[k,k==='job'?cleanJob(data.profile[k]):String(data.profile[k]??BASE.profile[k])]))},profileVisibility:Object.fromEntries(PROFILE_FIELDS.map(([key])=>[key,data.profileVisibility?.[key]!==false])),vision:typeof data.vision==='string'?data.vision:BASE.vision,mission:typeof data.mission==='string'?data.mission:BASE.mission,goals:Array.isArray(data.goals)?data.goals.filter(g=>typeof g==='string'):BASE.goals,evidence:safeEvidence,initiatives:(Array.isArray(data.initiatives)?data.initiatives:[]).filter(x=>x&&typeof x.title==='string'&&x.title.trim()).map(x=>({id:String(x.id||'initiative_'+Math.random().toString(36).slice(2)),title:String(x.title).slice(0,180),type:String(x.type||'مبادرة تعليمية').slice(0,80),date:String(x.date||''),description:String(x.description||''),goals:String(x.goals||''),impact:String(x.impact||''),url:typeof x.url==='string'&&isValidUrl(x.url)?x.url:'',preview:typeof x.preview==='string'&&isValidUrl(x.preview)?x.preview:''})),notes:(data.notes&&typeof data.notes==='object'&&!Array.isArray(data.notes))?data.notes:{},folders:(data.folders&&typeof data.folders==='object'&&!Array.isArray(data.folders))?Object.fromEntries(Object.entries(data.folders).filter(([k,v])=>cat(k)&&typeof v==='string'&&isValidUrl(v))):{},extraVisibility:(data.extraVisibility&&typeof data.extraVisibility==='object'&&!Array.isArray(data.extraVisibility))?Object.fromEntries(EXTRAS.map(x=>[x.id,data.extraVisibility[x.id]!==false])):{},cvMode:['text','image','both'].includes(data.cvMode)?data.cvMode:'text',cvImage:typeof data.cvImage==='string'&&/^data:image\/(?:jpeg|png|webp);base64,[a-zA-Z0-9+/=]+$/.test(data.cvImage)?data.cvImage:''};save();navigate('home');toast('تم استيراد النسخة الاحتياطية بنجاح')}catch(e){toast('ملف النسخة الاحتياطية غير صالح')}finally{ev.target.value=''}}
+function resetData(){if(confirm('هل تريدين إزالة جميع الشواهد والتعديلات المحلية؟ هذا الإجراء لا يمكن التراجع عنه دون نسخة احتياطية.')){state=structuredClone(BASE);state.galleryActivitiesInitialized=GALLERY_ACTIVITY_VERSION;save();navigate('home');toast('أُعيد ضبط البيانات المحلية')}}
 function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('overlay').classList.toggle('show')}function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
 let toastTimer;function toast(msg){let el=document.getElementById('toast');el.textContent=msg;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',3400)}document.getElementById('modalLayer').addEventListener('click',e=>{if(e.target.id==='modalLayer')closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 /* تطويرات الإصدار الثاني: حفظ وإدارة مجلدات الأدلة + وضع العرض + تقرير التجميع */
@@ -780,16 +792,64 @@ const EVIDENCE_GALLERIES={
  x1:{theme:'planning',icon:'▤',description:'خطط الدروس، والأنشطة المتمايزة، وأدوات التقويم التي توثّق التخطيط للتعلّم.'},
  x4:{theme:'ai',icon:'✧',description:'تطبيقات توظيف الذكاء الاصطناعي في التعليم، مع شواهد على المراجعة والتطوير.'}
 };
+const PORTFOLIO_ACTIVITY_ORIGIN='https://mahamrashed2018-cyber.github.io';
+const PORTFOLIO_ACTIVITY_PATH='/maha2030/';
+const GALLERY_ACTIVITY_VERSION=2;
+const GALLERY_ACTIVITIES=[
+ ['scratch-lab','x1','AI_activities2/Scratch_lab','مختبر الحركة الذكي','التعلم المتمايز · الصف السادس','سبع بيئات لتطبيق تقنيات الرسوم المتحركة في سكراتش.','▤'],
+ ['scratch-puzzle','x1','AI_activities2/scratch_puzzle','أحجية المحققة الرقمية','التقويم التكويني · الصف الرابع','مراجعة جماعية لأساسيات سكراتش، تكشف فيها كل إجابة جزءًا من الصورة.','◈'],
+ ['digital-detective','x4','AI_activities2/digital_detective','مغامرة المحققة الرقمية المبدعة','تصميم نشاط تفاعلي','مغامرة متدرجة في الخوارزميات وأساسيات سكراتش.','✧'],
+ ['revision','x4','AI_activities2/Revision','اختبار المحققة الرقمية','تصميم أداة تقويم','اختبار من ستة أسئلة عن مصادر المعلومات والسلامة على الإنترنت مع تصحيح فوري.','◉'],
+ ['repeat','x1','ai%20activiteies3/repete','مهندسات الأوامر – سرّ التكرار الذكي','درس تفاعلي · الصف الرابع','درس في التكرار بسكراتش وفق نموذج 4MAT، يضم محاكاة تمهيدية وأنشطة تطبيقية.','↻',2],
+ ['decision','x4','ai%20activiteies3/Decision','مهندسات المنطق الرقمي – القرارات المركبة','درس تفاعلي · الصف السادس','تصميم درس تفاعلي في القرارات المركبة بسكراتش، يبدأ بمراجعة العمليات والمقارنات قبل تطبيق الشروط.','✧',2]
+].map(([id,category,folder,title,tag,desc,icon,version=1])=>({
+ id:'gallery-'+id,category,title,tag,desc,icon,version,url:PORTFOLIO_ACTIVITY_ORIGIN+PORTFOLIO_ACTIVITY_PATH+folder+'/index.html'
+}));
+function galleryActivity(url){
+ if(!isValidUrl(url))return;
+ const parsed=new URL(url);
+ const githubFile=parsed.origin==='https://github.com'&&parsed.pathname.startsWith('/mahamrashed2018-cyber/maha2030/blob/main/');
+ if(parsed.origin!==PORTFOLIO_ACTIVITY_ORIGIN&&!githubFile)return;
+ const sourcePath=githubFile?parsed.pathname.replace('/mahamrashed2018-cyber/maha2030/blob/main/','/maha2030/'):parsed.pathname;
+ const path=sourcePath.replace(/(?:\/index\.html|\/)$/,'');
+ return GALLERY_ACTIVITIES.find(item=>new URL(item.url).pathname.slice(0,-11)===path);
+}
+function initializeGalleryActivities(){
+ if(window.__PUBLISHED_SNAPSHOT__)return;
+ const previousVersion=Number(state.galleryActivitiesInitialized)||0;
+ if(previousVersion>=GALLERY_ACTIVITY_VERSION)return;
+ const existing=new Set();
+ for(const evidence of state.evidence){
+  const activity=galleryActivity(evidence.url);
+  if(!activity)continue;
+  existing.add(activity.id);
+  if(new URL(evidence.url).hostname==='github.com')evidence.url=activity.url;
+ }
+ state.evidence.push(...GALLERY_ACTIVITIES.filter(item=>item.version>previousVersion&&!existing.has(item.id)).map(({icon,version,...item})=>item));
+ state.galleryActivitiesInitialized=GALLERY_ACTIVITY_VERSION;
+ save();
+}
+function previewGalleryActivity(id){
+ const evidence=state.evidence.find(item=>item.id===id);
+ const activity=galleryActivity(evidence?.url);
+ if(!activity)return;
+ openModal(evidence.title,`<div class="showcase-preview">
+ <iframe title="${esc(evidence.title)}" src="${esc(activity.url)}" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+ <div class="page-tools"><a class="btn" href="${esc(activity.url)}" target="_blank" rel="noopener noreferrer">فتح النشاط في تبويب مستقل ↗</a></div>
+ </div>`);
+ document.getElementById('modalLayer').classList.add('showcase-preview-layer');
+}
 function galleryEvidenceCard(e,gallery){
  const id=esc(e.id);
+ const activity=galleryActivity(e.url);
  return `<article class="showcase-card" data-evidence-card>
-  <div class="showcase-cover" aria-hidden="true"><span>${gallery.icon}</span></div>
+  ${activity?`<button class="showcase-cover showcase-play" type="button" data-id="${id}" onclick="previewGalleryActivity(this.dataset.id)" aria-label="معاينة ${esc(e.title)}"><span aria-hidden="true">${activity.icon}</span><b>معاينة النشاط ▷</b></button>`:`<div class="showcase-cover" aria-hidden="true"><span>${gallery.icon}</span></div>`}
   <div class="showcase-card-body">
    ${e.tag||e.date?`<div class="showcase-meta">${e.tag?`<span>${esc(e.tag)}</span>`:''}${e.date?`<time datetime="${esc(e.date)}">${esc(e.date)}</time>`:''}</div>`:''}
    <h3>${esc(e.title)}</h3>
    ${e.desc?`<details class="showcase-description"><summary>وصف الشاهد</summary><p>${esc(e.desc)}</p></details>`:''}
    <div class="showcase-card-actions">
-    ${isValidUrl(e.url)?`<a class="btn small" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer" aria-label="فتح الشاهد: ${esc(e.title)}">فتح الشاهد ↗</a>`:''}
+    ${isValidUrl(e.url)?`<a class="btn small" href="${esc(activity?.url||e.url)}" target="_blank" rel="noopener noreferrer" aria-label="فتح الشاهد: ${esc(e.title)}">فتح الشاهد ↗</a>`:''}
     ${evaluatorMode?'':`<button type="button" class="btn outline small edit-control" data-id="${id}" onclick="openEvidenceModal(null,this.dataset.id)">تعديل</button><button type="button" class="btn danger small edit-control" data-id="${id}" onclick="deleteEvidence(this.dataset.id)">حذف</button>`}
    </div>
   </div>
@@ -813,15 +873,12 @@ function evidenceGallery(c){
    <div class="showcase-hero-copy">
     <h1 id="showcase-title">${esc(c.name)}</h1>
     <p>${gallery.description}</p>
-    <div class="showcase-actions">
-     ${evaluatorMode?'':`<button type="button" class="btn edit-control" onclick="openEvidenceModal('${c.id}')">＋ إضافة شاهد</button>`}
-     ${canOpenFolder?`<a class="btn outline" href="${esc(link)}" target="_blank" rel="noopener noreferrer">فتح مجلد الشواهد ↗</a>`:''}
-    </div>
    </div>
    <div class="showcase-hero-art" aria-hidden="true"><span>${gallery.icon}</span></div>
   </header>
   <div class="showcase-toolbar">
-   <div><h2>الشواهد</h2><p id="showcase-count" role="status">${items.length} من ${items.length} شواهد</p></div>
+   <div><h2>معرض الشواهد</h2><p id="showcase-count" role="status">عدد الشواهد: ${items.length}</p></div>
+   ${canOpenFolder?`<a class="btn outline small" href="${esc(link)}" target="_blank" rel="noopener noreferrer">مجلد الشواهد ↗</a>`:''}
    ${items.length?`<input type="search" class="search" aria-label="البحث في شواهد القسم" placeholder="ابحثي في شواهد القسم" oninput="filterEvidenceGallery(this,'${c.id}')">`:''}
   </div>
   <div class="showcase-grid" id="showcase-results">
@@ -829,7 +886,7 @@ function evidenceGallery(c){
   </div>
   ${evaluatorMode
     ?(hasNotes?`<div class="showcase-notes">${noteFields(c.id)}</div>`:'')
-    :`<details class="showcase-notes showcase-management edit-control"><summary>إدارة التوثيق والأثر</summary><div class="showcase-management-body">${folderSection(c)}${noteFields(c.id)}${qualitySection(c)}</div></details>`}
+    :`<details class="showcase-notes showcase-management edit-control"><summary>إدارة الشواهد والأثر</summary><div class="showcase-management-body"><button type="button" class="btn edit-control" onclick="openEvidenceModal('${c.id}')">＋ إضافة شاهد</button>${folderSection(c)}${noteFields(c.id)}${qualitySection(c)}</div></details>`}
  </section>`;
 }
 
@@ -1397,6 +1454,7 @@ exportReviewer=function(){
  document.body.appendChild(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
  toast('تم تنزيل reviewer.html بأحدث الشواهد وروابط Drive. ارفعيه بجوار index.html في GitHub.');
 };
+initializeGalleryActivities();
 render();
 
 </script></body></html>
