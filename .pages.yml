@@ -423,6 +423,9 @@ content:
     - name: date
       label: التاريخ
       type: string
+  - name: driveApiKey
+    label: مفتاح عرض بطاقات Google Drive
+    type: string
   - name: folders
     label: مجلدات العرض التلقائي من Drive
     type: object
