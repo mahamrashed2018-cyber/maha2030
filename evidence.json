@@ -1,0 +1,42 @@
+{
+  "planning": [
+    {
+      "title": "مختبر الحركة الذكي",
+      "url": "https://mahamrashed2018-cyber.github.io/maha2030/AI_activities2/Scratch_lab/index.html",
+      "tag": "التعلم المتمايز · الصف السادس",
+      "desc": "سبع بيئات لتطبيق تقنيات الرسوم المتحركة في سكراتش."
+    },
+    {
+      "title": "أحجية المحققة الرقمية",
+      "url": "https://mahamrashed2018-cyber.github.io/maha2030/AI_activities2/scratch_puzzle/index.html",
+      "tag": "التقويم التكويني · الصف الرابع",
+      "desc": "مراجعة جماعية لأساسيات سكراتش، تكشف فيها كل إجابة جزءًا من الصورة."
+    },
+    {
+      "title": "مهندسات الأوامر – سرّ التكرار الذكي",
+      "url": "https://mahamrashed2018-cyber.github.io/maha2030/ai%20activiteies3/repete/index.html",
+      "tag": "درس تفاعلي · الصف الرابع",
+      "desc": "درس في التكرار بسكراتش وفق نموذج 4MAT، يضم محاكاة تمهيدية وأنشطة تطبيقية."
+    }
+  ],
+  "ai": [
+    {
+      "title": "مغامرة المحققة الرقمية المبدعة",
+      "url": "https://mahamrashed2018-cyber.github.io/maha2030/AI_activities2/digital_detective/index.html",
+      "tag": "تصميم نشاط تفاعلي",
+      "desc": "مغامرة متدرجة في الخوارزميات وأساسيات سكراتش."
+    },
+    {
+      "title": "اختبار المحققة الرقمية",
+      "url": "https://mahamrashed2018-cyber.github.io/maha2030/AI_activities2/Revision/index.html",
+      "tag": "تصميم أداة تقويم",
+      "desc": "اختبار من ستة أسئلة عن مصادر المعلومات والسلامة على الإنترنت مع تصحيح فوري."
+    },
+    {
+      "title": "مهندسات المنطق الرقمي – القرارات المركبة",
+      "url": "https://mahamrashed2018-cyber.github.io/maha2030/ai%20activiteies3/Decision/index.html",
+      "tag": "درس تفاعلي · الصف السادس",
+      "desc": "تصميم درس تفاعلي في القرارات المركبة بسكراتش، يبدأ بمراجعة العمليات والمقارنات قبل تطبيق الشروط."
+    }
+  ]
+}

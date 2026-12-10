@@ -1,0 +1,14 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>نقل شواهد المعرضين</title><style>body{font:18px/1.8 Tahoma,sans-serif;max-width:650px;margin:10vh auto;padding:24px;color:#183e40}input,a{display:block;margin:20px 0}</style><h1>نقل شواهد المعرضين</h1><label>اختاري نسخة البيانات الاحتياطية التي صدّرتِها من ملف الإنجاز. ستتم قراءة الملف على جهازك.</label><input type="file" accept=".json" id="f"><p id="status" role="status"></p><a hidden id="out" style="display:none" download="evidence.json">تنزيل شواهد المعرضين</a><script>
+let lastUrl='';
+f.onchange=async()=>{
+ const output=document.getElementById('out'),status=document.getElementById('status');
+ output.style.display='none';if(lastUrl)URL.revokeObjectURL(lastUrl);
+ try{const backup=JSON.parse(await f.files[0].text());if(!Array.isArray(backup.evidence))throw Error();
+ const result={planning:[],ai:[]};
+ for(const e of backup.evidence){const group={x1:'planning',x4:'ai'}[e.category];if(!group)continue;
+ const {title,url,desc,tag,date}=e;result[group].push({title,url,desc,tag,date});}
+ lastUrl=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));output.href=lastUrl;output.style.display='block';output.hidden=false;
+ status.textContent='التخطيط التعليمي: '+result.planning.length+'، الذكاء الاصطناعي: '+result.ai.length;
+ }catch{status.textContent='اختاري ملف JSON من تصدير البيانات في لوحة إدارة ملف الإنجاز.'}
+};
+</script></html>
