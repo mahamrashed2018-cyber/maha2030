@@ -1,0 +1,486 @@
+content:
+- name: evidence
+  label: معرض الشواهد
+  type: file
+  path: evidence.json
+  format: json
+  fields:
+  - name: planning
+    label: التخطيط التعليمي
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: عنوان الشاهد
+      type: string
+      required: true
+    - name: url
+      label: رابط التشغيل
+      type: string
+      required: true
+    - name: desc
+      label: وصف الشاهد
+      type: text
+    - name: tag
+      label: التصنيف أو الصف
+      type: string
+    - name: date
+      label: التاريخ
+      type: string
+  - name: ai
+    label: الذكاء الاصطناعي في التعليم
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: عنوان الشاهد
+      type: string
+      required: true
+    - name: url
+      label: رابط التشغيل
+      type: string
+      required: true
+    - name: desc
+      label: وصف الشاهد
+      type: text
+    - name: tag
+      label: التصنيف أو الصف
+      type: string
+    - name: date
+      label: التاريخ
+      type: string
+  - name: c1
+    label: أداء الواجبات الوظيفية
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: عنوان الشاهد
+      type: string
+      required: true
+    - name: url
+      label: رابط التشغيل
+      type: string
+      required: true
+    - name: desc
+      label: وصف الشاهد
+      type: text
+    - name: tag
+      label: التصنيف أو الصف
+      type: string
+    - name: date
+      label: التاريخ
+      type: string
+  - name: c2
+    label: التفاعل مع المجتمع المهني
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: عنوان الشاهد
+      type: string
+      required: true
+    - name: url
+      label: رابط التشغيل
+      type: string
+      required: true
+    - name: desc
+      label: وصف الشاهد
+      type: text
+    - name: tag
+      label: التصنيف أو الصف
+      type: string
+    - name: date
+      label: التاريخ
+      type: string
+  - name: c3
+    label: التفاعل مع أولياء الأمور
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: عنوان الشاهد
+      type: string
+      required: true
+    - name: url
+      label: رابط التشغيل
+      type: string
+      required: true
+    - name: desc
+      label: وصف الشاهد
+      type: text
+    - name: tag
+      label: التصنيف أو الصف
+      type: string
+    - name: date
+      label: التاريخ
+      type: string
+  - name: c4
+    label: التنويع في استراتيجيات التدريس
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: عنوان الشاهد
+      type: string
+      required: true
+    - name: url
+      label: رابط التشغيل
+      type: string
+      required: true
+    - name: desc
+      label: وصف الشاهد
+      type: text
+    - name: tag
+      label: التصنيف أو الصف
+      type: string
+    - name: date
+      label: التاريخ
+      type: string
+  - name: c5
+    label: تحسين نتائج المتعلمين
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: عنوان الشاهد
+      type: string
+      required: true
+    - name: url
+      label: رابط التشغيل
+      type: string
+      required: true
+    - name: desc
+      label: وصف الشاهد
+      type: text
+    - name: tag
+      label: التصنيف أو الصف
+      type: string
+    - name: date
+      label: التاريخ
+      type: string
+  - name: c6
+    label: إعداد وتنفيذ خطة التعلم
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: عنوان الشاهد
+      type: string
+      required: true
+    - name: url
+      label: رابط التشغيل
+      type: string
+      required: true
+    - name: desc
+      label: وصف الشاهد
+      type: text
+    - name: tag
+      label: التصنيف أو الصف
+      type: string
+    - name: date
+      label: التاريخ
+      type: string
+  - name: c7
+    label: توظيف تقنيات ووسائل التعلم المناسبة
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: عنوان الشاهد
+      type: string
+      required: true
+    - name: url
+      label: رابط التشغيل
+      type: string
+      required: true
+    - name: desc
+      label: وصف الشاهد
+      type: text
+    - name: tag
+      label: التصنيف أو الصف
+      type: string
+    - name: date
+      label: التاريخ
+      type: string
+  - name: c8
+    label: تهيئة بيئة تعليمية
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: عنوان الشاهد
+      type: string
+      required: true
+    - name: url
+      label: رابط التشغيل
+      type: string
+      required: true
+    - name: desc
+      label: وصف الشاهد
+      type: text
+    - name: tag
+      label: التصنيف أو الصف
+      type: string
+    - name: date
+      label: التاريخ
+      type: string
+  - name: c9
+    label: الإدارة الصفية
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: عنوان الشاهد
+      type: string
+      required: true
+    - name: url
+      label: رابط التشغيل
+      type: string
+      required: true
+    - name: desc
+      label: وصف الشاهد
+      type: text
+    - name: tag
+      label: التصنيف أو الصف
+      type: string
+    - name: date
+      label: التاريخ
+      type: string
+  - name: c10
+    label: تحليل نتائج المتعلمين وتشخيص مستوياتهم
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: عنوان الشاهد
+      type: string
+      required: true
+    - name: url
+      label: رابط التشغيل
+      type: string
+      required: true
+    - name: desc
+      label: وصف الشاهد
+      type: text
+    - name: tag
+      label: التصنيف أو الصف
+      type: string
+    - name: date
+      label: التاريخ
+      type: string
+  - name: c11
+    label: تنوع أساليب التقويم
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: عنوان الشاهد
+      type: string
+      required: true
+    - name: url
+      label: رابط التشغيل
+      type: string
+      required: true
+    - name: desc
+      label: وصف الشاهد
+      type: text
+    - name: tag
+      label: التصنيف أو الصف
+      type: string
+    - name: date
+      label: التاريخ
+      type: string
+  - name: x2
+    label: التطوير المهني
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: عنوان الشاهد
+      type: string
+      required: true
+    - name: url
+      label: رابط التشغيل
+      type: string
+      required: true
+    - name: desc
+      label: وصف الشاهد
+      type: text
+    - name: tag
+      label: التصنيف أو الصف
+      type: string
+    - name: date
+      label: التاريخ
+      type: string
+  - name: x3
+    label: معرض المبادرات
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: عنوان الشاهد
+      type: string
+      required: true
+    - name: url
+      label: رابط التشغيل
+      type: string
+      required: true
+    - name: desc
+      label: وصف الشاهد
+      type: text
+    - name: tag
+      label: التصنيف أو الصف
+      type: string
+    - name: date
+      label: التاريخ
+      type: string
+  - name: x5
+    label: التحصيل الدراسي وقياس الأثر
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: عنوان الشاهد
+      type: string
+      required: true
+    - name: url
+      label: رابط التشغيل
+      type: string
+      required: true
+    - name: desc
+      label: وصف الشاهد
+      type: text
+    - name: tag
+      label: التصنيف أو الصف
+      type: string
+    - name: date
+      label: التاريخ
+      type: string
+  - name: x6
+    label: الإنجازات والتكريم
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: عنوان الشاهد
+      type: string
+      required: true
+    - name: url
+      label: رابط التشغيل
+      type: string
+      required: true
+    - name: desc
+      label: وصف الشاهد
+      type: text
+    - name: tag
+      label: التصنيف أو الصف
+      type: string
+    - name: date
+      label: التاريخ
+      type: string
+  - name: x7
+    label: الممارسات التعليمية المتميزة
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: عنوان الشاهد
+      type: string
+      required: true
+    - name: url
+      label: رابط التشغيل
+      type: string
+      required: true
+    - name: desc
+      label: وصف الشاهد
+      type: text
+    - name: tag
+      label: التصنيف أو الصف
+      type: string
+    - name: date
+      label: التاريخ
+      type: string
+  - name: x8
+    label: التأمل المهني والتطوير
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: عنوان الشاهد
+      type: string
+      required: true
+    - name: url
+      label: رابط التشغيل
+      type: string
+      required: true
+    - name: desc
+      label: وصف الشاهد
+      type: text
+    - name: tag
+      label: التصنيف أو الصف
+      type: string
+    - name: date
+      label: التاريخ
+      type: string
+  - name: folders
+    label: مجلدات العرض التلقائي من Drive
+    type: object
+    fields:
+    - name: c1
+      label: أداء الواجبات الوظيفية
+      type: string
+    - name: c2
+      label: التفاعل مع المجتمع المهني
+      type: string
+    - name: c3
+      label: التفاعل مع أولياء الأمور
+      type: string
+    - name: c4
+      label: التنويع في استراتيجيات التدريس
+      type: string
+    - name: c5
+      label: تحسين نتائج المتعلمين
+      type: string
+    - name: c6
+      label: إعداد وتنفيذ خطة التعلم
+      type: string
+    - name: c7
+      label: توظيف تقنيات ووسائل التعلم المناسبة
+      type: string
+    - name: c8
+      label: تهيئة بيئة تعليمية
+      type: string
+    - name: c9
+      label: الإدارة الصفية
+      type: string
+    - name: c10
+      label: تحليل نتائج المتعلمين وتشخيص مستوياتهم
+      type: string
+    - name: c11
+      label: تنوع أساليب التقويم
+      type: string
+    - name: x1
+      label: التخطيط التعليمي
+      type: string
+    - name: x2
+      label: التطوير المهني
+      type: string
+    - name: x3
+      label: معرض المبادرات
+      type: string
+    - name: x4
+      label: الذكاء الاصطناعي في التعليم
+      type: string
+    - name: x5
+      label: التحصيل الدراسي وقياس الأثر
+      type: string
+    - name: x6
+      label: الإنجازات والتكريم
+      type: string
+    - name: x7
+      label: الممارسات التعليمية المتميزة
+      type: string
+    - name: x8
+      label: التأمل المهني والتطوير
+      type: string
