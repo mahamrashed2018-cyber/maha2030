@@ -640,7 +640,7 @@ function renderNav(){document.getElementById('nav').innerHTML='<div class="nav-t
 function navigate(id){if(window.__PUBLISHED_SNAPSHOT__ && id==='settings')id='evaluation';current=id;query='';render();closeSidebar();window.scrollTo({top:0,behavior:'smooth'})}function render(){renderNav();let t={home:'الرئيسية',vision:'الرؤية والرسالة',goals:'الأهداف المهنية',cv:'السيرة الذاتية',evaluation:'عناصر التقييم',all:'جميع الشواهد',settings:'الإعدادات'}[current]||cat(current)?.name||'الرئيسية';document.getElementById('crumb').textContent=t;let root=document.getElementById('content');root.innerHTML=current==='home'?home():current==='vision'?vision():current==='goals'?professionalGoals():current==='cv'?cv():current==='evaluation'?evaluation():current==='all'?allEvidence():current==='settings'?settings():cat(current)?detail(cat(current)):home()}
 function intro(k,title,sub){return `<div class="page-intro"><div class="kicker">${esc(k)}</div><h1>${esc(title)}</h1><p>${esc(sub)}</p></div>`}
 function stat(label,num,ic){return `<div class="stat"><div><span class="number">${num}</span><span class="label">${label}</span></div><span class="iconbox">${ic}</span></div>`}
-function catCard(c){return `<div class="card category-card"><div class="cat-top"><span class="cat-icon">${c.icon}</span><span class="catnum">${c.id.startsWith('c')?'عنصر '+c.id.slice(1):'قسم مهني'}</span></div><h3>${esc(c.name)}</h3><p>${esc(c.description)}</p><div class="cat-foot"><span class="completion ${sectionHasContent(c.id)?'done':'pending'}">${sectionHasContent(c.id)?'✓ مكتمل':'○ غير مكتمل'}</span><small>${count(c.id)} ${count(c.id)===1?'شاهد':'شواهد'}</small><button class="btn ghost small" onclick="navigate('${c.id}')">استعراض ←</button></div></div>`}
+function catCard(c){return `<div class="card category-card"><div class="cat-top"><span class="cat-icon">${c.icon}</span><span class="catnum">${c.id.startsWith('c')?'عنصر '+c.id.slice(1):'قسم مهني'}</span></div><h3>${esc(c.name)}</h3><p>${esc(c.description)}</p><div class="cat-foot"><span class="completion ${sectionHasContent(c.id)?'done':'pending'}">${sectionHasContent(c.id)?'✓ مكتمل':'○ غير مكتمل'}</span><small>${evidenceBadge(c.id)}</small><button class="btn ghost small" onclick="navigate('${c.id}')">استعراض ←</button></div></div>`}
 function home(){return `<section class="hero"><div class="eyebrow">وزارة التعليم · ${esc(state.profile.office)}</div><h1>ملف الإنجاز المهني</h1><p>مسيرة مهنية نحو تعليم رقمي إبداعي، توثق الممارسات التعليمية وتبرز الإنجازات وأثر التعلم.</p><div class="hero-bottom"><button class="btn" onclick="navigate('evaluation')">استعراض عناصر التقييم ←</button><span class="hero-chip">${esc(state.profile.name)}</span><span class="hero-chip">${esc(state.profile.school)}</span>${state.profile.year?`<span class="hero-chip">${esc(state.profile.year)}</span>`:''}</div></section><div class="grid stats">${stat('عناصر التقييم','11','▦')}${stat('العناصر الموثقة',filled()+' / 11','✓')}${stat('الشواهد المضافة',state.evidence.length,'▣')}${stat('اكتمال التوثيق',pct()+'%','◉')}</div><div class="mini-panel"><div class="card card-pad"><div class="evidence-head"><h3>حالة توثيق عناصر التقييم</h3><span class="tag">${filled()} من 11 عنصرًا</span></div><div class="progress"><span style="width:${pct()}%"></span></div><p class="muted" style="margin-bottom:0">يُحدَّث تلقائيًا عند إضافة شاهد أو رابط مجلد أو توثيق مهني إلى العنصر. لا يمثل درجة تقييم الأداء الوظيفي.</p></div><div class="card card-pad"><h3>وصول سريع</h3><div class="quick"><button class="btn outline small" onclick="navigate('cv')">السيرة الذاتية</button><button class="btn outline small" onclick="navigate('vision')">الرؤية والرسالة</button><button class="btn outline small" onclick="navigate('all')">الأدلة والشواهد</button></div></div></div><div class="section-head"><div><h2>عناصر تقييم الأداء الوظيفي</h2><p>11 عنصرًا بحسب الصورة المرفقة، لكل منها صفحة توثيق مستقلة</p></div><button class="btn outline small" onclick="navigate('evaluation')">عرض جميع العناصر ←</button></div><div class="grid cards">${CATEGORIES.map(catCard).join('')}</div><div class="section-head"><div><h2>أقسام الإنجاز المهني</h2><p>أقسام إضافية لتنظيم الممارسات والشهادات والإنجازات</p></div></div><div class="grid cards">${EXTRAS.map(catCard).join('')}</div>`}
 function evaluation(){return intro('الأداء الوظيفي','عناصر تقييم الأداء الوظيفي','جميع العناصر الإحدى عشرة الواردة في الصورة المرجعية، مع توثيق مستقل للأدلة والشواهد.')+`<div class="grid stats">${stat('إجمالي العناصر',11,'▦')}${stat('العناصر الموثقة',filled(),'✓')}${stat('العناصر دون شواهد',11-filled(),'○')}${stat('اكتمال التوثيق',pct()+'%','↗')}</div><div class="section-head"><h2>استعراض العناصر</h2><div class="searchwrap"><input class="search" id="catSearch" placeholder="ابحثي عن عنصر تقييم..." oninput="filterCategories(this.value)" aria-label="بحث عناصر التقييم"></div></div><div id="catlist" class="grid cards">${CATEGORIES.map(catCard).join('')}</div>`}
 function filterCategories(q){document.getElementById('catlist').innerHTML=CATEGORIES.filter(c=>c.name.includes(q)||c.description.includes(q)).map(catCard).join('')||'<div class="empty">لا توجد عناصر مطابقة للبحث.</div>'}
@@ -727,7 +727,7 @@ function hasWrittenContent(id){
  return ['practices','impact','reflection','improve'].some(k=>String(n[k]||'').trim().length>0);
 }
 function sectionHasContent(id){
- return count(id)>0||!!folderUrl(id)||hasWrittenContent(id)||(id==='x3'&&state.initiatives.length>0);
+ return count(id)>0||!!folderUrl(id)||!!rootSections[id]?.length||hasWrittenContent(id)||(id==='x3'&&state.initiatives.length>0);
 }
 function openInitiativeModal(editing){
  if(evaluatorMode){toast('لا يمكن تعديل المبادرات في عرض المقيّمة');return;}
@@ -924,34 +924,72 @@ async function sectionsFromRoot(link){
  }
  return groups;
 }
+const folderScans=new Map();
+let evidenceConfigReady=false;
+function scanFolder(id,key){
+ const cacheKey=id+'/'+key;
+ if(folderScans.has(cacheKey))return folderScans.get(cacheKey);
+ const scan=(async()=>{
+  const entries=[];
+  const seen=new Set([id]);
+  const folders=[{id,key,path:[]}];
+  let incomplete=false;
+  for(const folder of folders){
+   try{
+    for await(const files of drivePages(folder.id,folder.key,false)){
+     for(const file of files){
+      if(seen.has(file.id))continue;
+      seen.add(file.id);
+      entries.push({file,path:folder.path});
+      if(file.mimeType==='application/vnd.google-apps.folder'){
+       folders.push({id:file.id,key:file.resourceKey||'',path:[...folder.path,file.name]});
+      }
+     }
+    }
+   }catch{incomplete=true}
+  }
+  return {entries,incomplete};
+ })();
+ folderScans.set(cacheKey,scan);
+ scan.then(result=>{if(result.incomplete)folderScans.delete(cacheKey)});
+ return scan;
+}
 async function loadDriveBoard(board){
  const status=board.querySelector('[role=status]');
  if(!driveApiKey){status.textContent='يمكن تصفّح الشواهد عبر زر فتح المجلد.';return}
- const cards=board.querySelector('.drive-cards');
- const folders=[{id:board.dataset.folder,key:board.dataset.resource,path:[]}];
- const seen=new Set([board.dataset.folder]);
- let count=0;
- let incomplete=false;
- for(const folder of folders){
-  if(!board.isConnected)return;
-  try{
-   for await(const files of drivePages(folder.id,folder.key,false)){
-    if(!board.isConnected)return;
-    const tiles=[];
-    for(const file of files){
-     if(seen.has(file.id))continue;
-     seen.add(file.id);
-     tiles.push(driveCard(file,folder.path));
-     if(file.mimeType==='application/vnd.google-apps.folder'){
-      folders.push({id:file.id,key:file.resourceKey||'',path:[...folder.path,file.name]});
-     }
-    }
-    cards.insertAdjacentHTML('beforeend',tiles.join(''));
-    count+=tiles.length;
-   }
-  }catch{incomplete=true}
+ const result=await scanFolder(board.dataset.folder,board.dataset.resource);
+ if(!board.isConnected)return;
+ board.querySelector('.drive-cards').innerHTML=result.entries.map(({file,path})=>driveCard(file,path)).join('');
+ status.textContent=result.incomplete?'تعذّر تحميل بعض البطاقات. يمكنك فتح المجلد في درايف.':result.entries.length?'عدد البطاقات: '+result.entries.length:'لا توجد ملفات أو مجلدات متاحة للعرض.';
+}
+function evidenceBadge(id){
+ return `<span data-evidence-total="${esc(id)}">جارٍ حساب الشواهد…</span>`;
+}
+async function updateEvidenceTotals(){
+ for(const el of document.querySelectorAll('[data-evidence-total]')){
+  if(el.dataset.started||!evidenceConfigReady)continue;
+  el.dataset.started='1';
+  updateEvidenceTotal(el);
  }
- status.textContent=incomplete?'تعذّر تحميل بعض البطاقات. يمكنك فتح المجلد في درايف.':count?'عدد البطاقات: '+count:'لا توجد ملفات أو مجلدات متاحة للعرض.';
+}
+async function updateEvidenceTotal(el){
+ const id=el.dataset.evidenceTotal;
+ const manual=combinedEvidence().filter(e=>e.category===id);
+ const direct=folderUrl(id);
+ const folders=(direct?[direct]:rootSections[id]||[]).map(driveFolderInfo).filter(Boolean);
+ if((folders.length&&!driveApiKey)||(!direct&&rootConfigured&&rootMessage)){
+  el.textContent='تعذّر حساب شواهد درايف';return;
+ }
+ const results=await Promise.all(folders.map(f=>scanFolder(f.id,f.key)));
+ const files=new Set();
+ for(const result of results){
+  for(const {file} of result.entries){
+   if(file.mimeType!=='application/vnd.google-apps.folder')files.add(file.id);
+  }
+ }
+ const total=files.size+manual.filter(e=>!files.has(driveFileId(e.url))).length;
+ const partial=results.some(r=>r.incomplete)||(!folders.length&&liveStatus);
+ el.textContent=partial?(total?'الشواهد المتاحة: '+total:'تعذّر التحقق من عدد الشواهد'):'عدد الشواهد: '+total;
 }
 function evidenceGallery(c){
  const gallery=themeFor(c);
@@ -962,7 +1000,7 @@ function evidenceGallery(c){
  return `<section class="evidence-showcase showcase-${gallery.theme}" aria-labelledby="showcase-title">
   <header class="showcase-hero">
    <div class="showcase-hero-copy">
-    <h1 id="showcase-title">${esc(c.name)}</h1>
+    <h1 id="showcase-title">${esc(c.name)}</h1><p>${evidenceBadge(c.id)}</p>
     <p>${gallery.description}</p>
    </div>
    <div class="showcase-hero-art" aria-hidden="true"><span>${gallery.icon}</span></div>
@@ -971,12 +1009,12 @@ function evidenceGallery(c){
   ${!link&&rootConfigured&&!rootSections[c.id]?'<p role="status">'+esc(rootMessage||'لم يظهر مجلد فرعي متاح باسم «'+c.name+'» داخل المجلد الرئيسي.')+'</p>':''}
   ${c.id==='x3'?initiativesSection():''}
   <div class="showcase-toolbar">
-   <div><h2>بطاقات الشواهد اليدوية</h2>${liveStatus?`<p role="status">${esc(liveStatus)}</p>`:''}<p id="showcase-count" role="status">عدد الشواهد: ${items.length}</p></div>
+   <div><h2>بطاقات الشواهد اليدوية</h2>${liveStatus?`<p role="status">${esc(liveStatus)}</p>`:''}<p id="showcase-count" role="status">الشواهد اليدوية: ${items.length}</p></div>
    ${canOpenFolder&&!driveBoard(link)?`<a class="btn outline small" href="${esc(link)}" target="_blank" rel="noopener noreferrer">مجلد الشواهد ↗</a>`:''}
    ${items.length?`<input type="search" class="search" aria-label="البحث في شواهد القسم" placeholder="ابحثي في شواهد القسم" oninput="filterEvidenceGallery(this,'${c.id}')">`:''}
   </div>
   <div class="showcase-grid" id="showcase-results">
-   ${items.length?items.map(e=>galleryEvidenceCard(e,gallery)).join(''):'<p class="showcase-empty">لم تُضف شواهد في هذا القسم بعد.</p>'}
+   ${items.length?items.map(e=>galleryEvidenceCard(e,gallery)).join(''):'<p class="showcase-empty">لم تُضف بطاقات يدوية في هذا القسم.</p>'}
   </div>
   ${evaluatorMode
     ?(hasNotes?`<div class="showcase-notes">${noteFields(c.id)}</div>`:'')
@@ -1298,7 +1336,7 @@ catCard=function(c){
  return `<article class="card category-card">
  <div class="cat-top"><span class="cat-icon" aria-hidden="true">${c.icon}</span><span class="catnum">${main?'المعيار '+String(c.id.slice(1)).padStart(2,'0'):'ملف داعم'}</span></div>
  <h3>${esc(c.name)}</h3><p>${esc(c.description)}</p>
- <div class="cat-foot"><span class="completion ${done?'done':'pending'}">${done?'✓ موثّق':'○ بانتظار التوثيق'}</span><small>${count(c.id)} ${count(c.id)===1?'شاهد':'شواهد'}</small><button type="button" class="btn ghost small" onclick="navigate('${c.id}')">استعراض ←</button></div>
+ <div class="cat-foot"><span class="completion ${done?'done':'pending'}">${done?'✓ موثّق':'○ بانتظار التوثيق'}</span><small>${evidenceBadge(c.id)}</small><button type="button" class="btn ghost small" onclick="navigate('${c.id}')">استعراض ←</button></div>
  </article>`;
 };
 home=function(){
@@ -1462,7 +1500,7 @@ function atlasEvaluationCards(q=''){
  return results.length?results.map(catCard).join(''):`<div class="empty">لا توجد معايير مطابقة. جرّبي عبارة بحث أخرى.</div>`;
 }
 function atlasEvalFilter(q){
- const el=document.getElementById('catlist');if(el)el.innerHTML=atlasEvaluationCards(q);
+ const el=document.getElementById('catlist');if(el){el.innerHTML=atlasEvaluationCards(q);updateEvidenceTotals()}
 }
 function atlasSetEvalView(v){
  atlasEvalView=v==='list'?'list':'grid';
@@ -1584,6 +1622,7 @@ async function refreshPublicEvidence(){
    try{rootSections=await sectionsFromRoot(data.driveRootFolder)}catch{rootMessage='تعذّر قراءة المجلد الرئيسي. تحققي من الرابط ومفتاح Drive وإتاحة مجلد الشواهد للعرض.'}
   }
  }catch(error){liveStatus='تعذّر تحميل الشواهد المنشورة. تظهر النسخة المحفوظة المتاحة.'}
+ evidenceConfigReady=true;
  render();
 }
 const renderPortfolioWithCMS=render;
@@ -1591,6 +1630,7 @@ render=function(){
  const original=state.evidence;
  state.evidence=combinedEvidence();
  try{renderPortfolioWithCMS();document.querySelectorAll(".drive-board[data-folder]").forEach(loadDriveBoard)}finally{state.evidence=original}
+ updateEvidenceTotals();
 };
 initializeGalleryActivities();
 render();
