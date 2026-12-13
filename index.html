@@ -878,9 +878,9 @@ function driveBoard(link){
  const info=driveFolderInfo(link);
  if(!info)return '';
  const {id,url,key}=info;
- return `<section class="drive-board" data-folder="${esc(id)}" data-resource="${esc(key)}"><div class="showcase-toolbar"><h2>معرض ملفات الشواهد</h2><a class="btn outline small" target="_blank" rel="noopener noreferrer" href="${esc(url.href)}">فتح المجلد ↗</a></div><p role="status">جارٍ تحميل البطاقات…</p><div class="drive-cards"></div></section>`;
+ return `<section class="drive-board" data-folder="${esc(id)}" data-resource="${esc(key)}"><div class="showcase-toolbar"><h2>معرض ملفات الشواهد</h2><a class="btn outline small" target="_blank" rel="noopener noreferrer" href="${esc(url.href)}">فتح في درايف ↗</a></div><p role="status">جارٍ تحميل البطاقات…</p><div class="drive-cards"></div></section>`;
 }
-function driveCard(file){
+function driveCard(file,path){
  const mime=file.mimeType||'';
  const folder=mime==='application/vnd.google-apps.folder';
  const [type,mark,tone]=folder?['مجلد','📁','amber']:mime.startsWith('image/')?['صورة','▧','teal']:mime.startsWith('video/')?['فيديو','▶','plum']:/pdf/.test(mime)?['مستند PDF','PDF','rose']:/presentation|powerpoint/.test(mime)?['عرض تقديمي','▤','amber']:/spreadsheet|excel/.test(mime)?['جدول بيانات','▦','teal']:['مستند','▤','blue'];
@@ -889,7 +889,7 @@ function driveCard(file){
  const link=target.href;
  const thumb=file.thumbnailLink;
  const image=thumb&&thumb.startsWith('https://')?`<img src="${esc(thumb)}" loading="lazy" alt="" onerror="this.remove()">`:'';
- return `<a class="drive-tile ${tone}" target="_blank" rel="noopener noreferrer" href="${esc(link)}"><div class="drive-cover"><span aria-hidden="true">${mark}</span>${image}</div><div class="drive-copy"><small>${type}</small><h3>${esc(file.name)}</h3><span>${folder?'فتح المجلد':'عرض الشاهد'} ↗</span></div></a>`;
+ return `<a class="drive-tile ${tone}" target="_blank" rel="noopener noreferrer" href="${esc(link)}"><div class="drive-cover"><span aria-hidden="true">${mark}</span>${image}</div><div class="drive-copy"><small>${type}</small><h3>${esc(file.name)}</h3>${path.length?`<small>${esc(path.join(" / "))}</small>`:''}<span>${folder?'تصفّح المجلد':'عرض الشاهد ↗'}</span></div></a>`;
 }
 async function* drivePages(folder,key,foldersOnly){
  let token='';
@@ -927,15 +927,31 @@ async function sectionsFromRoot(link){
 async function loadDriveBoard(board){
  const status=board.querySelector('[role=status]');
  if(!driveApiKey){status.textContent='يمكن تصفّح الشواهد عبر زر فتح المجلد.';return}
+ const cards=board.querySelector('.drive-cards');
+ const folders=[{id:board.dataset.folder,key:board.dataset.resource,path:[]}];
+ const seen=new Set([board.dataset.folder]);
  let count=0;
- try{
-  for await(const files of drivePages(board.dataset.folder,board.dataset.resource,false)){
-   if(!board.isConnected)return;
-   board.querySelector('.drive-cards').insertAdjacentHTML('beforeend',files.map(driveCard).join(''));
-   count+=files.length;
-  }
-  status.textContent=count?'عدد الملفات والمجلدات المعروضة: '+count:'لا توجد ملفات أو مجلدات متاحة للعرض مباشرة داخل هذا المجلد.';
- }catch{status.textContent='تعذّر تحميل جميع البطاقات. يمكنك فتح المجلد من الزر أعلاه.'}
+ let incomplete=false;
+ for(const folder of folders){
+  if(!board.isConnected)return;
+  try{
+   for await(const files of drivePages(folder.id,folder.key,false)){
+    if(!board.isConnected)return;
+    const tiles=[];
+    for(const file of files){
+     if(seen.has(file.id))continue;
+     seen.add(file.id);
+     tiles.push(driveCard(file,folder.path));
+     if(file.mimeType==='application/vnd.google-apps.folder'){
+      folders.push({id:file.id,key:file.resourceKey||'',path:[...folder.path,file.name]});
+     }
+    }
+    cards.insertAdjacentHTML('beforeend',tiles.join(''));
+    count+=tiles.length;
+   }
+  }catch{incomplete=true}
+ }
+ status.textContent=incomplete?'تعذّر تحميل بعض البطاقات. يمكنك فتح المجلد في درايف.':count?'عدد البطاقات: '+count:'لا توجد ملفات أو مجلدات متاحة للعرض.';
 }
 function evidenceGallery(c){
  const gallery=themeFor(c);
