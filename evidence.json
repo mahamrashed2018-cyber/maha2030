@@ -39,5 +39,24 @@
       "tag": "درس تفاعلي · الصف السادس"
     }
   ],
-  "driveApiKey": "AIzaSyC_MESKEy5Ctl6A4WDhopk9RNDDv6cRN9k"
+  "driveApiKey": "AIzaSyC_MESKEy5Ctl6A4WDhopk9RNDDv6cRN9k",
+  "folders": {
+    "c1": "https://drive.google.com/drive/folders/1SgdnFeSNoMeQzlIoscH_O8RznXyvtYvQ?usp=sharing",
+    "c2": "https://drive.google.com/drive/folders/1WZR-xZEHMsE5_eV8FhuOE4qdjvjAfemq?usp=sharing",
+    "c3": "https://drive.google.com/drive/folders/16NumFmklmQvY26mfuIGrgGKWXJUYueWZ?usp=sharing",
+    "c4": "https://drive.google.com/drive/folders/1uF1B2nS1Rbq_YUxUCOIqU9fhfcSaBjc7?usp=sharing",
+    "c5": "https://drive.google.com/drive/folders/19HodAvJcF1Bq8TZnxTyG5aIiIla7BuP2?usp=sharing",
+    "c6": "https://drive.google.com/drive/folders/19sncOrOLLx_DhDxrrgGuAuzNX8F3gAmB?usp=sharing",
+    "c7": "https://drive.google.com/drive/folders/1kcsLtCtRgrp7imVpvrzdJpCJp_mOOWcX?usp=sharing",
+    "c8": "https://drive.google.com/drive/folders/1N7r9ZMfxIJmyMfxxdTiWSngA2XyClA1S?usp=drive_link",
+    "c9": "https://drive.google.com/drive/folders/1AcNDNyiHOagogAZOiDLxW0t5dH56UtcH?usp=sharing",
+    "c10": "https://drive.google.com/drive/folders/1BlGGzStJD-YToHr6HiR-jvR4PCCfZ6wy?usp=sharing",
+    "c11": "https://drive.google.com/drive/folders/1hW7TKUytLKFfmfVXsFcUgDlrp4jzt2jy?usp=sharing",
+    "x1": "https://drive.google.com/drive/folders/1OL6--eINd2stlG6D4dihznNp1p2n28pd?usp=sharing",
+    "x2": "https://drive.google.com/drive/folders/13-jeyxyBliD_EQp0mHrCa2uUhS3RWNIX?usp=sharing",
+    "x3": "https://drive.google.com/drive/folders/11v_tvlxms0Ma7NOoK_EnmL8fWNeWQQVB?usp=sharing",
+    "x4": "https://drive.google.com/drive/folders/1f2KimBvgwA7yy0bcMbFtVcDQfz3teTIx?usp=sharing",
+    "x6": "https://drive.google.com/drive/folders/1OjRt3VXKSSI2d_7yngnAzFaAp15-B4E_?usp=sharing",
+    "x7": "https://drive.google.com/drive/folders/1ILomLHChOZ9Dhywf4oip90elSyK3t9FC?usp=sharing"
+  }
 }
