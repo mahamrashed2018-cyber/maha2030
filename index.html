@@ -880,7 +880,7 @@ function driveBoard(link){
  const {id,url,key}=info;
  return `<section class="drive-board" data-folder="${esc(id)}" data-resource="${esc(key)}"><div class="showcase-toolbar"><h2>معرض ملفات الشواهد</h2><a class="btn outline small" target="_blank" rel="noopener noreferrer" href="${esc(url.href)}">فتح في درايف ↗</a></div><p role="status">جارٍ تحميل البطاقات…</p><div class="drive-cards"></div></section>`;
 }
-function driveCard(file,path){
+function driveCard(file){
  const mime=file.mimeType||'';
  const folder=mime==='application/vnd.google-apps.folder';
  const [type,mark,tone]=folder?['مجلد','📁','amber']:mime.startsWith('image/')?['صورة','▧','teal']:mime.startsWith('video/')?['فيديو','▶','plum']:/pdf/.test(mime)?['مستند PDF','PDF','rose']:/presentation|powerpoint/.test(mime)?['عرض تقديمي','▤','amber']:/spreadsheet|excel/.test(mime)?['جدول بيانات','▦','teal']:['مستند','▤','blue'];
@@ -889,7 +889,7 @@ function driveCard(file,path){
  const link=target.href;
  const thumb=file.thumbnailLink;
  const image=thumb&&thumb.startsWith('https://')?`<img src="${esc(thumb)}" loading="lazy" alt="" onerror="this.remove()">`:'';
- return `<a class="drive-tile ${tone}" target="_blank" rel="noopener noreferrer" href="${esc(link)}"><div class="drive-cover"><span aria-hidden="true">${mark}</span>${image}</div><div class="drive-copy"><small>${type}</small><h3>${esc(file.name)}</h3>${path.length?`<small>${esc(path.join(" / "))}</small>`:''}<span>${folder?'تصفّح المجلد':'عرض الشاهد ↗'}</span></div></a>`;
+ return `<a class="drive-tile ${tone}" target="_blank" rel="noopener noreferrer" href="${esc(link)}"><div class="drive-cover"><span aria-hidden="true">${mark}</span>${image}</div><div class="drive-copy"><small>${type}</small><h3>${esc(file.name)}</h3><span>${folder?'تصفّح المجلد':'عرض الشاهد ↗'}</span></div></a>`;
 }
 async function* drivePages(folder,key,foldersOnly){
  let token='';
@@ -957,10 +957,15 @@ function scanFolder(id,key){
 async function loadDriveBoard(board){
  const status=board.querySelector('[role=status]');
  if(!driveApiKey){status.textContent='يمكن تصفّح الشواهد عبر زر فتح المجلد.';return}
- const result=await scanFolder(board.dataset.folder,board.dataset.resource);
- if(!board.isConnected)return;
- board.querySelector('.drive-cards').innerHTML=result.entries.map(({file,path})=>driveCard(file,path)).join('');
- status.textContent=result.incomplete?'تعذّر تحميل بعض البطاقات. يمكنك فتح المجلد في درايف.':result.entries.length?'عدد البطاقات: '+result.entries.length:'لا توجد ملفات أو مجلدات متاحة للعرض.';
+ let count=0;
+ try{
+  for await(const files of drivePages(board.dataset.folder,board.dataset.resource,false)){
+   if(!board.isConnected)return;
+   board.querySelector('.drive-cards').insertAdjacentHTML('beforeend',files.map(driveCard).join(''));
+   count+=files.length;
+  }
+  status.textContent=count?'عدد البطاقات في هذا المستوى: '+count:'لا توجد ملفات أو مجلدات متاحة للعرض.';
+ }catch{status.textContent='تعذّر تحميل بعض البطاقات. يمكنك فتح المجلد في درايف.'}
 }
 function evidenceBadge(id){
  return `<span data-evidence-total="${esc(id)}">جارٍ حساب الشواهد…</span>`;
