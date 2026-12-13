@@ -866,43 +866,75 @@ function filterEvidenceGallery(input,category){
 function themeFor(c){
  return EVIDENCE_GALLERIES[c.id]||{theme:'planning',icon:c.icon,description:c.description};
 }
-function driveBoard(link){
+function driveFolderInfo(link){
  if(!isValidUrl(link))return '';
  const url=new URL(link);
  if(url.hostname!=='drive.google.com'||url.protocol!=='https:')return '';
  const id=url.pathname.match(/\/folders\/([\w-]+)(?:\/|$)/)?.[1]||(url.pathname==='/open'?url.searchParams.get('id'):'');
  if(!id||!/^[-\w]+$/.test(id))return '';
- const key=url.searchParams.get('resourcekey')||'';
+ return {id,url,key:url.searchParams.get('resourcekey')||''};
+}
+function driveBoard(link){
+ const info=driveFolderInfo(link);
+ if(!info)return '';
+ const {id,url,key}=info;
  return `<section class="drive-board" data-folder="${esc(id)}" data-resource="${esc(key)}"><div class="showcase-toolbar"><h2>معرض ملفات الشواهد</h2><a class="btn outline small" target="_blank" rel="noopener noreferrer" href="${esc(url.href)}">فتح المجلد ↗</a></div><p role="status">جارٍ تحميل البطاقات…</p><div class="drive-cards"></div></section>`;
 }
 function driveCard(file){
  const mime=file.mimeType||'';
- const [type,mark,tone]=mime.startsWith('image/')?['صورة','▧','teal']:mime.startsWith('video/')?['فيديو','▶','plum']:/pdf/.test(mime)?['مستند PDF','PDF','rose']:/presentation|powerpoint/.test(mime)?['عرض تقديمي','▤','amber']:/spreadsheet|excel/.test(mime)?['جدول بيانات','▦','teal']:['مستند','▤','blue'];
- const link=isValidUrl(file.webViewLink)?file.webViewLink:'https://drive.google.com/open?id='+encodeURIComponent(file.id);
+ const folder=mime==='application/vnd.google-apps.folder';
+ const [type,mark,tone]=folder?['مجلد','📁','amber']:mime.startsWith('image/')?['صورة','▧','teal']:mime.startsWith('video/')?['فيديو','▶','plum']:/pdf/.test(mime)?['مستند PDF','PDF','rose']:/presentation|powerpoint/.test(mime)?['عرض تقديمي','▤','amber']:/spreadsheet|excel/.test(mime)?['جدول بيانات','▦','teal']:['مستند','▤','blue'];
+ const target=new URL(isValidUrl(file.webViewLink)?file.webViewLink:folder?'https://drive.google.com/drive/folders/'+encodeURIComponent(file.id):'https://drive.google.com/open?id='+encodeURIComponent(file.id));
+ if(file.resourceKey)target.searchParams.set('resourcekey',file.resourceKey);
+ const link=target.href;
  const thumb=file.thumbnailLink;
  const image=thumb&&thumb.startsWith('https://')?`<img src="${esc(thumb)}" loading="lazy" alt="" onerror="this.remove()">`:'';
- return `<a class="drive-tile ${tone}" target="_blank" rel="noopener noreferrer" href="${esc(link)}"><div class="drive-cover"><span aria-hidden="true">${mark}</span>${image}</div><div class="drive-copy"><small>${type}</small><h3>${esc(file.name)}</h3><span>عرض الشاهد ↗</span></div></a>`;
+ return `<a class="drive-tile ${tone}" target="_blank" rel="noopener noreferrer" href="${esc(link)}"><div class="drive-cover"><span aria-hidden="true">${mark}</span>${image}</div><div class="drive-copy"><small>${type}</small><h3>${esc(file.name)}</h3><span>${folder?'فتح المجلد':'عرض الشاهد'} ↗</span></div></a>`;
+}
+async function* drivePages(folder,key,foldersOnly){
+ let token='';
+ do{
+  const folderFilter=foldersOnly?" and mimeType = 'application/vnd.google-apps.folder'":'';
+  const query=new URLSearchParams({q:"'"+folder+"' in parents and trashed = false"+folderFilter,fields:'nextPageToken,files(id,name,mimeType,webViewLink,thumbnailLink,resourceKey)',pageSize:'100',orderBy:'name_natural',supportsAllDrives:'true',includeItemsFromAllDrives:'true'});
+  if(token)query.set('pageToken',token);
+  const headers={'X-Goog-Api-Key':driveApiKey};
+  if(key)headers['X-Goog-Drive-Resource-Keys']=folder+'/'+key;
+  const response=await fetch('https://www.googleapis.com/drive/v3/files?'+query,{headers,cache:'no-store'});
+  if(!response.ok)throw Error('drive');
+  const data=await response.json();
+  yield data.files;
+  token=data.nextPageToken;
+ }while(token);
+}
+function sectionName(name){
+ return name.normalize('NFKC').replace(/[أإآٱ]/g,'ا').replace(/[ـً-ْ]/g,'').replace(/[^ء-يa-z0-9]/gi,'').toLowerCase();
+}
+async function sectionsFromRoot(link){
+ const info=driveFolderInfo(link);
+ if(!info||!driveApiKey)throw Error('configuration');
+ const groups={};
+ for await(const files of drivePages(info.id,info.key,true)){
+  for(const file of files){
+   const section=ALL.find(c=>sectionName(c.name)===sectionName(file.name));
+   if(!section)continue;
+   const url=new URL('https://drive.google.com/drive/folders/'+encodeURIComponent(file.id));
+   if(file.resourceKey)url.searchParams.set('resourcekey',file.resourceKey);
+   (groups[section.id]??=[]).push(url.href);
+  }
+ }
+ return groups;
 }
 async function loadDriveBoard(board){
  const status=board.querySelector('[role=status]');
  if(!driveApiKey){status.textContent='يمكن تصفّح الشواهد عبر زر فتح المجلد.';return}
- const folder=board.dataset.folder;
- let token='',count=0;
+ let count=0;
  try{
-  do{
-   const query=new URLSearchParams({q:"'"+folder+"' in parents and trashed = false and mimeType != 'application/vnd.google-apps.folder'",fields:'nextPageToken,files(id,name,mimeType,webViewLink,thumbnailLink)',pageSize:'100',orderBy:'name_natural',supportsAllDrives:'true',includeItemsFromAllDrives:'true'});
-   if(token)query.set('pageToken',token);
-   const headers={'X-Goog-Api-Key':driveApiKey};
-   if(board.dataset.resource)headers['X-Goog-Drive-Resource-Keys']=folder+'/'+board.dataset.resource;
-   const response=await fetch('https://www.googleapis.com/drive/v3/files?'+query,{headers,cache:'no-store'});
-   if(!response.ok)throw Error();
-   const data=await response.json();
+  for await(const files of drivePages(board.dataset.folder,board.dataset.resource,false)){
    if(!board.isConnected)return;
-   board.querySelector('.drive-cards').insertAdjacentHTML('beforeend',data.files.map(driveCard).join(''));
-   count+=data.files.length;
-   token=data.nextPageToken;
-  }while(token);
-  status.textContent=count?'عدد الملفات المعروضة: '+count:'لا توجد ملفات متاحة للعرض مباشرة داخل هذا المجلد.';
+   board.querySelector('.drive-cards').insertAdjacentHTML('beforeend',files.map(driveCard).join(''));
+   count+=files.length;
+  }
+  status.textContent=count?'عدد الملفات والمجلدات المعروضة: '+count:'لا توجد ملفات أو مجلدات متاحة للعرض مباشرة داخل هذا المجلد.';
  }catch{status.textContent='تعذّر تحميل جميع البطاقات. يمكنك فتح المجلد من الزر أعلاه.'}
 }
 function evidenceGallery(c){
@@ -919,7 +951,8 @@ function evidenceGallery(c){
    </div>
    <div class="showcase-hero-art" aria-hidden="true"><span>${gallery.icon}</span></div>
   </header>
-  ${driveBoard(link)}
+  ${(link?[link]:rootSections[c.id]||[]).map(driveBoard).join('')}
+  ${!link&&rootConfigured&&!rootSections[c.id]?'<p role="status">'+esc(rootMessage||'لم يظهر مجلد فرعي متاح باسم «'+c.name+'» داخل المجلد الرئيسي.')+'</p>':''}
   ${c.id==='x3'?initiativesSection():''}
   <div class="showcase-toolbar">
    <div><h2>بطاقات الشواهد اليدوية</h2>${liveStatus?`<p role="status">${esc(liveStatus)}</p>`:''}<p id="showcase-count" role="status">عدد الشواهد: ${items.length}</p></div>
@@ -1498,6 +1531,7 @@ exportReviewer=function(){
  toast('تم تنزيل reviewer.html بأحدث الشواهد وروابط Drive. ارفعيه بجوار index.html في GitHub.');
 };
 let liveEvidence=null;
+let rootSections={},rootConfigured=false,rootMessage='';
 let publishedFolders={};
 let driveApiKey="";
 let liveStatus='جاري تحميل الشواهد المنشورة…';
@@ -1529,6 +1563,10 @@ async function refreshPublicEvidence(){
   publishedFolders=data.folders||{};
   driveApiKey=String(data.driveApiKey||"").trim();
   liveStatus='';
+  rootConfigured=Boolean(data.driveRootFolder);
+  if(rootConfigured){
+   try{rootSections=await sectionsFromRoot(data.driveRootFolder)}catch{rootMessage='تعذّر قراءة المجلد الرئيسي. تحققي من الرابط ومفتاح Drive وإتاحة مجلد الشواهد للعرض.'}
+  }
  }catch(error){liveStatus='تعذّر تحميل الشواهد المنشورة. تظهر النسخة المحفوظة المتاحة.'}
  render();
 }
