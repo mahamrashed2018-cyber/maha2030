@@ -1,0 +1,183 @@
+<!doctype html><html dir="rtl" lang="ar"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الصناديق الغامضة | المهارات الرقمية</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 14% 55%,#41267388,transparent 58%),radial-gradient(ellipse at 90% 0,#17457580,transparent 60%),#0b112b;color:#f7f5ff;font: bold 17px/1.65 Tahoma,"Noto Sans Arabic",Arial,sans-serif;min-height:100vh}body:before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(1.5px 1.5px at 30px 20px,#fff9,transparent),radial-gradient(2px 2px at 90px 54px,#bff9,transparent);background-size:113px 101px,167px 137px}header,main,footer{width:min(1180px,94%);margin:auto}header,.row,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.bar{justify-content:space-between}header{padding:14px 0}small,footer,.sub{font-size:14px;color:#bdcbe9}footer{text-align:center;padding:14px}b,.gold{color:#ffda80}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(33px,4vw,56px);line-height:1.4}button,select,input,textarea{font:inherit;color:inherit;border:1px solid #ffffff30;background:#232e55;border-radius:14px;padding:9px 15px;max-width:100%}button,select{cursor:pointer}button{transition:.18s}button:hover:enabled{filter:brightness(1.22);transform:translateY(-2px)}:focus-visible{outline:3px solid #6fffea;outline-offset:3px}button:disabled{cursor:default}.primary,.on{background:linear-gradient(#ffe59b,#ffbb4a);color:#36210c;border-color:#ffe494;box-shadow:0 4px #bb6d28}.primary{padding:11px 24px;font-size:20px}.tiny{font-size:14px;padding:6px 12px}.home{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:calc(100svh - 135px);gap:5%}.intro{text-align:center}.intro svg{width:min(88%,380px);filter:drop-shadow(0 16px 25px #06051e);animation:float 4s ease-in-out infinite}.intro .sub{font-size:17px}.panel,dialog{background:linear-gradient(150deg,#242f59,#151d3f);border:1px solid #879ef74a;border-radius:26px;box-shadow:0 24px 65px #03072266;padding:clamp(16px,2.3vw,32px)}.panel{display:grid;gap:12px}label{display:block}input,textarea,select{background:#0d1635;width:100%}textarea{resize:vertical;font-size:16px;margin-top:6px;display:block}.row>*{flex:1}.row{flex-wrap:nowrap}.row button{padding-inline:5px}.num{max-width:110px;text-align:center}.mint{color:#75f5d3}.board{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(5px,1vh,12px);margin:12px auto}.box{position:relative;display:grid;place-items:center;border-radius:18px;padding:1px;background:radial-gradient(ellipse at 50% 80%,#6468be48,#242f5640);border:1px solid #aec9ff20;height:clamp(60px,calc((100svh - 278px)/5),160px)}.box svg{height:100%;width:100%;position:absolute;filter:drop-shadow(0 5px 3px #02031977)}.box:hover:enabled{border-color:#ffe998;box-shadow:0 0 22px #ffd07133}.done{background:#111935;border-style:dashed;font-size:22px}.box.open svg{animation:pop .35s forwards}.bar{background:#1a2549;padding:10px 17px;border:1px solid #ffffff1f;border-radius:18px}.bar strong{font-size:21px}dialog{width:min(690px,94vw);max-height:94svh;text-align:center;color:white}dialog::backdrop{background:#050820ce;backdrop-filter:blur(6px)}dialog[open]{animation:pop .23s}dialog h2{font-size:clamp(21px,3vw,30px);line-height:1.65;margin:18px 0}dialog button{margin:5px}.choice{display:flex;align-items:center;gap:16px;text-align:right;width:100%;margin:10px 0;font-size:clamp(18px,2.2vw,23px)}.choice span{display:grid;place-items:center;min-width:39px;height:39px;border-radius:11px;background:#ffffff16}.right{background:#115648;border-color:#75f5d3}.wrong{background:#702745;border-color:#ff9bb5}.pink{color:#ffabbc}code{display:block;direction:ltr;color:#ffdf80;font-size:1.25em}.wheel{margin:20px auto 10px;position:relative;width:min(345px,68vw,49vh)}canvas{width:100%;display:block;border:6px solid #ffda80;border-radius:50%;transition:transform 2.6s cubic-bezier(.16,.65,.15,1)}.wheel:after{position:absolute;content:'';left:50%;transform:translateX(-50%);top:-12px;border:17px solid transparent;border-top:32px solid white;filter:drop-shadow(0 3px 3px #0008)}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #fff2;padding:8px 3px;overflow-wrap:anywhere}th{color:#ffda80}progress{accent-color:#7cf4dd;width:115px;vertical-align:middle}#error{color:#ffbaca}#error:empty{display:none}.burst{position:fixed;top:10%;pointer-events:none;animation:fall 1.4s forwards}#who,button,strong{overflow-wrap:anywhere}#who{font-size:27px}.tag{font-size:15px;background:#111936;border-radius:22px;padding:6px 14px}summary{cursor:pointer;margin:16px}details p{text-align:right;font-size:16px;border-top:1px solid #fff2;padding:8px}
+@keyframes float{50%{transform:translateY(-7px)}}@keyframes pop{from{opacity:.2;transform:scale(.8)}to{opacity:1;transform:scale(1)}}@keyframes fall{to{transform:translateY(82vh) rotate(420deg);opacity:0}}
+@media(max-width:760px){.home{display:block}.intro svg{width:130px;float:left}.intro{margin:10px 0 20px}.intro .sub{font-size:14px}.intro h1{font-size:28px}.panel{clear:both}.board{grid-template-columns:repeat(5,1fr)}.box{height:clamp(55px,15vw,94px);border-radius:10px}.bar{gap:6px;padding:9px}.bar strong,body{font-size:16px}.tiny{font-size:13px;padding:5px 8px}header{gap:5px}.row{gap:6px}.choice{gap:9px}.tag{font-size:13px}progress{width:70px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff6bb"/><stop offset=".34" stop-color="#ffcf61"/><stop offset=".76" stop-color="#d37523"/><stop offset="1" stop-color="#ffcf65"/></linearGradient>
+<linearGradient id="lid" x2="0" y2="1"><stop stop-color="#c1acff"/><stop offset=".32" stop-color="#8851ed"/><stop offset="1" stop-color="#45228f"/></linearGradient>
+<radialGradient id="shine"><stop stop-color="#fffbc5"/><stop offset=".35" stop-color="#ffcc6977"/><stop offset="1" stop-color="#ffbf5200"/></radialGradient>
+<g id="top" stroke="#44213a" stroke-width="2"><path fill="url(#lid)" d="M11 41V29Q11 8 31 8H109Q129 8 129 29V41Z"/><path fill="url(#metal)" d="M11 41V29Q11 8 31 8H42Q27 10 27 29V41ZM129 41V29Q129 8 109 8H98Q113 10 113 29V41Z"/><path stroke="#fff8" stroke-width="3" stroke-linecap="round" d="M39 14H99"/><path fill="url(#metal)" d="M8 34H132V44H8Z"/></g>
+<g id="bottom" stroke="#431b40" stroke-width="2"><path fill="#45208f" d="M13 44H127L122 91H18Z"/><path fill="#7142cb" d="M25 49H115L111 81H29Z"/><path fill="url(#metal)" d="M12 44H26L29 81H111L114 44H128L124 90H16Z"/><rect x="8" y="42" width="124" height="9" rx="3" fill="url(#metal)"/><rect x="44" y="34" width="52" height="46" rx="12" fill="url(#metal)"/><rect x="49" y="39" width="42" height="36" rx="9" fill="#281955" stroke="#ffedab"/><path stroke="#784128" stroke-width="5" stroke-linecap="round" d="M20 56v0M120 56v0M22 77v0M118 77v0"/></g>
+<path id="spark" fill="#fff5be" d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13"/>
+</defs></svg>
+<header><span><b>✦</b> المهارات الرقمية</span><div><button class="tiny" id="sound" onclick="audioOn=!audioOn;this.textContent=audioOn?'الصوت مفعّل':'الصوت مغلق';tone(560)">الصوت مفعّل</button> <button class="tiny" onclick="full()">ملء الشاشة</button></div></header>
+<main id="home" class="home"><section class="intro">
+<svg viewBox="0 0 320 230"><ellipse cx="160" cy="207" rx="117" ry="13" fill="#080a2580"/><g transform="translate(48 56) scale(1.6)"><use href="#top" y="-13"/><ellipse cx="70" cy="34" rx="59" ry="10" fill="#301443" stroke="#ffca52" stroke-width="4"/><circle cx="70" cy="17" r="75" fill="url(#shine)"/><path d="M70 -23L92 4 70 36 48 4Z" fill="#65ffef" stroke="white" stroke-width="2"/><path d="M70 -23V36L92 4Z" fill="#11afce"/><path d="M48 4H92L70 -9Z" fill="white"/><use href="#bottom" y="-4"/><text x="70" y="64" text-anchor="middle" fill="#fff3b3" style="font:bold 30px Arial">؟</text></g><use href="#spark" x="49" y="48"/><use href="#spark" x="273" y="75"/><use href="#spark" x="218" y="28"/><use href="#spark" x="19" y="136"/><use href="#spark" x="286" y="183"/></svg>
+<h1>الصناديق <b>الغامضة</b></h1><p class="sub">٣٠ صندوقًا • ٣ مستويات • سؤال مختلف في كل صندوق</p><span class="tag mint">الفصل الدراسي الأول ١٤٤٨هـ</span></section>
+<form class="panel" id="setup"><div class="bar" style="padding:0;border:none;background:none"><strong>إعداد الجولة</strong><small>الوحدات الأربع</small></div>
+<div class="row" id="grades"><button type="button" class="on">الرابع</button><button type="button">الخامس</button><button type="button">السادس</button></div>
+<div class="bar"><label for="count">عدد الطالبات</label><input id="count" type="number" min="1" max="30" value="7" required class="num"></div>
+<label>أسماء الطالبات <small>• اختياري</small><textarea rows="3" id="names" placeholder="اكتبي كل اسم في سطر أو افصلي الأسماء بفاصلة"></textarea><small id="hint">ستظهر أرقام الطالبات عند ترك الأسماء فارغة.</small></label>
+<label>طريقة اختيار الطالبة<select id="mode"><option>عجلة الأسماء</option><option>قرعة عشوائية</option><option>بالترتيب</option><option>اختيار المعلمة</option></select></label>
+<small id="rule">تأخذ كل طالبة دورًا قبل تكرار أي اسم.</small><div id="error" role="alert"></div><button class="primary">ابدئي الجولة ←</button></form></main>
+<main id="game" hidden><div class="bar"><strong id="grade"></strong><span id="status"></span><button id="pick" class="primary" onclick="choose()"></button><button class="tiny" onclick="results(false)">النتائج</button></div><div class="board" id="grid"></div><div class="bar"><span id="progress"></span><small>سهل ★ &nbsp; متوسط ★★ &nbsp; تحدٍّ ★★★</small><button class="tiny" onclick="end()">إنهاء الجولة</button></div></main>
+<footer>إعداد المعلمة مها الراشد</footer><dialog id="modal"></dialog>
+<script>
+const bank=`16 ما الأداة التي تحرّك المؤشر على الشاشة؟|الفأرة|الطابعة|السماعات
+17 ما الجهاز الذي يخرج النص على الورق؟|الطابعة|الشاشة|الميكروفون
+24 أين تجمعين ملفات المشروع في مكان واحد؟|في مجلد|في الحاسبة|في سلة المحذوفات
+21 أي جزء من اسم الملف يبيّن نوعه؟|الامتداد|طول الاسم|أول حرف
+33 الساعة على الحاسب غير صحيحة. ماذا تفتحين؟|إعدادات الوقت والتاريخ|إعدادات الشاشة|أصوات النظام
+27 أي برنامج يساعدكِ في جمع أسعار الكتب؟|الحاسبة|الرسام|متصفح الصور
+26 تريدين صورة في مجلدين مع بقاء الأصل. ماذا تفعلين؟|نسخ ثم لصق|قص ثم لصق|إعادة تسمية
+25 وضعتِ مجلد «صور» داخل «رحلتي». ما وصف «صور»؟|مجلد فرعي|ملف صوتي|مجلد يحتوي «رحلتي»
+26 قصصتِ ملفًا من «واجباتي» ولصقتِه في «مشاريعي». أين أصبح؟|في مشاريعي فقط|في واجباتي فقط|في المجلدين
+48 أي مفتاح يبدأ سطرًا جديدًا في وورد؟|Enter|Shift|Delete
+55 أي مفتاح يترك فراغًا بين كلمتين؟|المسافة|الإدخال|السهم الأيسر
+45 أي برنامج تستخدمين لكتابة قصة وتنسيقها؟|وورد|الحاسبة|الرسام
+60 كيف تكتبين A مرة واحدة وميزة الأحرف الكبيرة متوقفة؟|Shift + a|Enter + a|Space + a
+74 تريدين العنوان في وسط السطر. أي محاذاة تختارين؟|توسيط|يمين|يسار
+69 كيف تصلين سريعًا إلى كلمة في قصة طويلة؟|البحث عن النص|تغيير حجم الخط|تظليل الفقرة
+70 حذفتِ العنوان بالخطأ الآن. ما أسرع طريقة لإعادته؟|التراجع|الحفظ|التكبير
+77 تريدين إظهار ترتيب خطوات وصفة بالأرقام. ماذا تختارين؟|تعداد رقمي|تعداد نقطي|حدود الصفحة
+57 تريدين تكبير كلمة واحدة فقط. ماذا تفعلين أولًا؟|أحدد الكلمة|أحدد الفقرة كلها|أضع المؤشر آخر الصفحة
+88 ما البرنامج الذي يعرض المواقع الإلكترونية؟|المتصفح|الحاسبة|الرسام
+89 أين تكتبين رابط موقع تعرفينه؟|شريط العنوان|زر الرجوع|شريط التمرير
+90 ما الذي تنقرين عليه للانتقال إلى صفحة مرتبطة؟|ارتباط تشعبي|شريط التمرير|زر التصغير
+95 ما كلمات البحث الأدق لمعرفة غذاء النحل؟|غذاء النحل|حيوانات|طبيعة جميلة
+94 انتقلتِ إلى صفحة أخرى. أي زر يعيدكِ للصفحة السابقة؟|رجوع|تحديث|إغلاق
+101 كيف تتحققين من حداثة معلومات صفحة؟|أراجع تاريخ تحديثها|أعدّ صورها|أفحص لون العنوان
+100 اختلف موعد الإجازة بين موقع الوزارة ورسالة مجهولة. أيهما أوثق؟|إعلان الوزارة الرسمي|الرسالة المجهولة|الأكثر تداولًا دائمًا
+107 طلب شخص غريب عنوان منزلكِ في لعبة. ما التصرف الآمن؟|أرفض وأخبر شخصًا بالغًا أثق به|أرسل العنوان فقط|أرسل صورة المنزل
+102 نقلتِ معلومة مسموحًا باستخدامها. كيف تحترمين عمل كاتبتها؟|أذكر الكاتبة والمصدر|أنسبها لنفسي|أغيّر لون النص فقط
+120 ما اسم الخطوات المرتبة لحل مشكلة؟|خوارزمية|خلفية|منصة
+125 أين تشاهدين نتيجة تشغيل مشروع سكراتش؟|المنصة|لوحة اللبنات|شريط الأدوات
+131 أي لبنة تعرض كلمة «مرحبًا» في فقاعة؟|قل|تحرّك|استدر
+143 تريدين توقفًا قصيرًا بين حركتين. ماذا تضعين بينهما؟|انتظر ثانية|تحرّك خطوة|استدر ٩٠ درجة
+151 أي إعداد يجعل خط الرسم أكثر سُمكًا؟|زيادة حجم القلم|تغيير لون القلم|زيادة خطوات الحركة
+148 تحرّك الكائن ولم يرسم لأن القلم مرفوع. ماذا تضيفين قبل الحركة؟|أنزل القلم|ارفع القلم|اطبع
+141 كرّرتِ «تحرّك ٥ خطوات» ٣ مرات في الاتجاه نفسه. كم خطوة قطع الكائن؟|١٥|٨|٥
+152 بعد إنزال القلم، كرّرتِ ٤ مرات «تحرّك ٦٠ خطوة ثم استدر ٩٠ درجة». ما الشكل؟|مربع|مثلث|خط مستقيم
+153 لرسم مثلث متساوي الأضلاع نكرّر الحركة ٣ مرات. كم درجة نستدير بعد كل ضلع؟|١٢٠ درجة|٩٠ درجة|٦٠ درجة
+26 ما الجزء الذي تتصل به مكونات الحاسب الرئيسة؟|اللوحة الأم|الشاشة|الفأرة
+29 ما جهاز إدخال الصوت؟|الميكروفون|مكبر الصوت|الطابعة
+32 أي جهاز يُعدّ من أجهزة الإخراج؟|الشاشة|لوحة المفاتيح|الفأرة
+16 أي حاسب يسهل حمله وطيّ شاشته ويضم لوحة مفاتيح مدمجة؟|الحاسب المحمول|الحاسب المكتبي|الحاسب المركزي
+39 كيف تفتحين مجلدًا من سطح المكتب مع إبقائه في مكانه؟|أنشئ اختصارًا له|أنقله إلى سطح المكتب|أغيّر اسمه
+46 حذفتِ ملفًا وما زال في سلة المحذوفات. أي أمر يعيده؟|استعادة|إفراغ السلة|حذف
+41 تريدين إرسال عدة ملفات معًا بحجم أصغر غالبًا. ماذا تفعلين؟|أضغطها في ملف واحد|أقصّر أسماءها|أنشئ اختصارًا لكل ملف
+44 تحتاجين ملفكِ من جهاز آخر عبر الإنترنت دون حمل ذاكرة. أين تحفظينه؟|في التخزين السحابي|على سطح المكتب المحلي فقط|في سلة المحذوفات
+28 لديكِ مقاطع كبيرة وتريدين نسخة خارجية دون إنترنت. ما الأنسب؟|قرص صلب خارجي بسعة كافية|اختصار على الجهاز|مجلد سحابي فقط
+63 لإضافة صورة محفوظة على الحاسب إلى وورد، ما المصدر؟|هذا الجهاز|صور عبر الإنترنت|الأشكال
+65 أين تجدين سهمًا جاهزًا لإضافته إلى مستند؟|الأشكال|التدقيق|الطباعة
+90 ما الأداة التي تساعد في اكتشاف أخطاء الكتابة؟|التدقيق الإملائي|محاذاة النص|معاينة الطباعة
+70 أي مفتاح يتيح كتابة عدة أحرف إنجليزية كبيرة متتابعة دون استمرار الضغط؟|Caps Lock|Backspace|Enter
+91 تكررت كلمة «جميل». أين تبحثين عن كلمة قريبة منها في المعنى؟|المرادفات|الهوامش|الأشكال
+75 ظهرت علامات الفقرات غير المطبوعة. كيف تخفينها دون حذف النص؟|زر إظهار وإخفاء ¶|حذف الفقرات|تصغير الخط
+84 أي نوع من SmartArt يناسب دورة الماء التي تتكرر؟|دائري|هيكلي|قائمة
+84 أي رسم يوضح تفرّع أفراد شجرة العائلة؟|هيكلي|دائري|مصفوفة
+92 مستندكِ ٨ صفحات وتحتاجين الصفحة الثالثة وحدها. ماذا تحددين؟|الصفحة ٣ فقط|٣ نسخ من المستند|الصفحات من ١ إلى ٣
+103 بأي جهاز تلتقطين صورًا لرحلة المدرسة؟|كاميرا رقمية|سماعات|طابعة
+110 أي برنامج من الدرس يُستخدم لتحرير الصوت؟|أوداسيتي|وورد|تينكركاد
+110 أي امتداد يدل على ملف صوتي؟|MP3|JPG|PNG
+109 أي وحدة أكبر من الميجابايت؟|الجيجابايت|الكيلوبايت|البايت
+114 تريدين إزالة صمت في بداية التسجيل فقط. ماذا تحددين؟|جزء الصمت|التسجيل كاملًا|آخر جملة
+105 الكاميرا موصولة بالحاسب. كيف تحتفظين بالصور على الجهازين؟|أنسخ الصور إلى الحاسب|أقص الصور من الكاميرا|أحذف الصور بعد نقلها
+122 تريدين ملفًا صوتيًا لصديقتكِ لتسمعه دون أوداسيتي. ماذا تختارين؟|تصدير الصوت بصيغة مناسبة|حفظ المشروع فقط|تغيير اسم المشروع فقط
+132 وجدتِ صورة لمشروعكِ. كيف تراعين حقوق الملكية؟|أتحقق من إذن الاستخدام وألتزم بشروطه|أزيل اسم المصوّر|أفترض أن كل الصور متاحة
+109 لديكِ مساحة ٢٠ ميجابايت. أي زوج من الملفات يتسع له الجهاز؟|٨ و١٠ ميجابايت|١٢ و١١ ميجابايت|١٥ و٩ ميجابايت
+164 ما الذي يمثّل خطوات البرنامج بالرموز والأسهم؟|المخطط الانسيابي|منصة العرض|مكتبة الأصوات
+174 ما اسم الصور المختلفة للكائن نفسه؟|المظاهر|الخلفيات|الأحداث
+193 أي لبنة تعيد الأوامر دون عدد محدد طوال التشغيل؟|كرّر باستمرار|انتظر ثانية|كرّر مرتين
+195 كيف تجعلين الكرة تعود عند وصولها إلى طرف المنصة؟|ارتد إذا كنت عند الحافة|انتظر ثانية|قل مرحبًا
+182 أين تجدين ما كتبته اللاعبة بعد «اسأل وانتظر»؟|لبنة الإجابة|لبنة اربط|لبنة الاتجاه
+218 تريدين معرفة هل لمس الكائن الخط الأحمر. ماذا تستخدمين؟|ملامس للون الأحمر؟|مفتاح المسافة مضغوط؟|ملامس لمؤشر الفأرة؟
+186 الشرط «إذا كان العدد أكبر من ٥ فقل أحسنتِ». ماذا يحدث عند إدخال ٥؟|لا تظهر العبارة|تظهر العبارة مرة|تظهر خمس مرات
+207 يجب أن يبدأ الكائن الثاني عند انتهاء حديث الأول. ما الحل؟|يبث الأول رسالة ويستقبلها الثاني|يبدأ الاثنان الحديث عند العلم|يغيّر الأول اتجاهه فقط
+198 فحصتِ مفتاح السهم مرة عند البدء فلم يستجب لاحقًا. كيف تتابعين فحصه؟|أضع شرط المفتاح داخل كرّر باستمرار|أضيف صوتًا عند البدء|أفحصه مرة قبل العلم
+13 كم بُعدًا للمجسّم؟|ثلاثة|اثنان|واحد
+15 أي برنامج نستخدمه في الدرس لتصميم المجسّمات؟|تينكركاد|إكسل|وورد
+13 أي شكل له حجم؟|مكعب|مربع|مثلث
+43 ما الأداة التي تساعد على وضع شكل في مركز شكل آخر؟|المحاذاة|التلوين|النسخ
+42 تريدين أسطوانة ثانية مماثلة للأولى. أي أداة تختارين؟|المضاعفة|التدوير|المحاذاة
+45 كيف ترين المجسّم من الأعلى دون تحريكه؟|أغيّر زاوية العرض|أقلّل ارتفاعه|أحوّله إلى مفرّغ
+41 لإنشاء تجويف داخل أسطوانة صلبة، ما نوع الأسطوانة الأصغر التي تجمعينها معها؟|مفرّغة|صلبة بلون آخر|صلبة باللون نفسه
+44 ظهر التجويف بعيدًا عن المنتصف. ماذا تصححين قبل التجميع؟|محاذاة مركزي الأسطوانتين أفقيًا|لون الأسطوانة الخارجية|زاوية المشاهدة فقط
+40 سُمك القاعدة ٢ مم وتبدأ من سطح العمل. كم ترفعين أسطوانة تبدأ من السطح لتستقر فوق القاعدة؟|٢ مم|١ مم|٤ مم
+62 بأي علامة تبدأ المعادلة في إكسل؟|=|%|:
+70 ما رمز رفع العدد إلى قوة في إكسل؟|^|*|/
+82 أي مخطط يعرض القيم بأعمدة رأسية؟|عمودي|دائري مجوف|خطي
+61 ما ناتج المعادلة؟ ~=5+3*2|11|16|10
+64 ما ناتج المعادلة بعد تنفيذ ما داخل الأقواس؟ ~=(5+3)*2|16|11|13
+85 تريدين ظهور القيم على أعمدة المخطط. ماذا تضيفين؟|تسميات البيانات|عنوان الورقة|حدود الخلايا
+70 ما ناتج المعادلة الآتية؟ ~=2^5+4|36|14|512
+72 سعر حقيبة ٨٠ ريالًا. كم تبلغ قيمة خصم ٢٥٪ من السعر؟|٢٠ ريالًا|٦٠ ريالًا|٢٥ ريالًا
+64 أي معادلة تحسب مجموع ٦ و٤ ثم تقسم المجموع على ٢؟|=(6+4)/2|=6+4/2|=6/2+4
+97 ماذا نسمي الحقائق والأرقام الأولية قبل المعالجة؟|بيانات|معلومات معالجة|تقارير
+101 ماذا يسمى الصف الذي يجمع بيانات طالبة واحدة في جدول الطالبات؟|سجل|حقل|قاعدة بيانات كاملة
+101 ماذا يسمى العمود الذي يخزّن أسماء الكتب؟|حقل|سجل|جدول كامل
+99 ما نوع البيانات المناسب لعدد الكتب إذا أردتِ جمع الأعداد؟|رقمي|نصي|تاريخ
+118 أي ترتيب يعرض الدرجات من الأعلى إلى الأدنى؟|تنازلي|تصاعدي|أبجدي تصاعدي
+120 كيف تعرضين طالبات الصف السادس وحدهن دون حذف بقية السجلات؟|تصفية حسب الصف|فرز حسب الاسم|إزالة عمود الصف
+101 جدول له ٤ أعمدة و٧ صفوف بيانات دون العناوين. كم سجلًا فيه؟|٧|٤|٢٨
+109 أضفتِ كتابًا جديدًا لجدول الكتب ثم أضفتِ «اسم الناشر» لكل الكتب. ماذا أضفتِ بالترتيب؟|سجلًا ثم حقلًا|حقلًا ثم سجلًا|سجلين
+120 تريدين كتب العلوم وحدها مرتبة من الأرخص للأغلى. ما الخطوتان؟|تصفية النوع ثم فرز السعر تصاعديًا|فرز النوع ثم فرز السعر تنازليًا|تصفية السعر ثم حذف النوع
+144 أين تحفظين عدد النقاط المتغيّر أثناء اللعبة؟|في متغيّر|في خلفية|في مظهر
+162 ما إحداثيا مركز منصة سكراتش؟|‎(0, 0)|‎(1, 1)|‎(0, 90)
+134 أي لبنة تكرّر الحركة إلى أن يتحقق شرط الوصول؟|كرّر حتى|انتظر ثانية|بث رسالة
+150 بدأتِ بـ ٥ نقاط وغيّرتِ النقاط بمقدار −٢. كم بقي؟|٣|٧|٢
+162 لتحريك الكائن يمينًا فقط، أي قيمة تزيدين؟|س|ص|س وص معًا
+173 أي معامل يشترط تحقق الشرطين معًا؟|و|أو|ليس
+153 إذا كانت النقاط أكبر من ١٠ فقل «فوز» وإلا فقل «تابعي». ماذا يظهر عند ١٠؟|تابعي|فوز|العبارتان
+148 بدأ العدّاد من ١. كرّرتِ «غيّر العدّاد بمقدار ٢» أربع مرات. ما قيمته؟|٩|٨|٦
+173 يفتح الباب إذا وُجد مفتاح أو بلغت النقاط ٥. معكِ مفتاح ونقطتان. ما النتيجة؟|يفتح لتحقق أحد الشرطين|يبقى مغلقًا لعدم تحقق الشرطين معًا|تزيد النقاط إلى ٥
+`.trim().split('\n').map((line,i)=>{let [s,...a]=line.split('|'),p=s.indexOf(' ');return {q:s.slice(p+1),page:s.slice(0,p),a,u:Math.floor(i%36/9),l:Math.floor(i%9/3)}})
+const $=id=>document.getElementById(id),d=$('modal'),ar=n=>n.toLocaleString('ar-SA'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),units=[['تعلّم الأساسيات','العمل على النص','عالمي المتصل','العمل مع البرمجة باستخدام سكراتش'],['تعلّم الأساسيات','التعامل مع المستندات','الوسائط المتعددة','البرمجة والتفاعل في سكراتش'],['التصميم ثلاثي الأبعاد','جداول البيانات','قواعد البيانات','البرمجة باستخدام سكراتش']],levels=['سهل','متوسط','تحدٍّ']
+let g=0,mode,players,deck,turn,current,historyList,audioOn=true,ctx,busy=false
+function tone(f){try{if(!audioOn)return;ctx??=new AudioContext();ctx.resume();let o=ctx.createOscillator(),v=ctx.createGain();o.frequency.value=f;o.connect(v);v.connect(ctx.destination);v.gain.value=.07;v.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.3);o.start();o.stop(ctx.currentTime+.31)}catch{}}
+async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert('ملء الشاشة غير متاح في هذا المتصفح.')}}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(html){d.innerHTML=html;if(!d.open)d.showModal();d.scrollTop=0}
+d.oncancel=e=>e.preventDefault()
+Array.from($('grades').children).forEach((btn,i)=>btn.onclick=()=>{g=i;for(let b of $('grades').children)b.classList.toggle('on',b===btn)})
+const names=()=>$('names').value.split(/[،,\n]+/).map(x=>x.trim()).filter(Boolean)
+$('names').oninput=()=>{let n=names().length;$('hint').textContent=n?'عدد الأسماء المدخلة '+ar(n):'ستظهر أرقام الطالبات عند ترك الأسماء فارغة.';if(n)$('count').value=n;$('error').textContent=n>30?'الحد الأقصى ٣٠ طالبة في الجولة.':''}
+$('mode').onchange=()=>$('rule').textContent=$('mode').selectedIndex===3?'تختارين صاحبة الدور كل مرة من القائمة.':'تأخذ كل طالبة دورًا قبل تكرار أي اسم.'
+$('setup').onsubmit=e=>{e.preventDefault();let n=+$('count').value,a=names();if(a.length>n){$('error').textContent='عدد الأسماء أكبر من العدد المحدد. راجعي القائمة.';return}
+players=Array.from({length:n},(_,i)=>({name:esc(a[i]||'الطالبة '+ar(i+1)),i,score:0,tries:0,ok:0}));mode=$('mode').selectedIndex;historyList=[];turn=null;busy=false
+let pool=bank.slice(36*g,36*g+36).map(q=>({...q})),order=shuffle([0,1,2,3])
+deck=shuffle(levels.flatMap((_,l)=>[0,1,2,3].flatMap(u=>shuffle(pool.filter(q=>q.l===l&&q.u===u)).slice(0,order[l]===u||order[(l+1)%4]===u?2:3))))
+$('home').style.display='none';$('game').hidden=false;$('grade').textContent='الصف '+$('grades').children[g].textContent
+$('grid').innerHTML=deck.map((q,i)=>`<button class="box" aria-label="الصندوق ${i+1}" onclick="openBox(${i})"><svg viewBox="0 0 140 99" aria-hidden="true"><use href="#top"/><use href="#bottom"/><text x="70" y="66" text-anchor="middle" fill="#fff7cc" style="font:bold 27px Arial">${ar(i+1)}</text></svg></button>`).join('')
+refresh();if(mode===2)choose();window.scrollTo(0,0);tone(440)}
+function refresh(){let n=historyList.length;$('progress').innerHTML=`<progress max="30" value="${n}"></progress> &nbsp; ${ar(n)} من ٣٠`;$('pick').hidden=turn!==null||n===30;$('pick').textContent=['أديري العجلة','اسحبي اسمًا','إظهار الدور','اختاري الطالبة'][mode];$('status').innerHTML=n===30?'اكتملت الجولة':turn===null?'من صاحبة الدور؟':'<b>'+label(turn)+'</b> · اختاري صندوقًا';if(n===30)results(true)}
+function label(p){return p.name+(players.some(x=>x!==p&&x.name===p.name)?' ('+ar(p.i+1)+')':'')}
+function selectPlayer(i){turn=players[i];d.close();refresh();tone(740)}
+function choose(){if(turn||busy)return;let min=Math.min(...players.map(p=>p.tries)),a=players.filter(p=>p.tries===min)
+if(mode===3)return show('<h2>اختاري صاحبة الدور</h2>'+players.map(p=>`<button onclick="selectPlayer(${p.i})">${label(p)} · ${ar(p.tries)} دور</button>`).join('')+'<p><button onclick="d.close()">رجوع</button></p>')
+if(mode===2||a.length===1)return selectPlayer(a[0].i)
+let k=Math.floor(Math.random()*a.length),p=a[k],wheel=mode===0
+busy=true;show(`<b>${wheel?'عجلة الأسماء':'القرعة'}</b>${wheel?'<div class="wheel"><canvas width="800" height="800"></canvas></div>':''}<div id="who" class="mint" aria-live="polite">جارٍ الاختيار…</div><button id="go" class="primary" disabled onclick="selectPlayer(${p.i})">اختيار الصندوق</button>`)
+let t;if(wheel){let c=d.querySelector('canvas'),x=c.getContext('2d'),step=2*Math.PI/a.length;x.translate(400,400)
+a.forEach((v,i)=>{x.save();x.rotate(i*step-Math.PI/2);x.fillStyle=['#5e40b3','#0d736f','#a03966','#254e98','#8c511b'][i%5];x.beginPath();x.moveTo(0,0);x.arc(0,0,400,-step/2,step/2);x.fill();x.strokeStyle='#ffeab3';x.lineWidth=3;x.stroke();x.fillStyle='white';x.textAlign='right';x.textBaseline='middle';x.font='bold '+Math.min(45,Math.floor(1060/a.length))+'px Tahoma,Arial';x.fillText(names()[v.i]||'الطالبة '+ar(v.i+1),375,0,255);x.restore()})
+x.beginPath();x.arc(0,0,53,0,7);x.fillStyle='#ffda80';x.fill();c.getBoundingClientRect();c.style.transform='rotate('+(1800-360*k/a.length)+'deg)';t=setInterval(()=>tone(490),170)}
+else t=setInterval(()=>{$('who').innerHTML=label(a[Math.floor(Math.random()*a.length)]);tone(420)},100)
+setTimeout(()=>{clearInterval(t);$('who').innerHTML=label(p);$('go').disabled=false;busy=false;tone(840)},wheel?2700:1250)}
+function openBox(i){if(busy||deck[i].used)return;if(!turn)return choose();busy=true;current=deck[i];current.used=true;let box=$('grid').children[i];box.disabled=true;tone(520);box.querySelector('use').animate([{transform:'translateY(0)'},{transform:'translateY(-32px)',opacity:0}],{duration:360,fill:'forwards'})
+setTimeout(()=>{let {q,l,a,u}=current,[question,m]=q.split('~');show(`<div class="bar"><b>${label(turn)}</b><span>الصندوق ${ar(i+1)}</span><span class="gold">${levels[l]} ${'★'.repeat(l+1)}</span></div><small>${units[g][u]}</small><h2>${question}${m?'<code>'+m+'</code>':''}</h2>${shuffle([0,1,2]).map((j,z)=>`<button class="choice" data-a="${j}" onclick="answer(${j},${i})"><span>${'أبج'[z]}</span><bdi dir="${/[ء-ي]/.test(a[j])?'rtl':'ltr'}">${a[j]}</bdi></button>`).join('')}<div id="feedback" aria-live="polite"></div>`)},360)}
+function answer(j,i){if(current.answered)return;current.answered=true;let win=j===0,points=win?current.l+1:0
+turn.tries++;turn.score+=points;turn.ok+=Number(win);historyList.push({p:turn,q:current,j})
+for(let b of d.querySelectorAll('.choice')){b.disabled=true;if(+b.dataset.a===0)b.classList.add('right');else if(+b.dataset.a===j)b.classList.add('wrong')}
+let box=$('grid').children[i];box.className='box done '+(win?'mint':'pink');box.textContent=(win?'✓ ':'× ')+ar(i+1)
+$('feedback').innerHTML=`<p class="${win?'mint':'pink'}">${win?'أحسنتِ! حصلتِ على '+'★'.repeat(points):'الإجابة الصحيحة هي <bdi>'+current.a[0]+'</bdi>'}</p><p class="sub">راجعي كتاب المهارات الرقمية • ص ${ar(+current.page)}</p><button class="primary" onclick="nextTurn()">${historyList.length===30?'عرض النتائج':'الدور التالي'}</button>`
+tone(win?660:230);if(win){setTimeout(()=>tone(990),135);for(let n=0;n<20;n++){let el=document.createElement('i');el.className='burst';el.style.cssText='left:'+Math.random()*98+'%;color:'+['#ffdc62','#66ffd8','#f89bdd'][n%3]+';animation-delay:'+Math.random()*.35+'s';el.textContent='✦';d.append(el);setTimeout(()=>el.remove(),1800)}}
+$('feedback').scrollIntoView({block:'nearest'})}
+function nextTurn(){d.close();busy=false;turn=null;refresh();if(mode===2&&historyList.length<30)choose()}
+function end(){if(busy)return;show('<h2>إنهاء الجولة الآن؟</h2><p>ستظهر نتائج الصناديق المفتوحة فقط.</p><button onclick="d.close()">متابعة اللعب</button><button class="primary" onclick="results(true)">إنهاء وعرض النتائج</button>')}
+function results(final){if(busy)return;let wrong=historyList.filter(h=>h.j),total=historyList.length
+show(`<b>✦ الصف ${$('grades').children[g].textContent} ✦</b><h2>${final?'نتائج الجولة':'متابعة الجولة'}</h2><p>الإجابات الصحيحة ${ar(total-wrong.length)} من ${ar(total)}</p><table><thead><tr><th>الطالبة</th><th>الأدوار</th><th>الصحيحة</th><th>النجوم</th></tr></thead><tbody>${players.slice().sort((a,b)=>b.score-a.score).map(p=>`<tr><td>${label(p)}</td><td>${ar(p.tries)}</td><td>${ar(p.ok)}</td><td class="gold">★ ${ar(p.score)}</td></tr>`).join('')}</tbody></table>${wrong.length?'<details><summary>مراجعة الأخطاء ('+ar(wrong.length)+')</summary>'+wrong.map(({p,q,j})=>`<p>${label(p)} • ص ${ar(+q.page)}<br>${q.q.replace('~','<br><bdi dir="ltr">')}${q.q.includes('~')?'</bdi>':''}<br><span class="pink">اختياركِ ⟵ <bdi>${q.a[j]}</bdi></span><br><span class="mint">الصواب ⟵ <bdi>${q.a[0]}</bdi></span></p>`).join('')+'</details>':''}<p class="sub">لكل إجابة صحيحة نجمة للسهل، ونجمتان للمتوسط، وثلاث للتحدّي.</p>${final?'<button class="primary" onclick="resetGame()">إعداد جولة جديدة</button>':'<button class="primary" onclick="d.close()">متابعة اللعب</button>'}`)}
+function resetGame(){d.close();$('game').hidden=true;$('home').style.display='';$('error').textContent='';window.scrollTo(0,0)}
+</script></html>
