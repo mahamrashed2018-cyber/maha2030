@@ -662,9 +662,13 @@ function openModal(title,html){document.getElementById('modalTitle').textContent
  if(wasPreview)document.getElementById('modalBody').textContent='';
  document.body.style.overflow='';
 }
-function openEvidenceModal(category,editing){if(String(editing).startsWith('cms-')){openModal('تحرير شواهد المعرض',cmsLink);return}let e=editing?state.evidence.find(x=>x.id===editing):null;editId=e?.id||null;let selected=e?.category||category||'c1';openModal(e?'تعديل الشاهد':'إضافة شاهد جديد',`<form id="evForm" onsubmit="submitEvidence(event)"><div class="form-grid"><div class="field full"><label for="evtitle">عنوان الشاهد *</label><input required id="evtitle" maxlength="180" value="${esc(e?.title||'')}" placeholder="مثال: تقرير تطبيق استراتيجية التعلم باللعب"></div><div class="field"><label for="evcat">عنصر التقييم / القسم *</label><select required id="evcat">${ALL.map(c=>`<option value="${c.id}" ${selected===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div><div class="field"><label for="evdate">تاريخ الشاهد</label><input id="evdate" type="date" value="${esc(e?.date||'')}"></div><div class="field full"><label for="evurl">رابط Google Drive أو رابط الشاهد *</label><input type="url" required id="evurl" dir="ltr" style="text-align:left" value="${esc(e?.url||'')}" placeholder="https://drive.google.com/..."></div><div class="field full"><label for="evdesc">وصف مختصر</label><textarea id="evdesc" placeholder="ما الذي يوثقه هذا الشاهد؟">${esc(e?.desc||'')}</textarea></div><div class="field full"><label for="evtag">وسم أو تصنيف (اختياري)</label><input id="evtag" maxlength="90" value="${esc(e?.tag||'')}" placeholder="مثال: تغذية راجعة / ورشة / تقرير"></div></div><p class="hint">إضافة الرابط لا تغيّر صلاحيات Google Drive. تأكدي من توفر حق العرض للمقيّمة.</p><div class="modal-footer"><button type="submit" class="btn">حفظ الشاهد</button><button type="button" class="btn outline" onclick="closeModal()">إلغاء</button></div></form>`)}
-function submitEvidence(ev){ev.preventDefault();if(liveEvidence!==null||['x1','x4'].includes(document.getElementById('evcat').value)){openModal('تحرير شواهد المعرض',cmsLink);return}let title=document.getElementById('evtitle').value.trim(),url=document.getElementById('evurl').value.trim(),category=document.getElementById('evcat').value;if(!title||!isValidUrl(url)||!cat(category)){toast('تحققي من عنوان الشاهد والرابط والعنصر.');return}let obj={id:editId||('ev_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)),title,url,category,date:document.getElementById('evdate').value,desc:document.getElementById('evdesc').value.trim(),tag:document.getElementById('evtag').value.trim()};let idx=state.evidence.findIndex(x=>x.id===editId);if(idx>=0)state.evidence[idx]=obj;else state.evidence.unshift(obj);save();closeModal();render();toast('تم حفظ الشاهد بنجاح')}
-function deleteEvidence(id){if(String(id).startsWith('cms-')){openModal('تحرير شواهد المعرض',cmsLink);return}if(!confirm('هل تريدين حذف رابط هذا الشاهد من ملف الإنجاز؟ (لن يُحذف الملف من Google Drive)'))return;state.evidence=state.evidence.filter(e=>e.id!==id);save();render();toast('تم حذف الرابط من الملف')}
+function openEvidenceModal(category,editing){if(String(editing).startsWith('cms-')){openModal('تحرير شواهد المعرض',cmsLink);return}let e=editing?state.evidence.find(x=>x.id===editing):null;editId=e?.id||null;let selected=e?.category||category||(cat(current)?current:'c1');openModal(e?'تعديل الشاهد':'إضافة شاهد جديد',`<form id="evForm" onsubmit="submitEvidence(event)"><div class="form-grid"><div class="field full"><label for="evtitle">عنوان الشاهد *</label><input required id="evtitle" maxlength="180" value="${esc(e?.title||'')}" placeholder="مثال: تقرير تطبيق استراتيجية التعلم باللعب"></div><div class="field"><label for="evcat">عنصر التقييم / القسم *</label><select required id="evcat">${ALL.map(c=>`<option value="${c.id}" ${selected===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div><div class="field"><label for="evdate">تاريخ الشاهد</label><input id="evdate" type="date" value="${esc(e?.date||'')}"></div><div class="field full"><label for="evurl">رابط Google Drive أو رابط الشاهد *</label><input type="url" required id="evurl" dir="ltr" style="text-align:left" value="${esc(e?.url||'')}" placeholder="https://drive.google.com/..."></div><div class="field full"><label for="evdesc">وصف مختصر</label><textarea id="evdesc" placeholder="ما الذي يوثقه هذا الشاهد؟">${esc(e?.desc||'')}</textarea></div><div class="field full"><label for="evtag">وسم أو تصنيف (اختياري)</label><input id="evtag" maxlength="90" value="${esc(e?.tag||'')}" placeholder="مثال: تغذية راجعة / ورشة / تقرير"></div></div><p class="hint">الحفظ على هذا المتصفح فقط. لإظهار الشاهد للزوار، نزّلي ملف النشر من القسم وارفعيه إلى GitHub. تأكدي من توفر حق العرض للمقيّمة.</p><div class="modal-footer"><button type="submit" class="btn">حفظ الشاهد</button><button type="button" class="btn outline" onclick="closeModal()">إلغاء</button></div></form>`)}
+function submitEvidence(ev){ev.preventDefault();let title=document.getElementById('evtitle').value.trim(),url=document.getElementById('evurl').value.trim(),category=document.getElementById('evcat').value;if(!title||!isValidUrl(url)||!cat(category)){toast('تحققي من عنوان الشاهد والرابط والعنصر.');return}let obj={id:editId||('ev_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)),title,url,category,date:document.getElementById('evdate').value,desc:document.getElementById('evdesc').value.trim(),tag:document.getElementById('evtag').value.trim()};if(combinedEvidence().some(e=>e.category===category&&e.url===url&&e.id!==editId)){toast('هذا الرابط موجود في القسم نفسه.');return}
+let original=state.evidence;state.evidence=original.slice();
+let idx=state.evidence.findIndex(x=>x.id===editId);if(idx>=0)state.evidence[idx]=obj;else state.evidence.unshift(obj);if(!save()){state.evidence=original;return}
+closeModal();navigate(category);toast('حُفظ الشاهد على هذا المتصفح فقط');
+document.getElementById('showcase-results')?.scrollIntoView({block:'center'})}
+function deleteEvidence(id){if(String(id).startsWith('cms-')){openModal('تحرير شواهد المعرض',cmsLink);return}if(!confirm('هل تريدين حذف رابط هذا الشاهد من ملف الإنجاز؟ (لن يُحذف الملف من Google Drive)'))return;const prior=state.evidence;state.evidence=prior.filter(e=>e.id!==id);if(!save()){state.evidence=prior;return}render();toast('تم حذف الرابط من الملف')}
 function saveNotes(id){state.notes[id]={...(state.notes[id]||{}),practices:document.getElementById('notes-practices').value,impact:document.getElementById('notes-impact').value,reflection:document.getElementById('notes-reflection').value,improve:document.getElementById('notes-improve').value};save();render();toast('تم حفظ التوثيق وتحديث حالة الاكتمال تلقائيًا')}
 function openProfileModal(kind){if(evaluatorMode)return;if(kind==='vision'){openModal('تعديل الرؤية والرسالة',`<form onsubmit="saveVision(event)"><div class="field"><label>الرؤية</label><textarea id="vvision" style="min-height:105px">${esc(state.vision)}</textarea></div><div class="field" style="margin-top:13px"><label>الرسالة</label><textarea id="vmission" style="min-height:105px">${esc(state.mission)}</textarea></div><div class="modal-footer"><button class="btn" type="submit">حفظ التعديلات</button><button class="btn outline" type="button" onclick="closeModal()">إلغاء</button></div></form>`);return}const fields=PROFILE_FIELDS;openModal('تعديل البيانات الأساسية',`<form onsubmit="saveProfile(event)"><p class="muted">حددي الحقول التي تريدين عرضها في الملف ونسخة المقيّمة.</p><div class="form-grid">${fields.map(([k,label])=>`<div class="field ${['skills','training'].includes(k)?'full':''}"><label for="p_${k}">${label}</label>${['skills','training'].includes(k)?`<textarea id="p_${k}">${esc(state.profile[k])}</textarea>`:`<input id="p_${k}" value="${esc(state.profile[k])}">`}<label class="profile-choice"><input type="checkbox" id="show_${k}" ${profileVisible(k)?'checked':''}> إظهار ${label}</label></div>`).join('')}</div><div class="modal-footer"><button class="btn" type="submit">حفظ البيانات</button><button class="btn outline" type="button" onclick="closeModal()">إلغاء</button></div></form>`)}
 function saveVision(ev){ev.preventDefault();state.vision=document.getElementById('vvision').value.trim();state.mission=document.getElementById('vmission').value.trim();save();closeModal();render();toast('تم حفظ الرؤية والرسالة')}
@@ -847,11 +851,11 @@ function galleryEvidenceCard(e,gallery){
   ${activity?`<button class="showcase-cover showcase-play" type="button" data-id="${id}" onclick="previewGalleryActivity(this.dataset.id)" aria-label="معاينة ${esc(e.title)}"><span aria-hidden="true">${activity.icon}</span><b>معاينة النشاط ▷</b></button>`:`<div class="showcase-cover" aria-hidden="true"><span>${gallery.icon}</span></div>`}
   <div class="showcase-card-body">
    ${e.tag||e.date?`<div class="showcase-meta">${e.tag?`<span>${esc(e.tag)}</span>`:''}${e.date?`<time datetime="${esc(e.date)}">${esc(e.date)}</time>`:''}</div>`:''}
-   <h3>${esc(e.title)}</h3>
+   ${!evaluatorMode&&isLocalCard(e)?'<small>محفوظ على هذا المتصفح فقط</small>':''}<h3>${esc(e.title)}</h3>
    ${e.desc?`<details class="showcase-description"><summary>وصف الشاهد</summary><p>${esc(e.desc)}</p></details>`:''}
    <div class="showcase-card-actions">
     ${isValidUrl(e.url)?`<a class="btn small" href="${esc(activity?.url||e.url)}" target="_blank" rel="noopener noreferrer" aria-label="فتح الشاهد: ${esc(e.title)}">فتح الشاهد ↗</a>`:''}
-    ${evaluatorMode||liveEvidence!==null?'':`<button type="button" class="btn outline small edit-control" data-id="${id}" onclick="openEvidenceModal(null,this.dataset.id)">تعديل</button><button type="button" class="btn danger small edit-control" data-id="${id}" onclick="deleteEvidence(this.dataset.id)">حذف</button>`}
+    ${evaluatorMode||!isLocalCard(e)?'':`<button type="button" class="btn outline small edit-control" data-id="${id}" onclick="openEvidenceModal(null,this.dataset.id)">تعديل</button><button type="button" class="btn danger small edit-control" data-id="${id}" onclick="deleteEvidence(this.dataset.id)">حذف</button>`}
    </div>
   </div>
  </article>`;
@@ -1013,7 +1017,9 @@ function evidenceGallery(c){
   ${(link?[link]:rootSections[c.id]||[]).map(driveBoard).join('')}
   ${!link&&rootConfigured&&!rootSections[c.id]?'<p role="status">'+esc(rootMessage||'لم يظهر مجلد فرعي متاح باسم «'+c.name+'» داخل المجلد الرئيسي.')+'</p>':''}
   ${c.id==='x3'?initiativesSection():''}
+${pendingCards().length?'<div class="page-tools edit-control"><span>شواهد محفوظة على هذا المتصفح فقط في جميع الأقسام ('+pendingCards().length+'). للنشر ارفعي ملف evidence.json إلى المجلد الرئيسي في maha2030.</span><button class="btn small" onclick="downloadPending()">تنزيل ملف النشر</button></div>':''}
   <div class="showcase-toolbar">
+   ${evaluatorMode?'':'<button class="btn small edit-control" onclick="openEvidenceModal()">＋ إضافة شاهد</button>'}
    <div><h2>بطاقات الشواهد اليدوية</h2>${liveStatus?`<p role="status">${esc(liveStatus)}</p>`:''}<p id="showcase-count" role="status">الشواهد اليدوية: ${items.length}</p></div>
    ${canOpenFolder&&!driveBoard(link)?`<a class="btn outline small" href="${esc(link)}" target="_blank" rel="noopener noreferrer">مجلد الشواهد ↗</a>`:''}
    ${items.length?`<input type="search" class="search" aria-label="البحث في شواهد القسم" placeholder="ابحثي في شواهد القسم" oninput="filterEvidenceGallery(this,'${c.id}')">`:''}
@@ -1607,10 +1613,35 @@ function cmsRecords(data){
  }
  return entries;
 }
+function isLocalCard(e){return String(e.id).startsWith('ev_')}
+function pendingCards(){return evaluatorMode?[]:combinedEvidence().filter(isLocalCard)}
+async function downloadPending(){
+ const pending=pendingCards();
+ if(!pending.length)return;
+ if(!confirm('سيشمل ملف النشر جميع الشواهد المحلية الجديدة في كل الأقسام ('+pending.length+'). راجعيها قبل رفع الملف إلى المستودع العام. هل تريدين تنزيله؟'))return;
+ try{
+ const response=await fetch('https://mahamrashed2018-cyber.github.io/maha2030/evidence.json',{cache:'no-store'});
+ if(!response.ok)throw Error();
+ const data=await response.json();
+ if(!data||Array.isArray(data)||typeof data!=='object')throw Error();
+ const entries=cmsRecords(data);
+ for(const e of pending){
+ const {category,title,url,date,desc,tag}=e;
+ if(!cat(category)||!isValidUrl(url)||!title.trim())throw Error();
+ if(entries.some(x=>x.category===category&&x.url===url))continue;
+ const key=category==='x1'?'planning':category==='x4'?'ai':category;
+ (data[key]??=[]).unshift({title,url,date,desc,tag});
+ }
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ a.download='evidence.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ toast('ارفعي evidence.json إلى المجلد الرئيسي في maha2030 لإتمام النشر.');
+ }catch{toast('تعذّر قراءة أحدث ملف للنشر. بقيت الشواهد محفوظة محليًا.')}
+}
 function combinedEvidence(){
- if(liveEvidence===null)return state.evidence;
+ if(liveEvidence===null||window.__PUBLISHED_SNAPSHOT__)return state.evidence;
  const known=new Set(liveEvidence.map(e=>e.category+' '+e.url));
- return [...state.evidence.filter(e=>!['x1','x4'].includes(e.category)&&!known.has(e.category+' '+e.url)),...liveEvidence];
+ return [...state.evidence.filter(e=>(!['x1','x4'].includes(e.category)||isLocalCard(e))&&!known.has(e.category+' '+e.url)),...liveEvidence];
 }
 async function refreshPublicEvidence(){
  try{
