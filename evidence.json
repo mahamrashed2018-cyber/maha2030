@@ -1,6 +1,13 @@
 {
   "planning": [
     {
+      "title": "خطة المراجعة النهائية - الفترة الدراسية الأولى",
+      "url": "https://drive.google.com/file/d/1uXeE-uycQauLPCV1hJP_zDLpVt3bRivB/view?usp=sharing",
+      "date": "",
+      "desc": "خطة مراجعة نهائية لمادة المهارات الرقمية للصفوف الرابع والخامس والسادس الابتدائي، تجمع بين التعلّم باللعب داخل المدرسة عبر «محطات تفاعلية نحو التقدّم الرقمي»، والتعلّم الذاتي في المنزل عبر منصة «مِراس». تستهدف تعزيز إتقان المهارات النظرية والعملية، ومعالجة الفجوات التعليمية، ومراعاة الفروق الفردية من خلال أنشطة تفاعلية وتغذية راجعة فورية، بما يسهم في تحسين نواتج التعلّم ورفع جاهزية الطالبات في المادة",
+      "tag": ""
+    },
+    {
       "title": "مختبر الحركة الذكي",
       "url": "https://mahamrashed2018-cyber.github.io/maha2030/AI_activities2/Scratch_lab/index.html",
       "desc": "سبع بيئات لتطبيق تقنيات الرسوم المتحركة في سكراتش.",
@@ -20,6 +27,13 @@
     }
   ],
   "ai": [
+    {
+      "title": "الصناديق الغامضة",
+      "url": "https://mahamrashed2018-cyber.github.io/maha2030/ai%20activiteies3/mystrybox/index.html",
+      "date": "",
+      "desc": "لعبة تعليمية تفاعلية تهدف إلى تعزيز إتقان المهارات الرقمية لدى طالبات الصفوف الرابع والخامس والسادس من خلال توظيف استراتيجية التعلّم باللعب. تتضمن ٣٠ صندوقًا غامضًا بأسئلة متدرجة الصعوبة تراعي الفروق الفردية بين الطالبات. وتسهم في تحفيز الدافعية نحو التعلّم، وتعزيز المشاركة الصفية، ودعم التقويم التكويني بأسلوب ممتع وتنافسي.",
+      "tag": "تغذية راجعة / تحسين النتائج"
+    },
     {
       "title": "مغامرة المحققة الرقمية المبدعة",
       "url": "https://mahamrashed2018-cyber.github.io/maha2030/AI_activities2/digital_detective/index.html",
@@ -58,5 +72,147 @@
     "x4": "https://drive.google.com/drive/folders/1f2KimBvgwA7yy0bcMbFtVcDQfz3teTIx?usp=sharing",
     "x6": "https://drive.google.com/drive/folders/1OjRt3VXKSSI2d_7yngnAzFaAp15-B4E_?usp=sharing",
     "x7": "https://drive.google.com/drive/folders/1ILomLHChOZ9Dhywf4oip90elSyK3t9FC?usp=sharing"
-  }
+  },
+  "c6": [
+    {
+      "title": "خطة توزيع المنهج",
+      "url": "https://drive.google.com/drive/folders/1lttMVMDJOBHigcmpKop5yOhV0Q8OZsQt?usp=drive_link",
+      "date": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "title": "نماذج من الواجبات و الاختبارات",
+      "url": "https://drive.google.com/drive/folders/1-San8P9bTOj-1_WEZs2UlqRaxW6aK87z?usp=drive_link",
+      "date": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "title": "خطة المراجعة النهائية - الفترة الدراسية الأولى",
+      "url": "https://drive.google.com/file/d/1uXeE-uycQauLPCV1hJP_zDLpVt3bRivB/view?usp=drive_link",
+      "date": "",
+      "desc": "خطة مراجعة نهائية لمادة المهارات الرقمية للصفوف الرابع والخامس والسادس الابتدائي، تجمع بين التعلّم باللعب داخل المدرسة عبر «محطات تفاعلية نحو التقدّم الرقمي»، والتعلّم الذاتي في المنزل عبر منصة «مِراس». تستهدف تعزيز إتقان المهارات النظرية والعملية، ومعالجة الفجوات التعليمية، ومراعاة الفروق الفردية من خلال أنشطة تفاعلية وتغذية راجعة فورية، بما يسهم في تحسين نواتج التعلّم ورفع جاهزية الطالبات رقميًا",
+      "tag": ""
+    }
+  ],
+  "c11": [
+    {
+      "title": "تقارير التطبيق",
+      "url": "https://drive.google.com/drive/folders/19RWRNjioly29JoB8l56CsAhM4flwhQ66?usp=drive_link",
+      "date": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "title": "محطات تفاعلية نحو التقدم الرقمي",
+      "url": "https://mahamrashed2018-cyber.github.io/maha2030/ai%20activiteies3/%D9%85%D8%AD%D8%B7%D8%A7%D8%AA/",
+      "date": "",
+      "desc": "منصة تعليمية تفاعلية تهدف إلى تحسين مستوى التحصيل الدراسي في مادة المهارات الرقمية من خلال توظيف الألعاب التعليمية وأنشطة المراجعة المتنوعة. تراعي الفروق الفردية ومستويات الفهم القرائي، وتستهدف تنمية مهارات التفكير العليا لدى الطالبات. كما تدعم التقويم التكويني من خلال التغذية الراجعة الفورية، بما يسهم في معالجة الفاقد التعليمي وتعزيز إتقان المهارات الرقمية.",
+      "tag": ""
+    }
+  ],
+  "c5": [
+    {
+      "title": "برامج لتحسين الأداء",
+      "url": "https://drive.google.com/drive/folders/19HodAvJcF1Bq8TZnxTyG5aIiIla7BuP2?usp=drive_link",
+      "date": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "title": "محطات تفاعلية .. نحو التقدم الرقمي",
+      "url": "https://mahamrashed2018-cyber.github.io/maha2030/ai%20activiteies3/%D9%85%D8%AD%D8%B7%D8%A7%D8%AA/",
+      "date": "",
+      "desc": "منصة تعليمية تفاعلية تهدف إلى تحسين مستوى التحصيل الدراسي في مادة المهارات الرقمية من خلال توظيف الألعاب التعليمية وأنشطة المراجعة المتنوعة. تراعي الفروق الفردية ومستويات الفهم القرائي، وتستهدف تنمية مهارات التفكير العليا لدى الطالبات. كما تدعم التقويم التكويني من خلال التغذية الراجعة الفورية، بما يسهم في معالجة الفاقد التعليمي وتعزيز إتقان المهارات الرقمية.",
+      "tag": "تغذية راجعة / تحسين النتائج"
+    }
+  ],
+  "c8": [
+    {
+      "title": "تحليل نتائج الطالبات",
+      "url": "https://drive.google.com/drive/folders/1H6eMElja3hQVD4w9vOxNJcxdt7oTwCGg?usp=sharing",
+      "date": "",
+      "desc": "",
+      "tag": ""
+    }
+  ],
+  "c7": [
+    {
+      "title": "البرامج التقنية",
+      "url": "https://drive.google.com/drive/folders/1yS3h7Epo-Dl9SbSvJjLlZvIY-06_0ZND?usp=sharing",
+      "date": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "title": "الوسائل التقنية المستخدمة",
+      "url": "https://drive.google.com/drive/folders/1gEB9LF7oKIYlHAppzyCGTSNHkUb5zpFk?usp=sharing",
+      "date": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "title": "تصنيف الطلاب وفق نموذج فارك",
+      "url": "https://drive.google.com/drive/folders/1xOqQYrwx7vNxtNLCZn83Ud2AXBpt0Liv?usp=drive_link",
+      "date": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "title": "نماذج من التحفيز المادي و المعنوي",
+      "url": "https://drive.google.com/drive/folders/1gBxh0Iwl_NsXybfCwXWpaP9M0Ee0o678?usp=sharing",
+      "date": "",
+      "desc": "",
+      "tag": ""
+    }
+  ],
+  "c4": [
+    {
+      "title": "تقرير تطبيق الاستراتيجيات",
+      "url": "https://drive.google.com/drive/folders/1odsg9iuVHeWF6ebYZW5Mpdkdan2fexq7?usp=sharing",
+      "date": "",
+      "desc": "",
+      "tag": ""
+    }
+  ],
+  "c3": [
+    {
+      "title": "التواصل مع اولياء الأمور",
+      "url": "https://drive.google.com/drive/folders/14TskRgLqMdmXNler454l_4JirZFMSuIQ?usp=sharing",
+      "date": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "title": "الخطة الأسبوعية",
+      "url": "https://drive.google.com/drive/folders/1WuaWQTVvEG4LQ2-uc06fbMg_B3oBhe_P?usp=drive_link",
+      "date": "",
+      "desc": "",
+      "tag": ""
+    }
+  ],
+  "c2": [
+    {
+      "title": "تبادل الزيارات",
+      "url": "https://drive.google.com/drive/folders/1k0GiYEvpCe1GPGS5NgInnjTYGm8WcwW7?usp=sharing",
+      "date": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "title": "المجتمعات المهنية",
+      "url": "https://drive.google.com/drive/folders/1fDh2MXwrxkUfu2LyecLYq4wWibqE33LQ?usp=drive_link",
+      "date": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "title": "حضور الورش و البرامج",
+      "url": "https://drive.google.com/drive/folders/13-jeyxyBliD_EQp0mHrCa2uUhS3RWNIX?usp=drive_link",
+      "date": "",
+      "desc": "",
+      "tag": ""
+    }
+  ]
 }
